@@ -14,16 +14,10 @@ public class DatabaseAccess {
     protected Statement statement;
 
     protected void connectToDatabase() throws SQLException, ClassNotFoundException{
-        
 
         Class.forName("org.mariadb.jdbc.Driver");
-//        System.out.println("Driver Loaded");
 
         this.connection = DriverManager.getConnection(url,user,password);
- //       System.out.println("Connection Established");
-
-        //return connection;
-        
 
     }
 }
