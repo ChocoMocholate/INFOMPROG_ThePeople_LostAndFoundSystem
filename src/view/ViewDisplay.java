@@ -2,6 +2,7 @@ package view;
 
 // viewClasses
 import view.viewClasses.LoginView;
+import view.viewClasses.TicketRequestListView;
 import view.viewClasses.UserHomeView;
 
 // JAVA SWING
@@ -9,22 +10,30 @@ import javax.swing.JPanel;
 import javax.swing.JFrame;
 
 // JAVA AWT
-import java.awt.*;
+import java.awt.Container;
+import java.awt.CardLayout;
+import java.awt.Color;
 
 public class ViewDisplay {
     
     private JPanel current_view; // initialized as CardLayout
+
+    // INITIALIZATION OF VIEWS
     private LoginView login = new LoginView(this);
-    private UserHomeView user_home_view = new UserHomeView(this);
+    private UserHomeView user_home = new UserHomeView(this);
+    private TicketRequestListView ticket_request_list = new TicketRequestListView(this);
     
+
     public void addComponentToPane(Container pane) {
         // Task: Initialize all possible views here
         JPanel login_card = login.getLoginPage();
-        JPanel user_home_view_card = user_home_view.getHomePage();
+        JPanel user_home_view_card = user_home.getHomePage();
+        JPanel ticket_request_list_card = ticket_request_list.getTicketRequestPage();
 
         current_view = new JPanel(new CardLayout());
         current_view.add(login_card, "Login Page");
         current_view.add(user_home_view_card, "Home Page");
+        current_view.add(ticket_request_list_card, "Ticket Request Page");
         pane.add(current_view);
     }
 

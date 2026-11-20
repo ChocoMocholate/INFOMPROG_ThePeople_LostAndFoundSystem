@@ -22,9 +22,14 @@ import java.awt.event.ActionEvent;
 
 public class LoginView extends View {
     private JPanel login_page;
+    private JTextField email_field;
+    private JPasswordField password_field;
     private JButton login_button;
 
+    // ------------------------------------------- VIEW-BASED FUNCTIONS -----------------------------------------------
     public LoginView(ViewDisplay view_display) {
+
+        // INITIALIZATION
         super(view_display);
         this.login_page = new JPanel();
         login_page.setLayout(new BoxLayout(login_page, BoxLayout.Y_AXIS));
@@ -42,25 +47,25 @@ public class LoginView extends View {
 
 
         /* -------------------------------------------------- */
-        /* ---------------- USERNAME SECTION ---------------- */
+        /* ------------------ EMAIL SECTION ----------------- */
         /* -------------------------------------------------- */
-        JPanel username_section = new JPanel();
-        username_section.setLayout(new BoxLayout(username_section, BoxLayout.Y_AXIS));
-        username_section.setBorder(BorderFactory.createEmptyBorder(0, 35, 240, 100));
+        JPanel email_section = new JPanel();
+        email_section.setLayout(new BoxLayout(email_section, BoxLayout.Y_AXIS));
+        email_section.setBorder(BorderFactory.createEmptyBorder(0, 35, 240, 100));
 
         // 1. Header
-        JLabel username_header = new JLabel("Username:");
-        username_header.setFont(new Font("Sans Serif", Font.BOLD, 15));
-        username_header.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel email_header = new JLabel("Email:");
+        email_header.setFont(new Font("Sans Serif", Font.BOLD, 15));
+        email_header.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         // 2. Field
-        JTextField username_field = new JTextField(15);
-        username_field.setAlignmentX(Component.LEFT_ALIGNMENT);
-        username_field.addActionListener(this);
+        this.email_field = new JTextField(15);
+        this.email_field.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.email_field.addActionListener(this);
 
         // 3. Final Assignment
-        username_section.add(username_header);
-        username_section.add(username_field);
+        email_section.add(email_header);
+        email_section.add(email_field);
 
 
 
@@ -77,9 +82,9 @@ public class LoginView extends View {
         password_header.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         // 2. Field
-        JPasswordField password_field = new JPasswordField(15);
-        password_field.setAlignmentX(Component.LEFT_ALIGNMENT);
-        password_field.addActionListener(this);
+        this.password_field = new JPasswordField(15);
+        this.password_field.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.password_field.addActionListener(this);
 
         // 3. Final Assignment
         password_section.add(password_header);
@@ -100,24 +105,30 @@ public class LoginView extends View {
         /* -------------------------------------------------- */
         login_page.add(header);
         login_page.add(Box.createVerticalStrut(30));
-        login_page.add(username_section);
+        login_page.add(email_section);
         login_page.add(password_section);
         login_page.add(login_button);
     }
 
     public void actionPerformed(ActionEvent ae) {
+        // LOGIN_BUTTON -> HOME_PAGE
         if (ae.getSource() == login_button) {
             super.sendTransition("Home Page");
+            this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING I
         }
+
+        // TASK: Have login_button check first if email_verified and key_verified
     }
+    // ----------------------------------------------------------------------------------------------------------------
 
 
-
+    // ----------------------------------------- LOGIN SPECIFIC FUNCTIONS ---------------------------------------------
     public JPanel getLoginPage() {
         return this.login_page;
     }
 
-    public JButton getLoginButton() {
-        return this.login_button;
+    public void clearFields() {
+        this.email_field.setText("");
+        this.password_field.setText("");
     }
 }

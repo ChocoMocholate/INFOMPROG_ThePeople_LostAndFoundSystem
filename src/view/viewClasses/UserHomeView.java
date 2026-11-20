@@ -1,12 +1,12 @@
 package view.viewClasses;
 
+// JAVA VIEW
+import view.ViewDisplay;
+
 // JAVA SWING
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
-
-import view.ViewDisplay;
-
 import javax.swing.JLabel;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -36,7 +36,7 @@ public class UserHomeView extends View {
         JLabel header = new JLabel("Welcome to the Lost and Found System!", SwingConstants.CENTER);
         header.setFont(new Font("Sans Serif", Font.BOLD, 30));
         header.setAlignmentX(Component.LEFT_ALIGNMENT);
-        header.setBorder(BorderFactory.createEmptyBorder(20, 10, 0, 0));
+        header.setBorder(BorderFactory.createEmptyBorder(20, 30, 0, 0));
 
 
         
@@ -46,7 +46,7 @@ public class UserHomeView extends View {
         JLabel instructions = new JLabel("Please choose one of the following options: ", SwingConstants.LEFT);
         instructions.setFont(new Font("Sans Serif", Font.ITALIC, 20));
         instructions.setAlignmentX(Component.LEFT_ALIGNMENT);
-        instructions.setBorder(BorderFactory.createEmptyBorder(15, 15, 0, 0));
+        instructions.setBorder(BorderFactory.createEmptyBorder(15, 50, 0, 0));
 
 
 
@@ -55,7 +55,7 @@ public class UserHomeView extends View {
         /* -------------------------------------------------- */
         JPanel button_section = new JPanel();
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.Y_AXIS));
-        button_section.setBorder(BorderFactory.createEmptyBorder(25, 20, 0, 0));
+        button_section.setBorder(BorderFactory.createEmptyBorder(25, 70, 0, 0));
 
         this.request_list_button = new JButton("View Your Ticket List");
         this.request_list_button.addActionListener(this);
@@ -92,8 +92,13 @@ public class UserHomeView extends View {
     }
 
     public void actionPerformed(ActionEvent ae) {
-        if (ae.getSource() == logout_button) {
+        Object source = ae.getSource();
+
+        if (source == logout_button) {
             super.sendTransition("Login Page");
+        }
+        else if (source == request_list_button) {
+            super.sendTransition("Ticket Request Page");
         }
     }
 
