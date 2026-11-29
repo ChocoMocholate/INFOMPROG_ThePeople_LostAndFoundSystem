@@ -4,20 +4,51 @@ import java.sql.Statement;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class DatabaseAccess {
+public abstract class DatabaseAccess {
 
-    private final String url = "jdbc:mariadb://localhost:3306/cbinfom_mco";
-    private final String user = "antonio";
-    private final String password = "1234";
+    private static final String url = "jdbc:mariadb://localhost:3306/cbinfom_mco";
+    private static final String user = "antonio";
+    private static final String password = "1234";
     protected Connection connection;
     protected ResultSet results;
     protected Statement statement;
 
-    protected void connectToDatabase() throws SQLException, ClassNotFoundException{
+    protected void connectToDatabase() {
+
+      try {
 
         Class.forName("org.mariadb.jdbc.Driver");
 
-        this.connection = DriverManager.getConnection(url,user,password);
+        connection = DriverManager.getConnection(url,user,password);
+
+      } catch (ClassNotFoundException e){
+
+        System.out.println("ERROR: JDBC driver not found :(");
+
+      } catch (SQLException e){
+
+        System.out.println("ERROR:" + e.getMessage());
+
+      }
 
     }
+
+    protected void closeOpenClasses(){
+
+      try {
+
+        connection.close();
+
+        statement.close();
+
+        results.close();
+
+      }
+
+      catch (SQLException e){
+
+        System.out.println("SQL ERROR:" + e.getMessage());
+      }
+    }
+
 }
