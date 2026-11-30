@@ -1,5 +1,8 @@
 package view.viewClasses;
 
+// JAVA VIEW
+import view.ViewDisplay;
+
 // JAVA SWING
 import javax.swing.JPanel;
 import javax.swing.JButton;
@@ -7,9 +10,6 @@ import javax.swing.JLabel;
 import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
 import javax.swing.JTextField;
-
-import view.ViewDisplay;
-
 import javax.swing.JPasswordField;
 import javax.swing.Box;
 
@@ -32,7 +32,7 @@ public class LoginView extends View {
         // INITIALIZATION
         super(view_display);
         this.login_page = new JPanel();
-        login_page.setLayout(new BoxLayout(login_page, BoxLayout.Y_AXIS));
+        this.login_page.setLayout(new BoxLayout(login_page, BoxLayout.Y_AXIS));
 
 
         
@@ -113,7 +113,7 @@ public class LoginView extends View {
     public void actionPerformed(ActionEvent ae) {
         // LOGIN_BUTTON -> HOME_PAGE
         if (ae.getSource() == login_button) {
-            super.sendTransition("Home Page");
+            super.sendTransition("User Home Page");
             this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING I
         }
 

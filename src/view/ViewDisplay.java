@@ -2,6 +2,7 @@ package view;
 
 // viewClasses
 import view.viewClasses.LoginView;
+import view.viewClasses.TicketAddFormView;
 import view.viewClasses.TicketRequestListView;
 import view.viewClasses.UserHomeView;
 
@@ -22,6 +23,7 @@ public class ViewDisplay {
     private LoginView login = new LoginView(this);
     private UserHomeView user_home = new UserHomeView(this);
     private TicketRequestListView ticket_request_list = new TicketRequestListView(this);
+    private TicketAddFormView ticket_add_form = new  TicketAddFormView(this);
     
 
     public void addComponentToPane(Container pane) {
@@ -29,11 +31,19 @@ public class ViewDisplay {
         JPanel login_card = login.getLoginPage();
         JPanel user_home_view_card = user_home.getHomePage();
         JPanel ticket_request_list_card = ticket_request_list.getTicketRequestPage();
+        JPanel ticket_add_card = ticket_add_form.getTicketAddPage();
 
         current_view = new JPanel(new CardLayout());
+        // LOGIN
         current_view.add(login_card, "Login Page");
-        current_view.add(user_home_view_card, "Home Page");
+        // HOME PAGES
+        current_view.add(user_home_view_card, "User Home Page");
+        // USER TICKETS
         current_view.add(ticket_request_list_card, "Ticket Request Page");
+        current_view.add(ticket_add_card, "Add Ticket Page");
+
+
+
         pane.add(current_view);
     }
 

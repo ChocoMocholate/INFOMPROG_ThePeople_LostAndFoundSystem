@@ -62,6 +62,7 @@ public class TicketRequestListView extends View {
         this.ticket_list.setVisibleRowCount(-1);
 
         JScrollPane list_scroller = new JScrollPane(ticket_list);
+        list_scroller.setBorder(BorderFactory.createEmptyBorder(10, 20, 30, 100));
         list_scroller.setPreferredSize(new Dimension(250, 80));
 
 
@@ -95,8 +96,13 @@ public class TicketRequestListView extends View {
     }
 
     public void actionPerformed(ActionEvent ae) {
-        if (ae.getSource() == return_button) {
-            super.sendTransition("Home Page");
+        Object source = ae.getSource();
+
+        if (source == return_button) {
+            super.sendTransition("User Home Page");
+        }
+        else if (source == add_ticket_button) {
+            super.sendTransition("Add Ticket Page");
         }
     }
     // ----------------------------------------------------------------------------------------------------------------
