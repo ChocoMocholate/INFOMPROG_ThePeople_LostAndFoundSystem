@@ -1,4 +1,3 @@
-package objects;
 
 public class AccountModel{
   private String name;
