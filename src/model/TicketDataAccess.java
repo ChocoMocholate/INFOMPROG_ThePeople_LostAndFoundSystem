@@ -2,17 +2,18 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.sql.SQLException;
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.util.ArrayList;
 
-public class TicketDataAccess extends DataAccess {
+public class TicketDataAccess extends DatabaseAccess {
   
-  @Override
-  protected abstract String generateInsertString(String ticketID, ItemType ticketType, String itemColor, String itemSize, String itemHeight, String itemShape){
+//  @Override
+  protected String generateInsertString(String ticketID, ItemType ticketType, String itemColor, String itemSize, String itemHeight, String itemShape){
 
     return "INSERT INTO ticket values(\'" + ticketID + "\', \'" + ticketType.name() +  "\', \'" + itemColor + "\', \'" + itemSize + "\', \'" + itemHeight + "\', \'" + itemShape + "\')";
 
   }
-  public ArrayList<TicketModel> TicketList(){
+  public ArrayList<TicketModel> ticketList(){
 
     ArrayList<TicketModel> tickets = new ArrayList<>();
 
@@ -26,7 +27,7 @@ public class TicketDataAccess extends DataAccess {
 
       while (results.next()){
 
-        String ticketID = results.getInt("ticket_id");
+        String ticketID = results.getString("ticket_id");
         ItemType ticketType = ItemType.valueOf(results.getString("ticket_type"));
         String itemColor = results.getString("item_color");
         String itemSize = results.getString("item_size");
@@ -53,9 +54,9 @@ public class TicketDataAccess extends DataAccess {
     }
   }
 
-  public ticketModel ticketDataAccess(int userID){
+  public TicketModel ticketData(int userID){
 
-    ticketModel ticketResult = null;
+    TicketModel ticketResult = null;
 
     String idLookup = Integer.toString(userID);
  
@@ -70,18 +71,17 @@ public class TicketDataAccess extends DataAccess {
 
       while (results.next()){
 
-        String ticketID = results.getInt("ticket_id");
+        String ticketID = results.getString("ticket_id");
 
-        String resultID = ticketID.substring(0, 7);
-
+        String resultID = ticketID.substring(0, 8);
+        
         if (idLookup.equals(resultID)){
 
-          String ticketID = results.getInt("ticket_id");
           ItemType ticketType = ItemType.valueOf(results.getString("ticket_type"));
-          String itemColor = results.getInt("item_color");
-          String itemSize = results.getInt("item_size");
-          String itemHeight = results.getInt("item_height");
-          String itemShape = results.getInt("item_shape");
+          String itemColor = results.getString("item_color");
+          String itemSize = results.getString("item_size");
+          String itemHeight = results.getString("item_height");
+          String itemShape = results.getString("item_shape");
 
           ticketResult = new TicketModel(ticketID, ticketType, itemColor, itemSize, itemHeight, itemShape);
         }
@@ -105,9 +105,9 @@ public class TicketDataAccess extends DataAccess {
 
   }
 
-  public ticketModel ticketDataAccess(String idLookup){
+  public TicketModel ticketData(String idLookup){
 
-    ticketModel ticketResult = null;
+    TicketModel ticketResult = null;
 
     try{
 
@@ -119,18 +119,17 @@ public class TicketDataAccess extends DataAccess {
 
       while (results.next()){
 
-        String ticketID = results.getInt("ticket_id");
+        String ticketID = results.getString("ticket_id");
 
-        String resultID = ticketID.substring(0, 7);
+        String resultID = ticketID.substring(0, 8);
 
         if (idLookup.equals(resultID)){
 
-          String ticketID = results.getInt("ticket_id");
           ItemType ticketType = ItemType.valueOf(results.getString("ticket_type"));
-          String itemColor = results.getInt("item_color");
-          String itemSize = results.getInt("item_size");
-          String itemHeight = results.getInt("item_height");
-          String itemShape = results.getInt("item_shape");
+          String itemColor = results.getString("item_color");
+          String itemSize = results.getString("item_size");
+          String itemHeight = results.getString("item_height");
+          String itemShape = results.getString("item_shape");
 
           ticketResult = new TicketModel(ticketID, ticketType, itemColor, itemSize, itemHeight, itemShape);
         }
@@ -163,7 +162,7 @@ public class TicketDataAccess extends DataAccess {
       super.statement = super.connection.createStatement();
 
       String ticketID = inputTicket.getTicketID();
-      ItemType ticketType = inputTicket.getTicketID();
+      ItemType ticketType = inputTicket.getTicketType();
       String itemColor = inputTicket.getItemColor();
       String itemSize = inputTicket.getItemSize();
       String itemHeight = inputTicket.getItemHeight();
@@ -171,7 +170,15 @@ public class TicketDataAccess extends DataAccess {
       
       String query = generateInsertString(ticketID, ticketType, itemColor, itemSize, itemHeight, itemShape);
 
-      super.results = statement.executeQuery(query);
+      int result = statement.executeUpdate(query);
+
+      if (result > 0)
+
+        System.out.println("insertion success");
+
+      else
+
+        throw new Exception ("insertion unsuccessful");
       
     }
 
@@ -181,11 +188,15 @@ public class TicketDataAccess extends DataAccess {
 
     }
 
+    catch (Exception e){
+
+      super.printError(e);
+      
+    }
+
     finally {
       
       super.closeOpenClasses();
-
-      return ticketResult;
 
     }
   }

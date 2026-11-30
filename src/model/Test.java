@@ -3,6 +3,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class Test {
 
@@ -11,6 +12,9 @@ public class Test {
     AccountDataAccess accessPoint = new AccountDataAccess();
     boolean resultSuccess = accessPoint.verifyEmail("kotlin_batumbakal@dlsu.edu.ph");
     boolean resultFailed =  accessPoint.verifyEmail("aaaaaaaaaaaa@dlsu.edu.ph");
+
+    System.out.println("---[ACCOUNT MODEL/DATA ACCESS TESTING]---");
+    System.out.println("\n\n");
     System.out.println("---EMAIL VERIFY TEST---");
 
     if (resultSuccess)
@@ -75,5 +79,95 @@ public class Test {
     if (accessPoint.fetchAccountData(12578787) != null) 
 
       System.out.println("SUCCESS!");
+    
+    System.out.println("\n\n");
+    System.out.println("---[TICKET MODEL/DATA ACCESS TESTING]---");
+    System.out.println("\n\n");
+
+    TicketDataAccess ticketAccessPoint = new TicketDataAccess();
+
+    String ticketID; 
+    ItemType ticketType;
+    String itemColor;
+    String itemSize;
+    String itemHeight;
+    String itemShape;
+
+
+    ArrayList<TicketModel> listOfTickets = ticketAccessPoint.ticketList();
+
+    int i = 1;
+
+    String countInString;
+
+    System.out.println("---INSERT/LIST TICKET TEST---");
+    
+ //   TicketModel ticketInput = new TicketModel ("1256677706092025", ItemType.BOTTLES, "uhh maybe highlighter yellow", "a lil too big", "taller than robert pattinson", "40x2 verities");
+
+  //  ticketAccessPoint.inputNewTicket(ticketInput);
+    
+    for (TicketModel ticket : listOfTickets){
+
+      ticketID = ticket.getTicketID();
+      ticketType = ticket.getTicketType();
+      itemColor = ticket.getItemColor();
+      itemSize = ticket.getItemSize();
+      itemHeight = ticket.getItemHeight();
+      itemShape = ticket.getItemShape();
+
+      countInString = Integer.toString(i);
+
+      System.out.println("ticket #" + countInString);
+      System.out.println("ticket ID: "+  ticketID);
+      System.out.println("ticket type: " + ticketType.name());
+      System.out.println("item color: " + itemColor);
+      System.out.println("item size: " + itemSize);
+      System.out.println("item height: " + itemHeight);
+      System.out.println("item shape: " + itemShape);
+
+      i++;
+    }
+
+    System.out.println("---SPECIFIC DATA ACCESS TEST---");
+
+
+    TicketModel ticketQueryResult = ticketAccessPoint.ticketData(12578787);
+
+    ticketID = ticketQueryResult.getTicketID();
+    ticketType = ticketQueryResult.getTicketType();
+    itemColor = ticketQueryResult.getItemColor();
+    itemSize = ticketQueryResult.getItemSize();
+    itemHeight = ticketQueryResult.getItemHeight();
+    itemShape = ticketQueryResult.getItemShape();
+
+    System.out.println("Ticket Query Result: ");
+
+    System.out.println("ticket ID: "+  ticketID);
+    System.out.println("ticket type: " + ticketType.name());
+    System.out.println("item color: " + itemColor);
+    System.out.println("item size: " + itemSize);
+    System.out.println("item height: " + itemHeight);
+    System.out.println("item shape: " + itemShape);
+
+    TicketModel ticketQueryResultString = ticketAccessPoint.ticketData("12566777");
+
+    ticketID = ticketQueryResultString.getTicketID();
+    ticketType = ticketQueryResultString.getTicketType();
+    itemColor = ticketQueryResultString.getItemColor();
+    itemSize = ticketQueryResultString.getItemSize();
+    itemHeight = ticketQueryResultString.getItemHeight();
+    itemShape = ticketQueryResultString.getItemShape();
+
+    System.out.println("Ticket Query Result: ");
+
+    System.out.println("ticket ID: "+  ticketID);
+    System.out.println("ticket type: " + ticketType.name());
+    System.out.println("item color: " + itemColor);
+    System.out.println("item size: " + itemSize);
+    System.out.println("item height: " + itemHeight);
+    System.out.println("item shape: " + itemShape);
+
+
+    
   }
 }
