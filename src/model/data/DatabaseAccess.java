@@ -47,8 +47,26 @@ public abstract class DatabaseAccess {
 
       catch (SQLException e){
 
-        System.out.println("SQL ERROR:" + e.getMessage());
+        System.out.println("ERROR:" + e.getMessage());
       }
+      catch (Exception e){
+
+        System.out.println("ERROR:" + e.getMessage());
+      }
+    }
+
+    //protected abstract String generateInsertString();
+
+    protected void printError(SQLException e){
+
+      System.out.println("ERROR: " + e.getMessage());
+
+    }
+
+    protected void printError(Exception e){
+
+      System.out.println("UNEXPECTED ERROR: " + e.getMessage());
+
     }
 
 }

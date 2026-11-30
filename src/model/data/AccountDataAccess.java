@@ -1,7 +1,6 @@
 import objects.AccountModel;
 import objects.UserModel;
 import objects.StaffModel;
-
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.sql.SQLException;
@@ -35,7 +34,6 @@ public class AccountDataAccess extends DatabaseAccess {
           result = true;
 
         }
-
         else if (queriedString == null)
 
           throw new Exception("email not found");
@@ -45,21 +43,21 @@ public class AccountDataAccess extends DatabaseAccess {
 
     catch (SQLException e){
 
-        System.out.println("ERROR: " + e.getMessage());
+      super.printError(e);
  
     }
 
     catch (Exception e){
-
-      System.out.println("UNEXPECTED ERROR: " + e.getMessage());
+      
+      super.printError(e);
 
     }
 
     finally {
+ 
+      super.closeOpenClasses();
 
-        super.closeOpenClasses();
-
-        return result;
+      return result;
 
     }
   }
@@ -84,7 +82,8 @@ public class AccountDataAccess extends DatabaseAccess {
 
     catch (Exception e){
 
-      System.out.println("ERROR: " + e.getMessage());
+      super.printError(e);
+
     }
 
     return "null";
@@ -112,7 +111,7 @@ public class AccountDataAccess extends DatabaseAccess {
 
     catch (SQLException e){
 
-      System.out.println("ERROR: " + e.getMessage());
+      super.printError(e);
 
     }
 
@@ -121,7 +120,6 @@ public class AccountDataAccess extends DatabaseAccess {
       super.closeOpenClasses();
 
       return isVerified;
-
 
     }
   }
@@ -149,17 +147,15 @@ public class AccountDataAccess extends DatabaseAccess {
 
     catch (SQLException e){
 
-      System.out.println("ERROR: " + e.getMessage());
+      super.printError(e);
 
     }
 
     finally {
 
       super.closeOpenClasses();
-
-      super.closeOpenClasses();
+ 
       return isVerified;
-
 
     }
   }
@@ -186,7 +182,7 @@ public class AccountDataAccess extends DatabaseAccess {
 
     catch (SQLException e){
 
-      System.out.println("ERROR: " + e.getMessage());
+      super.printError(e);
     }
 
     finally{
@@ -253,15 +249,16 @@ public class AccountDataAccess extends DatabaseAccess {
     
     catch (SQLException e){
 
-      System.out.println("ERROR: " + e.getMessage());
+      super.printError(e);
 
     }
 
     finally{
 
-    super.closeOpenClasses();
+      super.closeOpenClasses();
 
-    return accountResult;
+      return accountResult;
+
 
     }
   }
