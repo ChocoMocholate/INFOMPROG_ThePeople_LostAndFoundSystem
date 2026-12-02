@@ -25,6 +25,7 @@ public class LoginView extends View {
     private JTextField email_field;
     private JPasswordField password_field;
     private JButton login_button;
+    private JButton staff_login_button;
 
     // ------------------------------------------- VIEW-BASED FUNCTIONS -----------------------------------------------
     public LoginView(ViewDisplay view_display) {
@@ -98,6 +99,9 @@ public class LoginView extends View {
         this.login_button = new JButton("LOGIN");
         this.login_button.addActionListener(this);
 
+        this.staff_login_button = new JButton("STAFF LOGIN");
+        this.staff_login_button.addActionListener(this);
+
 
 
         /* -------------------------------------------------- */
@@ -108,13 +112,19 @@ public class LoginView extends View {
         login_page.add(email_section);
         login_page.add(password_section);
         login_page.add(login_button);
+        login_page.add(staff_login_button);
     }
 
     public void actionPerformed(ActionEvent ae) {
         // LOGIN_BUTTON -> HOME_PAGE
         if (ae.getSource() == login_button) {
             super.sendTransition("User Home Page");
-            this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING I
+            this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING IN
+        }
+
+        if (ae.getSource() == staff_login_button) {
+            super.sendTransition("Staff Home Page");
+            this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
         }
 
         // TASK: Have login_button check first if email_verified and key_verified

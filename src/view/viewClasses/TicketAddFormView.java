@@ -29,6 +29,7 @@ public class TicketAddFormView extends View {
     private JTextField item_size_field;
     private JTextField item_height_field;
     private JTextField item_shape_field;
+    private JTextField item_description_field;
 
     private JButton confirm_button;
     private JButton return_button;
@@ -138,7 +139,7 @@ public class TicketAddFormView extends View {
         //item_height_section.setLayout(new BoxLayout(item_height_section, BoxLayout.Y_AXIS));
         //item_height_section.setBorder(BorderFactory.createEmptyBorder(0, 35, 240, 100));
 
-        JLabel item_height_header = new JLabel("Item Size (Not Required):");
+        JLabel item_height_header = new JLabel("Item Height (Not Required):");
         item_height_header.setFont(new Font("Sans Serif", Font.BOLD, 15));
         item_height_header.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -155,7 +156,7 @@ public class TicketAddFormView extends View {
         //item_shape_section.setLayout(new BoxLayout(item_shape_section, BoxLayout.Y_AXIS));
         //item_shape_section.setBorder(BorderFactory.createEmptyBorder(0, 35, 240, 100));
 
-        JLabel item_shape_header = new JLabel("Item Size (Not Required):");
+        JLabel item_shape_header = new JLabel("Item Shape (Not Required):");
         item_shape_header.setFont(new Font("Sans Serif", Font.BOLD, 15));
         item_shape_header.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -165,6 +166,14 @@ public class TicketAddFormView extends View {
 
         //item_shape_section.add(item_header);
         //item_shape_section.add(item_field);
+
+        JLabel item_description_header = new JLabel("Item Description (Not Required):");
+        item_description_header.setFont(new Font("Sans Serif", Font.BOLD, 15));
+        item_description_header.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        this.item_description_field = new JTextField(15);
+        this.item_description_field.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_description_field.addActionListener(this);
 
 
         // ADDING ALL
@@ -186,6 +195,8 @@ public class TicketAddFormView extends View {
         // details_section.add(item_shape_section);
         details_section.add(item_shape_header);
         details_section.add(item_shape_field);
+        details_section.add(item_description_header);
+        details_section.add(item_description_field);
 
 
         /* -------------------------------------------------- */
@@ -224,8 +235,6 @@ public class TicketAddFormView extends View {
         }
         
     }
-
-
 
 
     public JPanel getTicketAddPage() {

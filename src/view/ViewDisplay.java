@@ -5,6 +5,7 @@ import view.viewClasses.LoginView;
 import view.viewClasses.TicketAddFormView;
 import view.viewClasses.TicketRequestListView;
 import view.viewClasses.UserHomeView;
+import view.viewClasses.StaffHomeView;
 
 // JAVA SWING
 import javax.swing.JPanel;
@@ -24,6 +25,7 @@ public class ViewDisplay {
     private UserHomeView user_home = new UserHomeView(this);
     private TicketRequestListView ticket_request_list = new TicketRequestListView(this);
     private TicketAddFormView ticket_add_form = new  TicketAddFormView(this);
+    private StaffHomeView staff_home = new StaffHomeView(this);
     
 
     public void addComponentToPane(Container pane) {
@@ -32,12 +34,14 @@ public class ViewDisplay {
         JPanel user_home_view_card = user_home.getHomePage();
         JPanel ticket_request_list_card = ticket_request_list.getTicketRequestPage();
         JPanel ticket_add_card = ticket_add_form.getTicketAddPage();
+        JPanel staff_home_card = staff_home.getHomePage();
 
         current_view = new JPanel(new CardLayout());
         // LOGIN
         current_view.add(login_card, "Login Page");
         // HOME PAGES
         current_view.add(user_home_view_card, "User Home Page");
+        current_view.add(staff_home_card, "Staff Home Page");
         // USER TICKETS
         current_view.add(ticket_request_list_card, "Ticket Request Page");
         current_view.add(ticket_add_card, "Add Ticket Page");
