@@ -108,6 +108,9 @@ public class StaffHomeView extends View {
         if (source == logout_button) {
             super.sendTransition("Login Page");
         }
+        else if (source == ticket_inspection_list_button) {
+            super.sendTransition("Ticket Inspection Page");
+        }
     }
 
     public JPanel getHomePage() {
