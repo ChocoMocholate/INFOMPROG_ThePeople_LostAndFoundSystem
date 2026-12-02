@@ -21,13 +21,17 @@ public abstract class DatabaseAccess {
 
         connection = DriverManager.getConnection(url,user,password);
 
-      } catch (ClassNotFoundException e){
+      } 
+
+      catch (ClassNotFoundException e){
 
         System.out.println("ERROR: JDBC driver not found :(");
 
-      } catch (SQLException e){
+      } 
 
-        System.out.println("ERROR:" + e.getMessage());
+      catch (SQLException e){
+
+        printError(e);
 
       }
 
@@ -47,11 +51,13 @@ public abstract class DatabaseAccess {
 
       catch (SQLException e){
 
-        System.out.println("ERROR:" + e.getMessage());
+      printError(e);
+
       }
       catch (Exception e){
 
-        System.out.println("ERROR:" + e.getMessage());
+        printError(e);
+
       }
     }
 
