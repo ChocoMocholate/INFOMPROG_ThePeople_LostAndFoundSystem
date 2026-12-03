@@ -20,77 +20,21 @@ import java.awt.Font;
 import java.awt.event.ActionEvent;
 
 public class UserHomeView extends View {
-    JPanel home_page;
-    JButton request_list_button;
-    JButton announcement_list_button;
-    JButton logout_button;
+    private JLabel header;
+    private JLabel instructions;
+
+    private JPanel home_page;
+    private JPanel button_section;
+    private JButton request_list_button;
+    private JButton announcement_list_button;
+    private JButton logout_button;
 
     public UserHomeView(ViewDisplay view_display) {
-        super(view_display);
-        this.home_page = new JPanel();
-        home_page.setLayout(new BoxLayout(home_page, BoxLayout.Y_AXIS));
-
-        /* -------------------------------------------------- */
-        /* --------------------- HEADER --------------------- */
-        /* -------------------------------------------------- */
-        JLabel header = new JLabel("Welcome to the Lost and Found System!", SwingConstants.CENTER);
-        header.setFont(new Font("Sans Serif", Font.BOLD, 30));
-        header.setAlignmentX(Component.LEFT_ALIGNMENT);
-        header.setBorder(BorderFactory.createEmptyBorder(20, 30, 0, 0));
-
-
-        
-        /* -------------------------------------------------- */
-        /* ------------------ INSTRUCTIONS ------------------ */
-        /* -------------------------------------------------- */
-        JLabel instructions = new JLabel("Please choose one of the following options: ", SwingConstants.LEFT);
-        instructions.setFont(new Font("Sans Serif", Font.ITALIC, 20));
-        instructions.setAlignmentX(Component.LEFT_ALIGNMENT);
-        instructions.setBorder(BorderFactory.createEmptyBorder(15, 50, 0, 0));
-
-
-
-        /* -------------------------------------------------- */
-        /* ----------------- BUTTON SECTION ----------------- */
-        /* -------------------------------------------------- */
-        JPanel button_section = new JPanel();
-        button_section.setLayout(new BoxLayout(button_section, BoxLayout.Y_AXIS));
-        button_section.setBorder(BorderFactory.createEmptyBorder(25, 70, 0, 0));
-
-        this.request_list_button = new JButton("View Your Ticket List");
-        this.request_list_button.addActionListener(this);
-        this.request_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
-        this.request_list_button.setHorizontalAlignment(SwingConstants.CENTER);
-
-
-        this.announcement_list_button = new JButton("View Announcements");
-        this.announcement_list_button.addActionListener(this);
-        this.announcement_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
-        this.announcement_list_button.setHorizontalAlignment(SwingConstants.CENTER);
-
-
-        this.logout_button = new JButton("Log Out");
-        this.logout_button.addActionListener(this);
-        this.logout_button.setAlignmentX(Component.LEFT_ALIGNMENT);
-        this.logout_button.setHorizontalAlignment(SwingConstants.CENTER);
-
-
-        button_section.add(request_list_button);
-        home_page.add(Box.createVerticalStrut(25));
-        button_section.add(announcement_list_button);
-        home_page.add(Box.createVerticalStrut(25));
-        button_section.add(logout_button);
-
-        /* -------------------------------------------------- */
-        /* ------------------- MAIN PANEL ------------------- */
-        /* -------------------------------------------------- */
-        home_page.add(header);
-        home_page.add(Box.createVerticalStrut(20));
-        home_page.add(instructions);
-        home_page.add(Box.createVerticalStrut(10));
-        home_page.add(button_section);
+        super(view_display, true);
     }
 
+
+    // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
     public void actionPerformed(ActionEvent ae) {
         Object source = ae.getSource();
 
@@ -102,6 +46,75 @@ public class UserHomeView extends View {
         }
     }
 
+    protected void setUpLabels() {
+        /* -------------------------------------------------- */
+        /* --------------------- HEADER --------------------- */
+        /* -------------------------------------------------- */
+        this.header = new JLabel("Welcome to the Lost and Found System!", SwingConstants.CENTER);
+        this.header.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.header.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.header.setBorder(BorderFactory.createEmptyBorder(20, 30, 0, 0));
+
+
+        /* -------------------------------------------------- */
+        /* ------------------ INSTRUCTIONS ------------------ */
+        /* -------------------------------------------------- */
+        this.instructions = new JLabel("Please choose one of the following options: ", SwingConstants.LEFT);
+        this.instructions.setFont(new Font("Sans Serif", Font.ITALIC, 20));
+        this.instructions.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.instructions.setBorder(BorderFactory.createEmptyBorder(15, 50, 0, 0));
+    }
+    
+    protected void setUpButtons() {
+        this.button_section = new JPanel();
+        this.button_section.setLayout(new BoxLayout(button_section, BoxLayout.Y_AXIS));
+        this.button_section.setBorder(BorderFactory.createEmptyBorder(25, 70, 0, 0));
+
+        JPanel button_section = new JPanel();
+        button_section.setLayout(new BoxLayout(button_section, BoxLayout.Y_AXIS));
+        button_section.setBorder(BorderFactory.createEmptyBorder(25, 70, 0, 0));
+
+        this.request_list_button = new JButton("View Your Ticket List");
+        super.setButtonFunction(request_list_button);
+        this.request_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.request_list_button.setHorizontalAlignment(SwingConstants.CENTER);
+
+
+        this.announcement_list_button = new JButton("View Announcements");
+        super.setButtonFunction(announcement_list_button);
+        this.announcement_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.announcement_list_button.setHorizontalAlignment(SwingConstants.CENTER);
+
+
+        this.logout_button = new JButton("Log Out");
+        super.setButtonFunction(logout_button);
+        this.logout_button.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.logout_button.setHorizontalAlignment(SwingConstants.CENTER);
+
+
+        this.button_section.add(request_list_button);
+        this.button_section.add(Box.createVerticalStrut(25));
+        this.button_section.add(announcement_list_button);
+        this.button_section.add(Box.createVerticalStrut(25));
+        this.button_section.add(logout_button);
+    }
+
+    protected void setUpPage() {
+        this.home_page = new JPanel();
+        home_page.setLayout(new BoxLayout(home_page, BoxLayout.Y_AXIS));
+
+        home_page.add(this.header);
+        home_page.add(Box.createVerticalStrut(20));
+        home_page.add(instructions);
+        home_page.add(Box.createVerticalStrut(10));
+        home_page.add(button_section);
+    }
+
+
+
+
+
+    // ----------------------------------------- CHILD SPECIFIC FUNCTIONS ---------------------------------------------
     public JPanel getHomePage() {
         return this.home_page;
     }
