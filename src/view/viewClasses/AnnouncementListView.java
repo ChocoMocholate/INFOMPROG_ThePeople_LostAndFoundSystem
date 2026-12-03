@@ -83,6 +83,7 @@ public class AnnouncementListView extends View implements ListDisplay {
         this.announcement_list_page = new JPanel();
         this.announcement_list_page.setLayout(new BoxLayout(announcement_list_page, BoxLayout.Y_AXIS));
 
+        this.announcement_list_page.add(header);
         this.announcement_list_page.add(list_scroller);
         this.announcement_list_page.add(return_button);
     }

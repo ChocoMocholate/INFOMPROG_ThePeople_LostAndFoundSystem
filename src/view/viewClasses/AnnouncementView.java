@@ -82,6 +82,7 @@ public class AnnouncementView extends View {
         this.announcement_page.add(announcement_date);
         this.announcement_page.add(Box.createVerticalStrut(25));
         this.announcement_page.add(announcement);
+        this.announcement_page.add(Box.createVerticalStrut(80));
         this.announcement_page.add(return_button);
     }
 
