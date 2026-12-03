@@ -1,5 +1,7 @@
 package view;
 
+import view.viewClasses.AnnouncementListView;
+import view.viewClasses.AnnouncementView;
 // viewClasses
 import view.viewClasses.LoginView;
 import view.viewClasses.TicketAddFormView;
@@ -30,6 +32,9 @@ public class ViewDisplay {
     private TicketAddFormView ticket_add_form = new  TicketAddFormView(this);
     private StaffHomeView staff_home = new StaffHomeView(this);
     private TicketInspectionListView ticket_inspection_list = new TicketInspectionListView(this);
+
+    private AnnouncementListView announcement_list = new AnnouncementListView(this);
+    private AnnouncementView announcement = new AnnouncementView(this);
     
 
     public void addComponentToPane(Container pane) {
@@ -41,6 +46,9 @@ public class ViewDisplay {
         JPanel ticket_add_card = ticket_add_form.getTicketAddPage();
         JPanel staff_home_card = staff_home.getHomePage();
         JPanel ticket_inspection_card = ticket_inspection_list.getTicketInspectionPage();
+
+        JPanel announcement_list_card = announcement_list.getAnnouncementListPage();
+        JPanel announcement_card = announcement.getAnnouncementPage();
 
         current_view = new JPanel(new CardLayout());
         // LOGIN
@@ -54,6 +62,9 @@ public class ViewDisplay {
         current_view.add(ticket_add_card, "Add Ticket Page");
         // STAFF TICKET MANAGEMENT
         current_view.add(ticket_inspection_card, "Ticket Inspection Page");
+        // ANNOUNCEMENTS
+        current_view.add(announcement_list_card, "Announcement List Page");
+        current_view.add(announcement_card, "Announcement Page");
 
 
 

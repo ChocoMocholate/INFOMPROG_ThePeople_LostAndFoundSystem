@@ -46,7 +46,7 @@ public class TicketRequestView extends View {
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
     protected void setUpLabels() {
-        // TODO: WHEN SETTING UP LABELS, CALL TICKETCONTROLLER
+        // TODO: WHEN SETTING UP LABELS, CALL TICKET CONTROLLER
         this.header = new JLabel("TICKET VIEW PAGE");
         this.header.setFont(new Font("Sans Serif", Font.BOLD, 50));
         this.header.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -60,7 +60,7 @@ public class TicketRequestView extends View {
         this.ticket_type = new JLabel("Item Type: N/A");
         this.ticket_type.setFont(new Font("Sans Serif", Font.BOLD, 30));
         this.ticket_type.setAlignmentX(Component.LEFT_ALIGNMENT);
-        this.ticket.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+        this.ticket_type.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
 
         this.ticket_color = new JLabel("Item Color: N/A");
         this.ticket_color.setFont(new Font("Sans Serif", Font.BOLD, 30));
@@ -97,6 +97,8 @@ public class TicketRequestView extends View {
         this.ticket_page = new JPanel();
         this.ticket_page.setLayout(new BoxLayout(ticket_page, BoxLayout.Y_AXIS));
 
+        this.ticket_page.add(this.header);
+        this.ticket_page.add(Box.createVerticalStrut(40));
         this.ticket_page.add(this.ticket);
         this.ticket_page.add(Box.createVerticalStrut(20));
         this.ticket_page.add(this.ticket_type);

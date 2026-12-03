@@ -44,6 +44,9 @@ public class UserHomeView extends View {
         else if (source == request_list_button) {
             super.sendTransition("Ticket Request Page");
         }
+        else if (source == announcement_list_button) {
+            super.sendTransition("Announcement List Page");
+        }
     }
 
     protected void setUpLabels() {
