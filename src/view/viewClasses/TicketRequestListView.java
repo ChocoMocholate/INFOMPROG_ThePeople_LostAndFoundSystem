@@ -10,6 +10,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JList;
+import javax.swing.event.ListSelectionEvent;
 import javax.swing.JScrollPane;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -88,6 +89,7 @@ public class TicketRequestListView extends View implements ListDisplay {
         this.ticket_list.setSelectionMode(ListSelectionModel.SINGLE_INTERVAL_SELECTION);
         this.ticket_list.setLayoutOrientation(JList.VERTICAL_WRAP);
         this.ticket_list.setVisibleRowCount(-1);
+        this.ticket_list.addListSelectionListener(this);
 
         this.list_scroller = new JScrollPane(ticket_list);
         this.list_scroller.setBorder(BorderFactory.createEmptyBorder(10, 20, 30, 100));
@@ -117,7 +119,9 @@ public class TicketRequestListView extends View implements ListDisplay {
         this.ticket_list_page.add(button_section);
     }
 
-    
+    public void valueChanged(ListSelectionEvent e) {
+        super.sendTransition("Ticket Page");
+    }
     // ----------------------------------------------------------------------------------------------------------------
 
 

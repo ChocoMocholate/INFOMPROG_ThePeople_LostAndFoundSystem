@@ -1,5 +1,7 @@
 package view.viewClasses.interfaces;
 
-public interface ListDisplay {
+import javax.swing.event.ListSelectionListener;
+
+public interface ListDisplay extends ListSelectionListener {
     void setUpList();
 }

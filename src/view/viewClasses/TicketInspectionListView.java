@@ -10,6 +10,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JList;
+import javax.swing.event.ListSelectionEvent;
 import javax.swing.JScrollPane;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -103,6 +104,10 @@ public class TicketInspectionListView extends View implements ListDisplay {
         this.ticket_list_page.add(header);
         this.ticket_list_page.add(list_scroller);
         this.ticket_list_page.add(button_section);
+    }
+
+    public void valueChanged(ListSelectionEvent e) {
+        // TODO: Have index passing to choose the appropriate ticket
     }
 
     // ----------------------------------------- CHILD SPECIFIC FUNCTIONS ---------------------------------------------

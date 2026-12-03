@@ -4,6 +4,7 @@ package view;
 import view.viewClasses.LoginView;
 import view.viewClasses.TicketAddFormView;
 import view.viewClasses.TicketRequestListView;
+import view.viewClasses.TicketRequestView;
 import view.viewClasses.UserHomeView;
 import view.viewClasses.StaffHomeView;
 import view.viewClasses.TicketInspectionListView;
@@ -25,6 +26,7 @@ public class ViewDisplay {
     private LoginView login = new LoginView(this);
     private UserHomeView user_home = new UserHomeView(this);
     private TicketRequestListView ticket_request_list = new TicketRequestListView(this);
+    private TicketRequestView ticket_request = new TicketRequestView(this);
     private TicketAddFormView ticket_add_form = new  TicketAddFormView(this);
     private StaffHomeView staff_home = new StaffHomeView(this);
     private TicketInspectionListView ticket_inspection_list = new TicketInspectionListView(this);
@@ -35,6 +37,7 @@ public class ViewDisplay {
         JPanel login_card = login.getLoginPage();
         JPanel user_home_view_card = user_home.getHomePage();
         JPanel ticket_request_list_card = ticket_request_list.getTicketRequestPage();
+        JPanel ticket_request_card = ticket_request.getTicketRequestPage();
         JPanel ticket_add_card = ticket_add_form.getTicketAddPage();
         JPanel staff_home_card = staff_home.getHomePage();
         JPanel ticket_inspection_card = ticket_inspection_list.getTicketInspectionPage();
@@ -47,6 +50,7 @@ public class ViewDisplay {
         current_view.add(staff_home_card, "Staff Home Page");
         // USER TICKETS
         current_view.add(ticket_request_list_card, "Ticket Request Page");
+        current_view.add(ticket_request_card, "Ticket Page");
         current_view.add(ticket_add_card, "Add Ticket Page");
         // STAFF TICKET MANAGEMENT
         current_view.add(ticket_inspection_card, "Ticket Inspection Page");
