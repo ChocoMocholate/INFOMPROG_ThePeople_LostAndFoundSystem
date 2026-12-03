@@ -59,7 +59,7 @@ public class AccountDataAccess extends DatabaseAccess {
     }
   }
 
-  private String generateQueryString(String accountType){
+  private String generateQueryString(String accountType) {
 
     try {
 
@@ -136,7 +136,11 @@ public class AccountDataAccess extends DatabaseAccess {
   
       super.results = super.statement.executeQuery("SELECT staff_password FROM account INNER JOIN operational_staff ON account.account_id = operational_staff.staff_id WHERE staff_password LIKE\"" + accountPassword + "\"" );
   
-      while(super.results.next()) if  (accountPassword.equals(super.results.getString("staff_password"))) isVerified = true;
+      while(super.results.next()) 
+
+        if  (accountPassword.equals(super.results.getString("staff_password"))) 
+
+          isVerified = true;
 
       super.closeOpenClasses();
 
@@ -157,7 +161,7 @@ public class AccountDataAccess extends DatabaseAccess {
     }
   }
 
-  public String typeOfAccount(int accountID) throws SQLException, ClassNotFoundException {
+  public String typeOfAccount(int accountID) {
  
     String accountType = "NULL";
  
@@ -170,9 +174,13 @@ public class AccountDataAccess extends DatabaseAccess {
 
       while (super.results.next()){
 
-        //System.out.println(super.results.getString("name")); 
-      if( super.results.getInt("staff_id") == accountID) accountType = "operational_staff";
-      else accountType = "system_user";
+      if( super.results.getInt("staff_id") == accountID) 
+
+        accountType = "operational_staff";
+
+      else 
+
+        accountType = "system_user";
 
       }
     }
@@ -258,5 +266,85 @@ public class AccountDataAccess extends DatabaseAccess {
 
 
     }
+  }
+
+  public void inputNewAccount(AccountModel inputAccount, String typeOfAccount, String password){
+
+    try {
+
+      super.connectToDatabase();
+
+      super.statement = super.connection.createStatement();
+
+      String name = inputAccount.getName();
+      String email = inputAccount.getEmail();
+      int accountID = inputAccount.getAccountID();
+      String phoneNumber = inputAccount.getPhoneNumber();
+
+      String query = generateInsertString(name, email, accountID, phoneNumber);
+
+      int resultOne = statement.executeUpdate(query);
+
+      if (typeOfAccount.equals("system_user")){
+
+        String profession = ((UserModel)inputAccount).getProfession();
+      
+        query = generateInsertString(accountID, profession);
+
+      }
+
+      else
+
+        query = generateInsertString(password, accountID);
+      
+      int resultTwo = statement.executeUpdate(query);
+      
+      if (resultOne > 0 && resultTwo > 0)
+
+        System.out.println("insertion success");
+
+      else
+
+        throw new Exception ("insertion unsuccessful");
+      
+    }
+
+    catch (SQLException e){
+
+      super.printError(e);
+
+    }
+
+    catch (Exception e){
+
+      super.printError(e);
+      
+    }
+
+    finally {
+      
+      super.closeOpenClasses();
+
+    }
+  }
+
+  public String generateInsertString(String name, String email , int accountID, String phoneNumber){
+    
+    String accountIdString = Integer.toString(accountID);
+
+    return "INSERT INTO account values(\'" + name + "\', \'" + email +  "\', \'" + phoneNumber + "\', \'" + accountIdString + "\')";
+
+  }
+
+  public String generateInsertString(String password, int accountID){
+    
+    return "INSERT INTO operational_staff values(\'" + password + "\', \'"   + accountID + "\')";
+
+  }
+
+  public String generateInsertString(int accountID, String profession ){
+    
+    return "INSERT INTO system_user values(\'" + profession + "\', \'"   + accountID + "\')";
+
   }
 }

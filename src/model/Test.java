@@ -79,6 +79,17 @@ public class Test {
     if (accessPoint.fetchAccountData(12578787) != null) 
 
       System.out.println("SUCCESS!");
+
+    System.out.println("---INSERT NEW ACCOUNT TEST---");
+
+    AccountModel newStaff = new StaffModel("Murakami Dela Pena", "murakami_dela_pena@dlsu.edu.ph", 12198765, "9444324506", "NOTAHGN");
+    AccountModel newUser = new UserModel("faculty", "Ned Russin", "ned_russin@dlsu.edu.ph", 12227314, "9272727272");
+
+    System.out.println("Staff Result: ");
+    accessPoint.inputNewAccount(newStaff, "operational_staff", "i_LOVE_prog_THREE");
+
+    System.out.println("User Result: ");
+    accessPoint.inputNewAccount(newUser, "system_user", "n/a");
     
     System.out.println("\n\n");
     System.out.println("---[TICKET MODEL/DATA ACCESS TESTING]---");

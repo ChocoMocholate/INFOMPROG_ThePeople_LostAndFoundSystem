@@ -8,11 +8,12 @@ import java.util.ArrayList;
 public class TicketDataAccess extends DatabaseAccess {
   
 //  @Override
-  protected String generateInsertString(String ticketID, ItemType ticketType, String itemColor, String itemSize, String itemHeight, String itemShape){
+  private String generateInsertString(String ticketID, ItemType ticketType, String itemColor, String itemSize, String itemHeight, String itemShape){
 
     return "INSERT INTO ticket values(\'" + ticketID + "\', \'" + ticketType.name() +  "\', \'" + itemColor + "\', \'" + itemSize + "\', \'" + itemHeight + "\', \'" + itemShape + "\')";
 
   }
+
   public ArrayList<TicketModel> ticketList(){
 
     ArrayList<TicketModel> tickets = new ArrayList<>();
