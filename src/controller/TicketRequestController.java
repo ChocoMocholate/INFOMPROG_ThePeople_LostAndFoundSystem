@@ -63,11 +63,7 @@ public class TicketRequestController implements ListSelectionListener {
      * labels to the list view. Call this again when the list should be refreshed.
      */
     public void loadTicketsForCurrentAccount() {
-        // ticketList() currently returns all tickets, so filter by the account
-        // prefix used in ticket IDs. A dedicated data-access query would be more
-        // efficient once the model/data-access layer is ready for that change.
-        // ticketList() currently catches database errors and returns an empty list,
-        // so a database failure can appear to this controller as "no tickets."
+        // ticketList() currently returns all tickets, so filter by the account prefix used in ticket IDs.
         List<TicketModel> accountTickets = new ArrayList<>();
         List<String> ticketLabels = new ArrayList<>();
 
