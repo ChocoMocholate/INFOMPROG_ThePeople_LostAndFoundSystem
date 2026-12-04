@@ -2,12 +2,14 @@ package view.viewClasses;
 
 // JAVA VIEW
 import view.ViewDisplay;
+import view.viewClasses.interfaces.ComboBox;
 
 // JAVA SWING
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.BorderFactory;
+import javax.swing.JComboBox;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 
@@ -18,7 +20,7 @@ import java.awt.Font;
 // JAVA EVENT
 import java.awt.event.ActionEvent;
 
-public class TicketRequestView extends View {
+public class TicketView extends View implements ComboBox {
     private JLabel header;
     private JLabel ticket;
     private JLabel ticket_type;
@@ -29,11 +31,21 @@ public class TicketRequestView extends View {
     private JLabel ticket_description;
 
     private JButton return_button;
+    // STAFF ONLY
+    private String[] box_options = {" UNDER INSPECTION ", " UNSUCCESSFUL ", " FOR RETRIEVAL ", " COMPLETE "};
+    private JComboBox<String> status_update_box = new JComboBox<String>(box_options);
+    
 
     private JPanel ticket_page;
 
-    public TicketRequestView(ViewDisplay view_display) {
-        super(view_display, true);
+    public TicketView(ViewDisplay view_display) {
+        // INITIALIZATION
+        super(view_display, false);
+
+        // ABSTRACT
+        setUpLabels();
+        setUpButtons();
+        setUpPage();
     }
 
     public void actionPerformed(ActionEvent ae) {
@@ -42,6 +54,8 @@ public class TicketRequestView extends View {
         if (source == return_button) {
             super.sendTransition("Ticket Request Page");
         }
+
+        // TODO: CREATE FUNCTIONALITY
     }
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
@@ -91,6 +105,11 @@ public class TicketRequestView extends View {
     protected void setUpButtons() {
         this.return_button = new JButton("Go Back");
         this.return_button.addActionListener(this);
+    }
+
+    public void setUpComboBox() {
+        this.status_update_box.setSelectedIndex(0);
+        this.status_update_box.addActionListener(this);
     }
 
     protected void setUpPage() {

@@ -23,7 +23,7 @@ import java.awt.Dimension;
 // JAVA EVENT
 import java.awt.event.ActionEvent;
 
-public class TicketInspectionListView extends View implements ListDisplay {
+public class UserTicketListView extends View implements ListDisplay {
     private JLabel header;
 
     private JScrollPane list_scroller;
@@ -34,28 +34,36 @@ public class TicketInspectionListView extends View implements ListDisplay {
     private JPanel ticket_list_page;
     private JList<String> ticket_list = new JList<String>(temp_data);
     private JButton return_button;
-    private JButton manipulate_ticket_button;
+    private JButton add_ticket_button;
+    private JButton remove_ticket_button;
+    
 
-    public TicketInspectionListView(ViewDisplay view_display) {        
+
+    // ------------------------------------------- VIEW-BASED FUNCTIONS -----------------------------------------------
+    public UserTicketListView(ViewDisplay view_display) {
+
         // INITIALIZATION
         super(view_display, false);
 
-        // ABSTRACTION
+        // ABSTRACT
         setUpLabels();
-        setUpButtons();
         setUpList();
+        setUpButtons();
         setUpPage();
+
     }
+
+
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
     public void actionPerformed(ActionEvent ae) {
         Object source = ae.getSource();
 
         if (source == return_button) {
-            super.sendTransition("Staff Home Page");
+            super.sendTransition("User Home Page");
         }
-        else if (source == manipulate_ticket_button) {
-            super.sendTransition(" ----- ");
+        else if (source == add_ticket_button) {
+            super.sendTransition("Add Ticket Page");
         }
     }
 
@@ -67,8 +75,11 @@ public class TicketInspectionListView extends View implements ListDisplay {
     }
 
     protected void setUpButtons() {
-        this.manipulate_ticket_button = new JButton("Manipulate Tickets");
-        this.manipulate_ticket_button.addActionListener(this);
+        this.add_ticket_button = new JButton("Add Ticket");
+        this.add_ticket_button.addActionListener(this);
+
+        this.remove_ticket_button = new JButton("Remove Ticket");
+        this.remove_ticket_button.addActionListener(this);
 
         this.return_button = new JButton("Go Back");
         this.return_button.addActionListener(this);
@@ -78,6 +89,7 @@ public class TicketInspectionListView extends View implements ListDisplay {
         this.ticket_list.setSelectionMode(ListSelectionModel.SINGLE_INTERVAL_SELECTION);
         this.ticket_list.setLayoutOrientation(JList.VERTICAL_WRAP);
         this.ticket_list.setVisibleRowCount(-1);
+        this.ticket_list.addListSelectionListener(this);
 
         this.list_scroller = new JScrollPane(ticket_list);
         this.list_scroller.setBorder(BorderFactory.createEmptyBorder(10, 20, 30, 100));
@@ -88,13 +100,14 @@ public class TicketInspectionListView extends View implements ListDisplay {
         this.ticket_list_page = new JPanel();
         this.ticket_list_page.setLayout(new BoxLayout(ticket_list_page, BoxLayout.Y_AXIS));
 
-
         /* -------------------------------------------------- */
         /* ----------------- BUTTON SECTION ----------------- */
         /* -------------------------------------------------- */
         JPanel button_section = new JPanel();
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.X_AXIS));
-        button_section.add(manipulate_ticket_button);
+
+        button_section.add(add_ticket_button);
+        button_section.add(remove_ticket_button);
         button_section.add(return_button);
 
 
@@ -107,11 +120,13 @@ public class TicketInspectionListView extends View implements ListDisplay {
     }
 
     public void valueChanged(ListSelectionEvent e) {
-        // TODO: Have index passing to choose the appropriate ticket
+        super.sendTransition("Ticket Page");
     }
+    // ----------------------------------------------------------------------------------------------------------------
 
-    // ----------------------------------------- CHILD SPECIFIC FUNCTIONS ---------------------------------------------
-    public JPanel getTicketInspectionPage() {
+
+    // ----------------------------------------- REQUEST SPECIFIC FUNCTIONS --------------------------------------------
+    public JPanel getTicketRequestPage() {
         return this.ticket_list_page;
     }
 }

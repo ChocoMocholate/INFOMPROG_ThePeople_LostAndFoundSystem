@@ -5,11 +5,11 @@ import view.viewClasses.AnnouncementView;
 // viewClasses
 import view.viewClasses.LoginView;
 import view.viewClasses.TicketAddFormView;
-import view.viewClasses.TicketRequestListView;
-import view.viewClasses.TicketRequestView;
+import view.viewClasses.UserTicketListView;
+import view.viewClasses.TicketView;
 import view.viewClasses.UserHomeView;
 import view.viewClasses.StaffHomeView;
-import view.viewClasses.TicketInspectionListView;
+import view.viewClasses.StaffTicketListView;
 
 // JAVA SWING
 import javax.swing.JPanel;
@@ -27,11 +27,11 @@ public class ViewDisplay {
     // INITIALIZATION OF VIEWS
     private LoginView login = new LoginView(this);
     private UserHomeView user_home = new UserHomeView(this);
-    private TicketRequestListView ticket_request_list = new TicketRequestListView(this);
-    private TicketRequestView ticket_request = new TicketRequestView(this);
+    private UserTicketListView ticket_request_list = new UserTicketListView(this);
+    private TicketView ticket_request = new TicketView(this);
     private TicketAddFormView ticket_add_form = new  TicketAddFormView(this);
     private StaffHomeView staff_home = new StaffHomeView(this);
-    private TicketInspectionListView ticket_inspection_list = new TicketInspectionListView(this);
+    private StaffTicketListView ticket_inspection_list = new StaffTicketListView(this);
 
     private AnnouncementListView announcement_list = new AnnouncementListView(this);
     private AnnouncementView announcement = new AnnouncementView(this);
