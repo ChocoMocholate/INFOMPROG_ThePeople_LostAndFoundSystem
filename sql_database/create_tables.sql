@@ -34,6 +34,7 @@ CREATE TABLE ticket(
 
 CREATE TABLE item(
   item_id numeric(12,0),
+  item_name varchar(30),
   item_type ENUM ('ELECTRONICS', 'BOTTLES', 'MISCENLLANEOUS'),
   item_color varchar (60),
   item_size varchar(60),
