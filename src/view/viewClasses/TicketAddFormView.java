@@ -59,7 +59,7 @@ public class TicketAddFormView extends View implements TextFields {
         Object source = ae.getSource();
 
         if (source == return_button) {
-            super.sendTransition("Ticket Request Page");
+            super.sendTransition("User Ticket List Page");
         }
         
     }

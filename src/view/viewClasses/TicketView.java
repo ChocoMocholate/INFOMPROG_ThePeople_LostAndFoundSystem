@@ -45,6 +45,7 @@ public class TicketView extends View implements ComboBox {
         // ABSTRACT
         setUpLabels();
         setUpButtons();
+        setUpComboBox();
         setUpPage();
     }
 
@@ -52,10 +53,11 @@ public class TicketView extends View implements ComboBox {
         Object source = ae.getSource();
 
         if (source == return_button) {
-            super.sendTransition("Ticket Request Page");
+            // TODO: ANOTHER IF THAT CHECKS IF ACCOUNT IS STAFF OR USER
+            super.sendTransition("User Ticket List Page");
         }
 
-        // TODO: CREATE FUNCTIONALITY
+        // TODO: CREATE FUNCTIONALITY FOR THE DROPDOWN BOX
     }
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
@@ -133,6 +135,10 @@ public class TicketView extends View implements ComboBox {
         this.ticket_page.add(this.ticket_description);
         this.ticket_page.add(Box.createVerticalStrut(20));
 
+        // -------------------------------------------------
+        // TODO: ONLY RUN IF ACCOUNT RUNNING PROGRAM IS STAFF
+        this.ticket_page.add(this.status_update_box);
+        // -------------------------------------------------
         this.ticket_page.add(this.return_button);
     }
 

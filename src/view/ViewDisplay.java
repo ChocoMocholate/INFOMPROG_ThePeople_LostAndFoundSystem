@@ -1,7 +1,5 @@
 package view;
 
-import view.viewClasses.AnnouncementListView;
-import view.viewClasses.AnnouncementView;
 // viewClasses
 import view.viewClasses.LoginView;
 import view.viewClasses.TicketAddFormView;
@@ -10,6 +8,9 @@ import view.viewClasses.TicketView;
 import view.viewClasses.UserHomeView;
 import view.viewClasses.StaffHomeView;
 import view.viewClasses.StaffTicketListView;
+import view.viewClasses.ItemListView;
+import view.viewClasses.AnnouncementListView;
+import view.viewClasses.AnnouncementView;
 
 // JAVA SWING
 import javax.swing.JPanel;
@@ -27,11 +28,12 @@ public class ViewDisplay {
     // INITIALIZATION OF VIEWS
     private LoginView login = new LoginView(this);
     private UserHomeView user_home = new UserHomeView(this);
-    private UserTicketListView ticket_request_list = new UserTicketListView(this);
+    private UserTicketListView user_ticket_list = new UserTicketListView(this);
     private TicketView ticket_request = new TicketView(this);
     private TicketAddFormView ticket_add_form = new  TicketAddFormView(this);
     private StaffHomeView staff_home = new StaffHomeView(this);
-    private StaffTicketListView ticket_inspection_list = new StaffTicketListView(this);
+    private StaffTicketListView staff_ticket_list = new StaffTicketListView(this);
+    private ItemListView item_list = new ItemListView(this);
 
     private AnnouncementListView announcement_list = new AnnouncementListView(this);
     private AnnouncementView announcement = new AnnouncementView(this);
@@ -41,11 +43,12 @@ public class ViewDisplay {
         // Task: Initialize all possible views here
         JPanel login_card = login.getLoginPage();
         JPanel user_home_view_card = user_home.getHomePage();
-        JPanel ticket_request_list_card = ticket_request_list.getTicketRequestPage();
+        JPanel user_ticket_list_card = user_ticket_list.getTicketRequestPage();
         JPanel ticket_request_card = ticket_request.getTicketRequestPage();
         JPanel ticket_add_card = ticket_add_form.getTicketAddPage();
         JPanel staff_home_card = staff_home.getHomePage();
-        JPanel ticket_inspection_card = ticket_inspection_list.getTicketInspectionPage();
+        JPanel staff_ticket_card = staff_ticket_list.getTicketInspectionPage();
+        JPanel item_list_card = item_list.getItemListPage();
 
         JPanel announcement_list_card = announcement_list.getAnnouncementListPage();
         JPanel announcement_card = announcement.getAnnouncementPage();
@@ -57,11 +60,13 @@ public class ViewDisplay {
         current_view.add(user_home_view_card, "User Home Page");
         current_view.add(staff_home_card, "Staff Home Page");
         // USER TICKETS
-        current_view.add(ticket_request_list_card, "Ticket Request Page");
+        current_view.add(user_ticket_list_card, "User Ticket List Page");
         current_view.add(ticket_request_card, "Ticket Page");
         current_view.add(ticket_add_card, "Add Ticket Page");
         // STAFF TICKET MANAGEMENT
-        current_view.add(ticket_inspection_card, "Ticket Inspection Page");
+        current_view.add(staff_ticket_card, "Staff Ticket List Page");
+        // STAFF MANAGEMENT
+        current_view.add(item_list_card, "Item List Page");
         // ANNOUNCEMENTS
         current_view.add(announcement_list_card, "Announcement List Page");
         current_view.add(announcement_card, "Announcement Page");

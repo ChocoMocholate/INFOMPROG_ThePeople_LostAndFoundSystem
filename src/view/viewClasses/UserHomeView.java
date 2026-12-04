@@ -25,7 +25,7 @@ public class UserHomeView extends View {
 
     private JPanel home_page;
     private JPanel button_section;
-    private JButton request_list_button;
+    private JButton user_ticket_list_button;
     private JButton announcement_list_button;
     private JButton logout_button;
 
@@ -41,8 +41,8 @@ public class UserHomeView extends View {
         if (source == logout_button) {
             super.sendTransition("Login Page");
         }
-        else if (source == request_list_button) {
-            super.sendTransition("Ticket Request Page");
+        else if (source == user_ticket_list_button) {
+            super.sendTransition("User Ticket List Page");
         }
         else if (source == announcement_list_button) {
             super.sendTransition("Announcement List Page");
@@ -77,10 +77,10 @@ public class UserHomeView extends View {
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.Y_AXIS));
         button_section.setBorder(BorderFactory.createEmptyBorder(25, 70, 0, 0));
 
-        this.request_list_button = new JButton("View Your Ticket List");
-        super.setButtonFunction(request_list_button);
-        this.request_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
-        this.request_list_button.setHorizontalAlignment(SwingConstants.CENTER);
+        this.user_ticket_list_button = new JButton("View Your Ticket List");
+        super.setButtonFunction(user_ticket_list_button);
+        this.user_ticket_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.user_ticket_list_button.setHorizontalAlignment(SwingConstants.CENTER);
 
 
         this.announcement_list_button = new JButton("View Announcements");
@@ -95,7 +95,7 @@ public class UserHomeView extends View {
         this.logout_button.setHorizontalAlignment(SwingConstants.CENTER);
 
 
-        this.button_section.add(request_list_button);
+        this.button_section.add(user_ticket_list_button);
         this.button_section.add(Box.createVerticalStrut(25));
         this.button_section.add(announcement_list_button);
         this.button_section.add(Box.createVerticalStrut(25));

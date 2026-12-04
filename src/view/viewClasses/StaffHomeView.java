@@ -24,7 +24,7 @@ public class StaffHomeView extends View {
     private JLabel instructions;
 
     private JPanel home_page;
-    private JButton ticket_inspection_list_button;
+    private JButton staff_ticket_list_button;
     private JButton schedule_list_button;
     private JButton item_list_button;
     private JButton logout_button;
@@ -42,8 +42,11 @@ public class StaffHomeView extends View {
         if (source == logout_button) {
             super.sendTransition("Login Page");
         }
-        else if (source == ticket_inspection_list_button) {
-            super.sendTransition("Ticket Inspection Page");
+        else if (source == staff_ticket_list_button) {
+            super.sendTransition("Staff Ticket List Page");
+        }
+        else if (source == item_list_button) {
+            super.sendTransition("Item List Page");
         }
     }
 
@@ -68,10 +71,10 @@ public class StaffHomeView extends View {
     }
 
     protected void setUpButtons() {
-        this.ticket_inspection_list_button = new JButton("Tickets List");
-        this.ticket_inspection_list_button.addActionListener(this);
-        this.ticket_inspection_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
-        this.ticket_inspection_list_button.setHorizontalAlignment(SwingConstants.CENTER);
+        this.staff_ticket_list_button = new JButton("Tickets List");
+        this.staff_ticket_list_button.addActionListener(this);
+        this.staff_ticket_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.staff_ticket_list_button.setHorizontalAlignment(SwingConstants.CENTER);
 
 
         this.schedule_list_button = new JButton("Schedules List");
@@ -103,7 +106,7 @@ public class StaffHomeView extends View {
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.Y_AXIS));
         button_section.setBorder(BorderFactory.createEmptyBorder(25, 70, 0, 0));
 
-        button_section.add(ticket_inspection_list_button);
+        button_section.add(staff_ticket_list_button);
         button_section.add(Box.createVerticalStrut(25));
         button_section.add(schedule_list_button);
         button_section.add(Box.createVerticalStrut(25));
