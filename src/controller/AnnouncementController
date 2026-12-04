@@ -19,9 +19,17 @@ import view.viewClasses.AnnouncementView;
 public class AnnouncementController {
     private final AnnouncementView announceView;
     private final AnnouncementListView announceListView;
+    private final ViewDisplay viewDisplay;
 
+    public AnnouncementController(AnnouncementView announceView, AnnouncementListView announceListView, ViewDisplay viewDisplay){
+        this.announceView = Objects.requireNonNull(announceView, "announceView must not be null");
+        this.announceListView = Objects.requireNonNull(announceListView, "announceListView must not be null");
+        this.viewDisplay = Objects.requireNonNull(viewDisplay, "viewDisplay must not be null");
 
-    
+        
+
+    }
+
 
 
 }
