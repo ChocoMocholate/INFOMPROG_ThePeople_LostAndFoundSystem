@@ -23,6 +23,7 @@ CREATE TABLE system_user(
 
 CREATE TABLE ticket(
   ticket_id numeric(16,0),
+  is_resolved boolean DEFAULT FALSE,
   ticket_type ENUM ('ELECTRONICS', 'BOTTLES', 'MISCENLLANEOUS'),
   item_color varchar (60),
   item_size varchar(60),
