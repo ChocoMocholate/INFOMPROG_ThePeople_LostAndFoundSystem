@@ -14,14 +14,6 @@ import view.viewClasses.TicketView;
 import view.viewClasses.UserTicketListView;
 import view.viewClasses.StaffTicketListView;
 
-/*
- * MODEL INTEGRATION NOTES:
- * TicketModel also currently has a constructor syntax error, and its constructor
- * signature does not match calls in TicketDataAccess. Fix those model/data-access
- * mismatches before expecting this controller to compile.
- */
-
-
 /**
  * Coordinates the user's ticket list and selected-ticket detail screens.
  *
@@ -55,7 +47,7 @@ public class TicketRequestController implements ListSelectionListener {
         this.accountIDPrefix = String.format(Locale.ROOT, "%08d", accountID);
 
         this.listView.addTicketSelectionListener(this);
-        
+
         this.detailView.addReturnButtonListener(e -> {
             this.listView.clearTicketSelection();
             this.viewDisplay.detectTransition("Ticket Request Page");
