@@ -20,48 +20,61 @@ import java.awt.Font;
 import java.awt.event.ActionEvent;
 
 public class StaffHomeView extends View {
+    private JLabel header;
+    private JLabel instructions;
+
     private JPanel home_page;
-    private JButton ticket_inspection_list_button;
+    private JButton staff_ticket_list_button;
     private JButton schedule_list_button;
     private JButton item_list_button;
     private JButton logout_button;
 
     public StaffHomeView(ViewDisplay view_display) {
-        super(view_display);
-        this.home_page = new JPanel();
-        home_page.setLayout(new BoxLayout(home_page, BoxLayout.Y_AXIS));
+        super(view_display, true);
+    }
 
+
+
+    // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
+    public void actionPerformed(ActionEvent ae) {
+        Object source = ae.getSource();
+
+        if (source == logout_button) {
+            super.sendTransition("Login Page");
+        }
+        else if (source == staff_ticket_list_button) {
+            super.sendTransition("Staff Ticket List Page");
+        }
+        else if (source == item_list_button) {
+            super.sendTransition("Item List Page");
+        }
+    }
+
+    protected void setUpLabels() {
         /* -------------------------------------------------- */
         /* --------------------- HEADER --------------------- */
         /* -------------------------------------------------- */
-        JLabel header = new JLabel("Welcome to the Lost and Found System!", SwingConstants.CENTER);
-        header.setFont(new Font("Sans Serif", Font.BOLD, 30));
-        header.setAlignmentX(Component.LEFT_ALIGNMENT);
-        header.setBorder(BorderFactory.createEmptyBorder(20, 30, 0, 0));
+        this.header = new JLabel("Welcome to the Lost and Found System!", SwingConstants.CENTER);
+        this.header.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.header.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.header.setBorder(BorderFactory.createEmptyBorder(20, 30, 0, 0));
 
 
 
         /* -------------------------------------------------- */
         /* ------------------ INSTRUCTIONS ------------------ */
         /* -------------------------------------------------- */
-        JLabel instructions = new JLabel("Please choose one of the following options: ", SwingConstants.LEFT);
-        instructions.setFont(new Font("Sans Serif", Font.ITALIC, 20));
-        instructions.setAlignmentX(Component.LEFT_ALIGNMENT);
-        instructions.setBorder(BorderFactory.createEmptyBorder(15, 50, 0, 0));
+        this.instructions = new JLabel("Please choose one of the following options: ", SwingConstants.LEFT);
+        this.instructions.setFont(new Font("Sans Serif", Font.ITALIC, 20));
+        this.instructions.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.instructions.setBorder(BorderFactory.createEmptyBorder(15, 50, 0, 0));
+    }
 
-
-        /* -------------------------------------------------- */
-        /* ----------------- BUTTON SECTION ----------------- */
-        /* -------------------------------------------------- */
-        JPanel button_section = new JPanel();
-        button_section.setLayout(new BoxLayout(button_section, BoxLayout.Y_AXIS));
-        button_section.setBorder(BorderFactory.createEmptyBorder(25, 70, 0, 0));
-
-
-        this.ticket_inspection_list_button = new JButton("Tickets List");
-        this.ticket_inspection_list_button.addActionListener(this);
-        this.ticket_inspection_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
-        this.ticket_inspection_list_button.setHorizontalAlignment(SwingConstants.CENTER);
+    protected void setUpButtons() {
+        this.staff_ticket_list_button = new JButton("Tickets List");
+        this.staff_ticket_list_button.addActionListener(this);
+        this.staff_ticket_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.staff_ticket_list_button.setHorizontalAlignment(SwingConstants.CENTER);
 
 
         this.schedule_list_button = new JButton("Schedules List");
@@ -80,14 +93,25 @@ public class StaffHomeView extends View {
         this.logout_button.addActionListener(this);
         this.logout_button.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.logout_button.setHorizontalAlignment(SwingConstants.CENTER);
+    }
 
+    protected void setUpPage() {
+        this.home_page = new JPanel();
+        this.home_page.setLayout(new BoxLayout(home_page, BoxLayout.Y_AXIS));
 
-        button_section.add(ticket_inspection_list_button);
-        home_page.add(Box.createVerticalStrut(25));
+        /* -------------------------------------------------- */
+        /* ----------------- BUTTON SECTION ----------------- */
+        /* -------------------------------------------------- */
+        JPanel button_section = new JPanel();
+        button_section.setLayout(new BoxLayout(button_section, BoxLayout.Y_AXIS));
+        button_section.setBorder(BorderFactory.createEmptyBorder(25, 70, 0, 0));
+
+        button_section.add(staff_ticket_list_button);
+        button_section.add(Box.createVerticalStrut(25));
         button_section.add(schedule_list_button);
-        home_page.add(Box.createVerticalStrut(25));
+        button_section.add(Box.createVerticalStrut(25));
         button_section.add(item_list_button);
-        home_page.add(Box.createVerticalStrut(25));
+        button_section.add(Box.createVerticalStrut(25));
         button_section.add(logout_button);
 
 
@@ -102,17 +126,8 @@ public class StaffHomeView extends View {
         home_page.add(button_section);
     }
 
-    public void actionPerformed(ActionEvent ae) {
-        Object source = ae.getSource();
 
-        if (source == logout_button) {
-            super.sendTransition("Login Page");
-        }
-        else if (source == ticket_inspection_list_button) {
-            super.sendTransition("Ticket Inspection Page");
-        }
-    }
-
+    // ----------------------------------------- CHILD SPECIFIC FUNCTIONS ---------------------------------------------
     public JPanel getHomePage() {
         return this.home_page;
     }

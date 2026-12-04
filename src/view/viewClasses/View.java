@@ -1,5 +1,8 @@
 package view.viewClasses;
 
+// JAVA SWING
+import javax.swing.JButton;
+
 // JAVA EVENT
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -9,19 +12,32 @@ import view.ViewDisplay;
 public abstract class View implements ActionListener {
     private ViewDisplay view_display;
 
-    public View(ViewDisplay view_display) {
+    // CONSTRUCTOR
+    public View(ViewDisplay view_display, Boolean do_abstract) {
         this.view_display = view_display;
+
+        // ABSTRACT
+        if (do_abstract) {
+            setUpLabels();
+            setUpButtons();
+            setUpPage();
+        }
+
     }
 
-    public void setViewDisplay(ViewDisplay view_display) {
-        this.view_display = view_display;
-    }
-
+    // RECEIVES A SIGNAL TO SEND TO THE CONNECTED VIEW DISPLAY
     public void sendTransition(String new_pane) {
         view_display.detectTransition(new_pane);
     }
 
-    public void actionPerformed(ActionEvent ae) {
-        // TO BE INHERITED AND POLYMOROPHED
+    // SUPER FUNCTIONS
+    protected void setButtonFunction(JButton button) {
+        button.addActionListener(this);
     }
+
+    // ABSTRACT FUNCTIONS
+    public abstract void actionPerformed(ActionEvent ae);
+    protected abstract void setUpPage();
+    protected abstract void setUpButtons();
+    protected abstract void setUpLabels();
 }
