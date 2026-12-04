@@ -73,7 +73,7 @@ public class ItemAddFormView extends View implements TextFields {
         /* -------------------------------------------------- */
         /* ------------------ INSTRUCTIONS ------------------ */
         /* -------------------------------------------------- */
-        this.instructions = new JLabel("Please fill up the form to apply for a ticket: ", SwingConstants.LEFT);
+        this.instructions = new JLabel("Please fill up the form to apply for a item: ", SwingConstants.LEFT);
         this.instructions.setFont(new Font("Sans Serif", Font.ITALIC, 20));
         this.instructions.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.instructions.setBorder(BorderFactory.createEmptyBorder(15, 50, 0, 0));
