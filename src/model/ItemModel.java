@@ -5,9 +5,9 @@ public class ItemModel extends LostAndFoundEntity {
   private String providedName;
   private LocationModel foundLocation;
 
-  ItemModel(String itemID, Date foundDate, String providedName, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription)  {
+  ItemModel(String itemID, Date foundDate, String providedName, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String date)  {
 
-    super(itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription);
+    super(itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription date);
 
     this.itemID = itemID;
     this.foundDate = foundDate;

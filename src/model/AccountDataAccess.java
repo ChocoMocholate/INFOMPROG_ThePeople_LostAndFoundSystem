@@ -199,13 +199,13 @@ public class AccountDataAccess extends DatabaseAccess {
     }
   }
 
-  public AccountModel fetchAccountData(int idNumber) {
+  public AccountModel fetchAccountData(int accountID) {
     
     AccountModel accountResult = null;
 
     try {
 
-      String accountType = typeOfAccount (idNumber);
+      String accountType = typeOfAccount (accountID);
       String queryString = generateQueryString(accountType);
 
       super.connectToDatabase();
@@ -216,7 +216,7 @@ public class AccountDataAccess extends DatabaseAccess {
 
       while (super.results.next()){
 
-        if (super.results.getInt("account_id") == idNumber) {
+        if (super.results.getInt("account_id") == accountID) {
 
           String name = super.results.getString("name");
 

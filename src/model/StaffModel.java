@@ -1,13 +1,24 @@
+import java.util.ArrayList;
+
 public class StaffModel extends AccountModel{
+ 
+  private ArrayList<TicketModel> managedTickets;
   
+  public StaffModel (String name, String email, int accountID,  String phoneNumber){
 
-  //ArrayList<TicketModel> managedTickets;
-    String filePlaceHolder;
+  super (name, email, accountID, phoneNumber);
 
-    public StaffModel (String name, String email, int accountID,  String phoneNumber, String filePlaceHolder){
+  }
 
-    super (name, email, accountID, phoneNumber);
-    this.filePlaceHolder = filePlaceHolder;
+  public void setManagedTickets(ArrayList<TicketModel> managedTickets){
+
+    this.managedTickets = managedTickets;
+
+  }
+
+  public ArrayList<TicketModel> setManagedTickets() {
+
+    return managedTickets;
 
   }
 }

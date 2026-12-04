@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+
 public abstract class LostAndFoundEntity {
 
   private ItemType itemType;
@@ -6,8 +8,9 @@ public abstract class LostAndFoundEntity {
   private String itemHeight;
   private String itemShape;
   private String itemDescription
+  private String itemDate
 
-  LostAndFoundEntity (ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription) {
+  LostAndFoundEntity (ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String itemDate) {
 
     this.itemType = itemType;
 
@@ -21,7 +24,21 @@ public abstract class LostAndFoundEntity {
 
     this.itemDescription = itemDescription;
 
+    this.itemDate = itemDate;
+
   }
+
+  public void generateDate(){
+    
+    LocalDate myObj = LocalDate.now(); // Create a date object
+
+    String stringDate = myObj.toString();
+
+    this.date = stringDate;
+
+  }
+
+  
 
   public void setItemType(ItemType itemType){
 
@@ -80,6 +97,12 @@ public abstract class LostAndFoundEntity {
   public String getItemShape(){
 
     return itemShape;
+
+  }
+
+  public String getDate(){
+
+    return this.date;
 
   }
 
