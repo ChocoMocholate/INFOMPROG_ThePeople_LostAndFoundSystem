@@ -10,7 +10,8 @@ import javax.swing.JOptionPane;
 
 import view.ViewDisplay;
 import model.TicketModel;
-import model.dataAccess.TicketDataAccess;
+import model.ItemType;
+import model.TicketDataAccess;
 import view.viewClasses.TicketAddFormView;
 
 public class TicketAddFormController {
@@ -70,18 +71,10 @@ public class TicketAddFormController {
             );
 
             // Convert validated view data into a model object before asking the data-access layer to save it
-            TicketModel ticket = new TicketModel(
-                ticketID,
-                itemType,
-                itemColor,
-                itemSize,
-                itemHeight,
-                itemShape,
-                itemDescription
-            );
+            TicketModel ticket = new TicketModel(ticketID, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription);
 
             // Controller does not let the view write to storage; it delegates persistence to the Model layer
-            if (!ticketDataAccess.inputNewTicket(ticket)) {
+            if (!(ticketDataAccess.inputNewTicket(ticket))) {
                 showError("The ticket could not be saved. Please try again.");
                 return;
             }
