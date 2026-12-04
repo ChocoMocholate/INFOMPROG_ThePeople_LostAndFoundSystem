@@ -9,6 +9,7 @@ import view.viewClasses.UserHomeView;
 import view.viewClasses.StaffHomeView;
 import view.viewClasses.StaffTicketListView;
 import view.viewClasses.ItemListView;
+import view.viewClasses.ItemAddFormView;
 import view.viewClasses.AnnouncementListView;
 import view.viewClasses.AnnouncementView;
 
@@ -30,10 +31,11 @@ public class ViewDisplay {
     private UserHomeView user_home = new UserHomeView(this);
     private UserTicketListView user_ticket_list = new UserTicketListView(this);
     private TicketView ticket_request = new TicketView(this);
-    private TicketAddFormView ticket_add_form = new  TicketAddFormView(this);
+    private TicketAddFormView ticket_add_form = new TicketAddFormView(this);
     private StaffHomeView staff_home = new StaffHomeView(this);
     private StaffTicketListView staff_ticket_list = new StaffTicketListView(this);
     private ItemListView item_list = new ItemListView(this);
+    private ItemAddFormView item_add_form = new ItemAddFormView(this);
 
     private AnnouncementListView announcement_list = new AnnouncementListView(this);
     private AnnouncementView announcement = new AnnouncementView(this);
@@ -49,6 +51,7 @@ public class ViewDisplay {
         JPanel staff_home_card = staff_home.getHomePage();
         JPanel staff_ticket_card = staff_ticket_list.getTicketInspectionPage();
         JPanel item_list_card = item_list.getItemListPage();
+        JPanel item_add_card = item_add_form.getItemAddPage();
 
         JPanel announcement_list_card = announcement_list.getAnnouncementListPage();
         JPanel announcement_card = announcement.getAnnouncementPage();
@@ -67,6 +70,7 @@ public class ViewDisplay {
         current_view.add(staff_ticket_card, "Staff Ticket List Page");
         // STAFF MANAGEMENT
         current_view.add(item_list_card, "Item List Page");
+        current_view.add(item_add_card, "Item Add Page");
         // ANNOUNCEMENTS
         current_view.add(announcement_list_card, "Announcement List Page");
         current_view.add(announcement_card, "Announcement Page");

@@ -56,7 +56,7 @@ public class ItemListView extends View implements ListDisplay {
             super.sendTransition("Staff Home Page");
         }
         else if (source == add_item_button) {
-            super.sendTransition(" ");
+            super.sendTransition("Item Add View");
         }
         else if (source == update_item_button) {
             super.sendTransition(" ");
