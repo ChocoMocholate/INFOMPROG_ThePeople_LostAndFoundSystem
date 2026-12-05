@@ -11,7 +11,6 @@ public class ItemModel extends LostAndFoundEntity {
     super(itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, foundDate);
 
     this.itemID = itemID;
-    //this.foundDate = foundDate;
     this.providedName = providedName;
 
   }
