@@ -9,6 +9,20 @@ import java.time.LocalDate;
 public class TicketDataAccess extends DatabaseAccess {
  
 
+  private formatNumItem(int n){
+    
+    String stringNum = Integer.toString(n);
+    
+    if (n < 10)
+      return "000" + stringNum;
+
+    if (n >= 10)
+      return "00" + stringNum;
+
+    if (n >= 100)
+      return "0" + stringNum;
+  }
+
   private String generateDate(){
 
     LocalDate dateToday= LocalDate.now(); // Create a date object
