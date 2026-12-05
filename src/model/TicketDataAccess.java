@@ -7,10 +7,19 @@ import java.util.ArrayList;
 import java.time.LocalDate;
 
 public class TicketDataAccess extends DatabaseAccess {
-  
-//  @Override
-//
+ 
 
+  private String generateDate(){
+
+    LocalDate dateToday= LocalDate.now(); // Create a date object
+
+    String stringDate = dateToday.toString();
+
+    String[] splitDate = stringDate.split("-");
+
+    return splitDate[0] + splitDate[1] + splitDate[2];
+
+  }
   private String generateInsertString(String ticketID, String date, ItemType ticketType, String itemColor, String itemSize, String itemHeight, String itemShape){
 
     return "INSERT INTO ticket values(\'" + ticketID + "\', \'" + date + "\', \'FALSE\', \'"  + ticketType.name() +  "\', \'" + itemColor + "\', \'" + itemSize + "\', \'" + itemHeight + "\', \'" + itemShape + "\')";
@@ -23,11 +32,18 @@ public class TicketDataAccess extends DatabaseAccess {
 
   }
 
+  private String generateInsertString(String ticketID, String userID, String staffID){
+
+    return "INSERT INTO submitted_tickets VALUES(\'" + ticketID + "\'," + staffID + " , \'" + userID + "\')"
+
+  }
+
   private generateUpdateString(String ticketID){
 
     return "UDPATE Tickets SET is_sold = TRUE WHERE ticker_id =" + ticketID;
 
   }
+
   /*
    *    TODO 
    *        - List tickets in User/Ticket POV
@@ -85,9 +101,9 @@ public class TicketDataAccess extends DatabaseAccess {
     }
   }
 
-  public TicketModel ticketData(int userID){
+  public ArrayList<TicketModel> userTicketData(int userID){
 
-    TicketModel ticketResult = null;
+    ArrayList<TicketModel> ticketResult = null;
 
     String idLookup = Integer.toString(userID);
  
@@ -114,55 +130,7 @@ public class TicketDataAccess extends DatabaseAccess {
           String itemHeight = results.getString("item_height");
           String itemShape = results.getString("item_shape");
 
-          ticketResult = new TicketModel(ticketID, ticketType, itemColor, itemSize, itemHeight, itemShape);
-        }
-
-      }
-    }
-
-    catch (SQLException e){
-
-      super.printError(e);
-
-    }
-
-    finally {
-      
-      super.closeOpenClasses();
-
-      return ticketResult;
-
-    }
-
-  }
-
-  public TicketModel ticketData(String idLookup){
-
-    TicketModel ticketResult = null;
-
-    try{
-
-      super.connectToDatabase();
-
-      super.statement = super.connection.createStatement();
-
-      super.results = statement.executeQuery("SELECT * FROM ticket" );
-
-      while (results.next()){
-
-        String ticketID = results.getString("ticket_id");
-
-        String resultID = ticketID.substring(0, 8);
-
-        if (idLookup.equals(resultID)){
-
-          ItemType ticketType = ItemType.valueOf(results.getString("ticket_type"));
-          String itemColor = results.getString("item_color");
-          String itemSize = results.getString("item_size");
-          String itemHeight = results.getString("item_height");
-          String itemShape = results.getString("item_shape");
-
-          ticketResult = new TicketModel(ticketID, ticketType, itemColor, itemSize, itemHeight, itemShape);
+          ticketResult.add(new TicketModel(ticketID, ticketType, itemColor, itemSize, itemHeight, itemShape));
         }
 
       }
@@ -283,6 +251,7 @@ public class TicketDataAccess extends DatabaseAccess {
   private boolean insertIntoSubmittedTicket(String ticketID){
 
     boolean result = false;   
+
     try {     
 
       String userID = ticketID.substring(0, 8);
@@ -323,5 +292,134 @@ public class TicketDataAccess extends DatabaseAccess {
       return result;
 
     }
+  }
+
+  private boolean insertIntoSubmittedTicket(String ticketID, String staffID){
+
+    boolean result = false;   
+
+    try {     
+
+      String userID: 
+
+      super.connectToDatabase();
+
+      super.statement = super.connection.createStatement();
+
+      super.results = super.statement.executeQuery("SELECT user_id FROM submitted_tickets WHERE ticket_id = " + ticketID);
+
+      while (results.next())
+
+        userID = results.getString("user_id");
+
+
+      String query = generateInsertString(ticketID, userID, staffID);
+
+      int insert = super.statement.executeUdpate(query);
+
+      super.statement.executeQuery("COMMIT");
+
+      if (insert > 0)
+
+        result = true;
+
+        System.out.println("update success!");
+
+      else
+
+        throw new Exception ("update unsuccessful");
+    }
+
+    catch (SQLException e){
+
+      super.printError(e);
+
+    }
+
+    catch (Exception e){
+
+      super.printError(e);
+      
+    }
+
+    finally {
+      
+      super.closeOpenClasses();
+
+      return result;
+
+    }
+  }
+  
+  public boolean isStaffInvolvedTicket(String ticketID, String accountID) {
+
+
+    try {
+
+      super.connectToDatabase();
+
+      super.statement = super.connection.createStatement();
+
+
+      super.results = super.statement.executeUdpate("SELECT staff_id FROM submitted_tickets WHERE (staff_id = " + accountID + ") AND (ticker_id = " + ticketID);
+
+      while(results.next()){
+
+        if (ticketIDQuery.equals(results.getString("ticket_id")))
+
+          return true;
+      }
+    }
+
+    catch (SQLException e){
+
+      super.printError(e);
+
+    }
+
+    finally {
+
+      super.closeOpenClasses();
+
+    }
+
+    return false;
+
+  }
+
+  public boolean checkUserLimit(String userID) {
+
+    try {
+      
+      String ticketIDQuery = userID + generateDate(); 
+
+      super.connectToDatabase();
+
+      super.statement = super.connection.createStatement();
+
+
+       super.results = super.statement.executeUdpate("SELECT ticket_id FROM submitted_tickets WHERE ticket_id =" + ticketIDQuery);
+
+      while(results.next()){
+
+        if (ticketIDQuery.equals(results.getString("ticket_id")))
+
+          return true;
+      }
+    }
+
+    catch (SQLException e){
+
+      super.printError(e);
+
+    }
+
+    finally {
+
+      super.closeOpenClasses();
+
+    }
+
+    return false;
   }
 }

@@ -1,9 +1,8 @@
 public class ItemModel extends LostAndFoundEntity {
 
   private String itemID;
-  private Date foundDate;
   private String providedName;
-  private LocationModel foundLocation;
+  
 
   ItemModel(String itemID, Date foundDate, String providedName, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String date)  {
 
@@ -32,7 +31,7 @@ public class ItemModel extends LostAndFoundEntity {
 
   }
 
-  public void setFoundLocation(LocationModel){
+  public void setFoundLocation(LocationModel foundLocation){
 
     this.foundLocation = foundLocation;
 

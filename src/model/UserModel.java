@@ -1,8 +1,6 @@
-
 public class UserModel extends AccountModel{
 
-  String profession;
-  ArrayList<TicketModel> submittedTickets;
+  private String profession;
 
   public UserModel (String profession, String name, String email, int accountID,  String phoneNumber){
 
@@ -11,9 +9,32 @@ public class UserModel extends AccountModel{
 
   }
 
-  public void createTicket(){
+  public void createTicket(TicketModel newTicket){
+    
+    try {
 
-    System.out.println("Instantiated Ticket");
+      TicketDataAccess accessPoint = new TicketDataAccess();
+      
+      if(accessPoint.checkUserLimit(super.genAccountID()))
+
+        accessPoint.insertTicket((LostAndFoundEntity)newTicket);
+
+      else {
+
+        throw new Exception("ticket limit reached!");
+
+        return false;
+
+      }
+
+      catch (Exception e){
+        //implement laturr
+      }
+
+    }
+
+    return true;
+    
   }
 
   public void setProfession(String profession){
@@ -27,4 +48,59 @@ public class UserModel extends AccountModel{
     return this.profession;
 
   }
+
+  public ArrayList<TicketModel> listTicketsByUser(){
+    
+    ArrayList<TicketModel> userTickets = null;
+
+    try {
+
+      TicketDataAccess accessPoint = new TicketDataAccess();
+      
+      userID = super.getAccountID();
+
+        
+      userTickets = accessPoint.userTicketData(userID);
+
+    }
+
+    catch(Exception e ) {
+
+        //IMPLEMENT FOR INTERFACE LATER
+    }
+
+    finally{
+
+      return userTickets;
+    }
+  }
+
+
+  public ArrayList<TicketModel> getUnresolvedTicketsByUser(ArrayList<TicketModel> userTickets) {
+
+    ArrayList<TicketModel> unresolvedTickets = null;
+    
+    try {
+
+      for (TicketModel ticket : userTickets){
+
+        if(!ticket.getIsResolved())
+
+          unresolvedTickets.add(ticket);
+
+      }
+    }
+
+    catch (Exception e){
+
+      System.out.println("ERROR" + e.getMessage());
+
+    }
+
+    finally {
+
+      return unresolvedTickets;
+
+    }
+
 }

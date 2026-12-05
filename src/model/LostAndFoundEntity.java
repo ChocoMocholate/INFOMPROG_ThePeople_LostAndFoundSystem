@@ -7,10 +7,12 @@ public abstract class LostAndFoundEntity {
   private String itemSize;
   private String itemHeight;
   private String itemShape;
-  private String itemDescription
-  private String itemDate
-
-  LostAndFoundEntity (ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String itemDate) {
+  private String itemDescription;
+  private String date;
+  private LocationModel location;
+  
+  //LOCATION SETTER AND GETTER NEEDED!!!!!!!!!!!!!
+  LostAndFoundEntity (ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String date) {
 
     this.itemType = itemType;
 
@@ -24,17 +26,17 @@ public abstract class LostAndFoundEntity {
 
     this.itemDescription = itemDescription;
 
-    this.itemDate = itemDate;
+    this.itemDate = generateDate();
 
   }
 
-  public void generateDate(){
+  private String generateDate(){
     
-    LocalDate myObj = LocalDate.now(); // Create a date object
+    LocalDate dateToday= LocalDate.now(); // Create a date object
 
-    String stringDate = myObj.toString();
+    String stringDate = dateToday.toString();
 
-    this.date = stringDate;
+    return stringDate;
 
   }
 
@@ -102,7 +104,7 @@ public abstract class LostAndFoundEntity {
 
   public String getDate(){
 
-    return this.date;
+    return date;
 
   }
 
