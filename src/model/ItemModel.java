@@ -1,15 +1,17 @@
+package model;
+
 public class ItemModel extends LostAndFoundEntity {
 
   private String itemID;
   private String providedName;
   
 
-  ItemModel(String itemID, Date foundDate, String providedName, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String date)  {
+  ItemModel(String itemID, String foundDate, String providedName, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription)  {
 
-    super(itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription date);
+    super(itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, foundDate);
 
     this.itemID = itemID;
-    this.foundDate = foundDate;
+    //this.foundDate = foundDate;
     this.providedName = providedName;
 
   }
@@ -20,10 +22,12 @@ public class ItemModel extends LostAndFoundEntity {
 
   }
 
-  public void setFoundDate(Date foundDate){
+  /*
+  public void setFoundDate(String foundDate){
 
     this.foundDate = foundDate;
-  }
+  } 
+  */
 
   public void  setProvidedName(String providedName){
 
@@ -31,9 +35,8 @@ public class ItemModel extends LostAndFoundEntity {
 
   }
 
-  public void setFoundLocation(LocationModel foundLocation){
 
-    this.foundLocation = foundLocation;
+    this.foundLocation = location;
 
   }
 
@@ -43,11 +46,13 @@ public class ItemModel extends LostAndFoundEntity {
 
   }
 
+  /*
   public Date getFoundDate(){
 
     return foundDate;
 
   }
+  */
 
   public String getProvidedName(){
 
