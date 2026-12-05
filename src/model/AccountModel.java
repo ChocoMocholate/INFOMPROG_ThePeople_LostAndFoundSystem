@@ -12,10 +12,6 @@ public class AccountModel{
     this.phoneNumber = phoneNumber;
 
   }
-  public void inputChat(){
-
-    System.out.println("We are chatting");
-  }
 
   public void setName (String name){
 

@@ -5,7 +5,7 @@ import java.sql.Connection;
 
 public class AccountDataAccess extends DatabaseAccess {
 
-  //helper method
+  //METHOD #1
   public boolean verifyEmail(String email) {
  
     String queriedString;
@@ -28,14 +28,14 @@ public class AccountDataAccess extends DatabaseAccess {
  
         if (queriedString.equals(email)){ 
 
-          result = true;
+          result = true; //early return
 
         }
-        else if (queriedString == null)
-
-          throw new Exception("email not found");
-
       }
+
+      if (!result)
+
+        throw new Exception("email not found");
     }
 
     catch (SQLException e){
@@ -86,6 +86,7 @@ public class AccountDataAccess extends DatabaseAccess {
     return "null";
   }
  
+  //METHOD #2
   public boolean verifyLogin(int idNumber, String email) {
 
     boolean isVerified = false;
@@ -102,7 +103,6 @@ public class AccountDataAccess extends DatabaseAccess {
 
       while(super.results.next()) if (super.results.getInt("account_id") == idNumber) isVerified = true;
 
-      super.closeOpenClasses();
 
     }
 
@@ -121,7 +121,8 @@ public class AccountDataAccess extends DatabaseAccess {
     }
   }
   
-
+  
+  //METHOD #3
   public boolean verifyLogin(String accountPassword, String email) {
  
     boolean isVerified = false;
@@ -141,9 +142,6 @@ public class AccountDataAccess extends DatabaseAccess {
         if  (accountPassword.equals(super.results.getString("staff_password"))) 
 
           isVerified = true;
-
-      super.closeOpenClasses();
-
     }
 
     catch (SQLException e){
@@ -299,6 +297,8 @@ public class AccountDataAccess extends DatabaseAccess {
       
       int resultTwo = statement.executeUpdate(query);
       
+      statement.executeQuery("COMMIT");
+
       if (resultOne > 0 && resultTwo > 0)
 
         System.out.println("insertion success");
@@ -328,7 +328,43 @@ public class AccountDataAccess extends DatabaseAccess {
     }
   }
 
-  public String generateInsertString(String name, String email , int accountID, String phoneNumber){
+  public ArrayList<AccountModel> displayAllAccounts() {
+
+    ArrayList<AccountModel> accountList = null;
+
+    try {
+      
+      super.connectToDatabase();
+
+      super.statement = super.connection.createStatement();
+  
+      super.results = super.statement.executeQuery("SELECT account_id FROM account");
+
+      while (result.next()){
+
+        AccountModel accountResult = fetchAccountData(results.getInteger("account_id"));
+
+        accountList.add(accountResult);
+        
+      }
+
+    }
+
+    catch(SQLException e) {
+
+      printError(e);
+
+    }
+
+    finally {
+
+      super.closeOpenClasses();
+
+      return accountList;
+    }
+  }
+
+  private String generateInsertString(String name, String email , int accountID, String phoneNumber){
     
     String accountIdString = Integer.toString(accountID);
 
@@ -336,13 +372,13 @@ public class AccountDataAccess extends DatabaseAccess {
 
   }
 
-  public String generateInsertString(String password, int accountID){
+  private String generateInsertString(String password, int accountID){
     
     return "INSERT INTO operational_staff values(\'" + password + "\', \'"   + accountID + "\')";
 
   }
 
-  public String generateInsertString(int accountID, String profession ){
+  private String generateInsertString(int accountID, String profession ){
     
     return "INSERT INTO system_user values(\'" + profession + "\', \'"   + accountID + "\')";
 

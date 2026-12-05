@@ -7,10 +7,12 @@ public abstract class LostAndFoundEntity {
   private String itemSize;
   private String itemHeight;
   private String itemShape;
-  private String itemDescription
-  private String itemDate
-
-  LostAndFoundEntity (ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String itemDate) {
+  private String itemDescription;
+  private String date;
+  private LocationModel location;
+  
+  //LOCATION SETTER AND GETTER NEEDED!!!!!!!!!!!!!
+  LostAndFoundEntity (ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String date, LocationModel location) {
 
     this.itemType = itemType;
 
@@ -24,17 +26,34 @@ public abstract class LostAndFoundEntity {
 
     this.itemDescription = itemDescription;
 
-    this.itemDate = itemDate;
+    this.date = date;
+  }
+
+  LostAndFoundEntity (ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription LocationModel location) {
+
+    this.itemType = itemType;
+
+    this.itemColor = itemColor;
+
+    this.itemSize = itemSize;
+
+    this.itemHeight = itemHeight;
+
+    this.itemShape = itemShape;
+
+    this.itemDescription = itemDescription;
+
+    this.date = generateDate();
 
   }
 
-  public void generateDate(){
+  private String generateDate(){
     
-    LocalDate myObj = LocalDate.now(); // Create a date object
+    LocalDate dateToday= LocalDate.now(); 
 
-    String stringDate = myObj.toString();
+    String stringDate = dateToday.toString();
 
-    this.date = stringDate;
+    return stringDate;
 
   }
 
@@ -70,6 +89,11 @@ public abstract class LostAndFoundEntity {
     
   }
 
+  public void setLocation (LocationModel location){
+
+    this.location = location
+  }
+
   public ItemType getItemType(){
     
     return itemType;
@@ -102,8 +126,14 @@ public abstract class LostAndFoundEntity {
 
   public String getDate(){
 
-    return this.date;
+    return date;
 
   }
+
+  public LocationModel setLocation (){
+
+    return location;
+  }
+
 
 }
