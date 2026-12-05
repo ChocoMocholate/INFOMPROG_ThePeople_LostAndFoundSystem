@@ -3,12 +3,14 @@ package view.viewClasses;
 // JAVA VIEW
 import view.ViewDisplay;
 import view.viewClasses.interfaces.TextFields;
+import view.viewClasses.interfaces.ComboBox;
 import view.viewClasses.viewComponents.TextFieldComponent;
 
 // JAVA SWING
 import javax.swing.JPanel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JComboBox;
 import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -16,11 +18,12 @@ import javax.swing.SwingConstants;
 // JAVA AWT
 import java.awt.Font;
 import java.awt.Component;
+import java.awt.Dimension;
 
 // JAVA EVENT
 import java.awt.event.ActionEvent;
 
-public class ItemAddFormView extends View implements TextFields {
+public class ItemAddFormView extends View implements TextFields, ComboBox {
     private JLabel header;
     private JLabel instructions;
 
@@ -33,6 +36,14 @@ public class ItemAddFormView extends View implements TextFields {
     private TextFieldComponent item_height;
     private TextFieldComponent item_shape;
     private TextFieldComponent item_description;
+    private TextFieldComponent item_specific_location;
+
+    private JLabel item_building_header;
+    private String[] box_options = {
+        "EKR ROOM", "EKR LEARNINGCOMMS", "EKR CANTEEN", "EKR HALLWAYS",
+        "MRR_ROOM", "MRR_CANTEEN", "MRR_LIBRARY", "MRR_HALLWAYS"
+    };
+    private JComboBox<String> item_building = new JComboBox<String>(box_options);
 
     private JButton confirm_button;
     private JButton return_button;
@@ -45,6 +56,7 @@ public class ItemAddFormView extends View implements TextFields {
         setUpLabels();
         setUpButtons();
         setUpTextFields();
+        setUpComboBox();
         setUpPage();
 
     }
@@ -130,7 +142,7 @@ public class ItemAddFormView extends View implements TextFields {
 
         // ITEM SHAPE
         this.item_shape = new TextFieldComponent("Item Shape (Not Required):", 15, TextFieldComponent.Type.NORMAL);
-        this.item_shape.setHeaderFont("Sans Serif", Font.BOLD, 0);
+        this.item_shape.setHeaderFont("Sans Serif", Font.BOLD, 15);
         this.item_shape.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
 
         this.item_shape.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
@@ -143,6 +155,32 @@ public class ItemAddFormView extends View implements TextFields {
 
         this.item_description.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
         this.item_description.attachActionListener(this);
+
+        // ITEM LOCATION
+        this.item_specific_location = new TextFieldComponent("Item Room (SPECIFY IF ROOM TYPE):", 20, TextFieldComponent.Type.NORMAL);
+        this.item_specific_location.setHeaderFont("Sans Serif", Font.BOLD, 15);
+        this.item_specific_location.setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
+
+        this.item_specific_location.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_specific_location.attachActionListener(this);
+    }
+
+    public void setUpComboBox() {
+        this.item_building_header = new JLabel("Item Building:");
+        this.item_building_header.setFont(new Font("Sans Serif", Font.BOLD, 15));
+        this.item_building_header.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        this.item_building.setSelectedIndex(0);
+        this.item_building.addActionListener(this);
+        this.item_building.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        this.item_building.setPreferredSize(new Dimension(640, 480));
+
+        Dimension preferredSize = this.item_building.getPreferredSize();
+        preferredSize.height = 50;
+        preferredSize.width = 50;
+        this.item_building.setPreferredSize(preferredSize);
+
     }
 
     protected void setUpPage() {
@@ -172,6 +210,10 @@ public class ItemAddFormView extends View implements TextFields {
         details_section.add(this.item_shape.getField());
         details_section.add(this.item_description.getHeader());
         details_section.add(this.item_description.getField());
+        details_section.add(this.item_building_header);
+        details_section.add(this.item_building);
+        details_section.add(this.item_specific_location.getHeader());
+        details_section.add(this.item_specific_location.getField());
 
         JPanel button_section = new JPanel();
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.X_AXIS));
