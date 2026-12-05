@@ -34,7 +34,6 @@ public class StaffTicketListView extends View implements ListDisplay {
     private JPanel ticket_list_page;
     private JList<String> ticket_list = new JList<String>(temp_data);
     private JButton return_button;
-    private JButton update_ticket_button;
 
     public StaffTicketListView(ViewDisplay view_display) {        
         // INITIALIZATION
@@ -54,9 +53,6 @@ public class StaffTicketListView extends View implements ListDisplay {
         if (source == return_button) {
             super.sendTransition("Staff Home Page");
         }
-        else if (source == update_ticket_button) {
-            super.sendTransition("Ticket Page");
-        }
     }
 
     protected void setUpLabels() {
@@ -67,9 +63,6 @@ public class StaffTicketListView extends View implements ListDisplay {
     }
 
     protected void setUpButtons() {
-        this.update_ticket_button = new JButton("Manipulate Tickets");
-        this.update_ticket_button.addActionListener(this);
-
         this.return_button = new JButton("Go Back");
         this.return_button.addActionListener(this);
     }
@@ -94,7 +87,6 @@ public class StaffTicketListView extends View implements ListDisplay {
         /* -------------------------------------------------- */
         JPanel button_section = new JPanel();
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.X_AXIS));
-        button_section.add(update_ticket_button);
         button_section.add(return_button);
 
 

@@ -10,6 +10,7 @@ import view.viewClasses.StaffHomeView;
 import view.viewClasses.StaffTicketListView;
 import view.viewClasses.ItemListView;
 import view.viewClasses.ItemAddFormView;
+import view.viewClasses.ItemView;
 import view.viewClasses.AnnouncementListView;
 import view.viewClasses.AnnouncementView;
 
@@ -36,6 +37,7 @@ public class ViewDisplay {
     private StaffTicketListView staff_ticket_list = new StaffTicketListView(this);
     private ItemListView item_list = new ItemListView(this);
     private ItemAddFormView item_add_form = new ItemAddFormView(this);
+    private ItemView item = new ItemView(this);
 
     private AnnouncementListView announcement_list = new AnnouncementListView(this);
     private AnnouncementView announcement = new AnnouncementView(this);
@@ -51,6 +53,7 @@ public class ViewDisplay {
         JPanel staff_home_card = staff_home.getHomePage();
         JPanel staff_ticket_card = staff_ticket_list.getTicketInspectionPage();
         JPanel item_list_card = item_list.getItemListPage();
+        JPanel item_card = item.getItemPage();
         JPanel item_add_card = item_add_form.getItemAddPage();
 
         JPanel announcement_list_card = announcement_list.getAnnouncementListPage();
@@ -71,6 +74,7 @@ public class ViewDisplay {
         // STAFF MANAGEMENT
         current_view.add(item_list_card, "Item List Page");
         current_view.add(item_add_card, "Item Add Page");
+        current_view.add(item_card, "Item Page");
         // ANNOUNCEMENTS
         current_view.add(announcement_list_card, "Announcement List Page");
         current_view.add(announcement_card, "Announcement Page");
