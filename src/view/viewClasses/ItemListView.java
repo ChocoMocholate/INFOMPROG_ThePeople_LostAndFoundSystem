@@ -27,15 +27,14 @@ public class ItemListView extends View implements ListDisplay {
     private JLabel header;
 
     private JScrollPane list_scroller;
-    private String[] temp_data = {"Ticket 1", "Ticket 2", "Ticket 3", "Ticket 4", "Ticket 5", "Ticket 6",
-        "Ticket 7", "Ticket 8", "Ticket 9", "Ticket 10", "Ticket 11"
+    private String[] temp_data = {"Item 1", "Item 2", "Item 3", "Item 4", "Item", "Item 6",
+        "Item 7", "Item 8", "Item 9", "Item 10", "Item 11"
     };
 
     private JPanel item_list_page;
     private JList<String> item_list = new JList<String>(temp_data);
     private JButton return_button;
     private JButton add_item_button;
-    private JButton update_item_button;
 
     public ItemListView(ViewDisplay view_display) {
         // INITIALIZATION
@@ -58,13 +57,10 @@ public class ItemListView extends View implements ListDisplay {
         else if (source == add_item_button) {
             super.sendTransition("Item Add Page");
         }
-        else if (source == update_item_button) {
-            super.sendTransition(" ");
-        }
     }
 
     protected void setUpLabels() {
-        this.header = new JLabel("TICKET LIST PAGE");
+        this.header = new JLabel("ITEM LIST PAGE");
         this.header.setFont(new Font("Sans Serif", Font.BOLD, 30));
         this.header.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.header.setBorder(BorderFactory.createEmptyBorder(0, 30, 0, 0));
@@ -73,9 +69,6 @@ public class ItemListView extends View implements ListDisplay {
     protected void setUpButtons() {
         this.add_item_button = new JButton("Add Item");
         this.add_item_button.addActionListener(this);
-
-        this.update_item_button = new JButton("Update Item");
-        this.update_item_button.addActionListener(this);
 
         this.return_button = new JButton("Go Back");
         this.return_button.addActionListener(this);
@@ -103,7 +96,6 @@ public class ItemListView extends View implements ListDisplay {
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.X_AXIS));
 
         button_section.add(add_item_button);
-        button_section.add(update_item_button);
         button_section.add(return_button);
 
 
@@ -116,8 +108,7 @@ public class ItemListView extends View implements ListDisplay {
     }
 
     public void valueChanged(ListSelectionEvent e) {
-        // TODO: ADD THE ITEM VIEW HERE
-        super.sendTransition(" ----- ");
+        super.sendTransition("Item Page");
     }
     // ----------------------------------------------------------------------------------------------------------------
 
