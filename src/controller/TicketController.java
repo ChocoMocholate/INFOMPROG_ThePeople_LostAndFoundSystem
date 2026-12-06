@@ -59,10 +59,14 @@ public class TicketController {
 
         // Loads Current Account
         AccountModel account = viewDisplay.getAccount();
+        TicketModel ticket_model_ref = new TicketModel();
 
+        // Create new Array List
+        ArrayList<TicketModel> visibleTickets;
+        TicketModel temp = new TicketModel();
 
         if (account instanceof StaffModel) {
-            visibleTickets = requireTicketList(ticketDataAccess.ticketList(), "Could not load tickets for the staff.");
+            visibleTickets = requireTicketList(ticket_model_ref.ticketList(), "Could not load tickets for the staff.");
         } else if (account instanceof UserModel) {
             ArrayList<TicketModel> userTickets = ticketDataAccess.userTicketData(account.getAccountID());
             visibleTickets = requireTicketList(userTickets, "Could not load the user's tickets.");

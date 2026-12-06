@@ -4,6 +4,10 @@ import java.util.ArrayList;
 public class StaffModel extends AccountModel{
  
   private ArrayList<TicketModel> allTickets;
+
+  public StaffModel() {
+    super();
+  }
   
   public StaffModel (String name, String email, int accountID,  String phoneNumber){
 
