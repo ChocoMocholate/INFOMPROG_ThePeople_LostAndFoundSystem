@@ -1,9 +1,9 @@
 public abstract class LocationModel{
 
   private int locationID;
-  private String buildingName;
+  private Building buildingName;
 
-  LocationModel (int locationID, String buildingName) {
+  LocationModel (int locationID, Building buildingName) {
 
     this.locationID = locationID;
 
@@ -27,6 +27,11 @@ public abstract class LocationModel{
 
     return buildingName;
 
+  }
+
+  public enum Building {
+    MRR,
+    EKR
   }
 
 }

@@ -9,19 +9,7 @@ import java.time.LocalDate;
 public class TicketDataAccess extends DatabaseAccess {
  
 
-  private formatNumItem(int n){
-    
-    String stringNum = Integer.toString(n);
-    
-    if (n < 10)
-      return "000" + stringNum;
-
-    if (n >= 10)
-      return "00" + stringNum;
-
-    if (n >= 100)
-      return "0" + stringNum;
-  }
+  
 
   private String generateDate(){
 
@@ -288,23 +276,17 @@ public class TicketDataAccess extends DatabaseAccess {
     }
 
     catch (SQLException e){
-
       super.printError(e);
-
     }
 
     catch (Exception e){
-
       super.printError(e);
-      
     }
 
     finally {
-      
       super.closeOpenClasses();
 
       return result;
-
     }
   }
 
@@ -317,51 +299,39 @@ public class TicketDataAccess extends DatabaseAccess {
       String userID: 
 
       super.connectToDatabase();
-
       super.statement = super.connection.createStatement();
-
       super.results = super.statement.executeQuery("SELECT user_id FROM submitted_tickets WHERE ticket_id = " + ticketID);
 
       while (results.next())
-
         userID = results.getString("user_id");
 
 
       String query = generateInsertString(ticketID, userID, staffID);
 
       int insert = super.statement.executeUdpate(query);
-
       super.statement.executeQuery("COMMIT");
 
       if (insert > 0)
-
         result = true;
 
         System.out.println("update success!");
 
       else
-
         throw new Exception ("update unsuccessful");
     }
 
     catch (SQLException e){
-
       super.printError(e);
-
     }
 
     catch (Exception e){
-
       super.printError(e);
-      
     }
 
     finally {
-      
       super.closeOpenClasses();
 
       return result;
-
     }
   }
   
@@ -371,30 +341,21 @@ public class TicketDataAccess extends DatabaseAccess {
     try {
 
       super.connectToDatabase();
-
       super.statement = super.connection.createStatement();
-
-
       super.results = super.statement.executeUdpate("SELECT staff_id FROM submitted_tickets WHERE (staff_id = " + accountID + ") AND (ticker_id = " + ticketID);
 
       while(results.next()){
-
         if (ticketIDQuery.equals(results.getString("ticket_id")))
-
           return true;
       }
     }
 
     catch (SQLException e){
-
       super.printError(e);
-
     }
 
     finally {
-
       super.closeOpenClasses();
-
     }
 
     return false;
@@ -408,30 +369,22 @@ public class TicketDataAccess extends DatabaseAccess {
       String ticketIDQuery = userID + generateDate(); 
 
       super.connectToDatabase();
-
       super.statement = super.connection.createStatement();
-
-
-       super.results = super.statement.executeUdpate("SELECT ticket_id FROM submitted_tickets WHERE ticket_id =" + ticketIDQuery);
+      super.results = super.statement.executeUdpate("SELECT ticket_id FROM submitted_tickets WHERE ticket_id =" + ticketIDQuery);
 
       while(results.next()){
 
         if (ticketIDQuery.equals(results.getString("ticket_id")))
-
           return true;
       }
     }
 
     catch (SQLException e){
-
       super.printError(e);
-
     }
 
     finally {
-
       super.closeOpenClasses();
-
     }
 
     return false;

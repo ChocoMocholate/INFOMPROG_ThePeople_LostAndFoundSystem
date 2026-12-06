@@ -46,12 +46,6 @@ public class ItemDataAccess extends DatabaseAccess {
         return "INSERT INTO item values(\'" + itemID + "\', \'" + date + "\', \'FALSE\', \'"  + ticketType.name() +  "\', \'" + itemColor + "\', \'" + itemSize + "\', \'" + itemHeight + "\', \'" + itemShape + "\')";
     }
 
-    // FOR INSERTING ITEM_OWNER
-    @SuppressWarnings("unused")
-    private String generateInsertString(String itemID, String userID) {
-        return "INSERT INTO item_owner VALUES(\'" + itemID + "\', 'NULL', \'" + userID + "\')";
-    }
-
     // FOR INSERTING ITEM_LOCATION
     @SuppressWarnings("unused")
     private String generateInsertString(String itemID, int locationID) {
@@ -95,7 +89,6 @@ public class ItemDataAccess extends DatabaseAccess {
     }
 
 
-    //implement to check if pang ilan item of the day is the new item
     // INSERT A NEW ITEM
     public void inputNewItem(ItemModel inputItem){
 

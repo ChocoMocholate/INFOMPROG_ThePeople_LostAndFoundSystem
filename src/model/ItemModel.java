@@ -15,18 +15,15 @@ public class ItemModel extends LostAndFoundEntity {
 
   }
 
-  public void setItemID(String itemID){
+  ItemModel(String foundDate, String providedName, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription)  {
 
-    this.itemID = itemID;
+    super(itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, foundDate);
+
+    this.providedName = providedName;
 
   }
 
-  /*
-  public void setFoundDate(String foundDate){
 
-    this.foundDate = foundDate;
-  } 
-  */
 
   public void  setProvidedName(String providedName){
 
@@ -45,13 +42,6 @@ public class ItemModel extends LostAndFoundEntity {
 
   }
 
-  /*
-  public Date getFoundDate(){
-
-    return foundDate;
-
-  }
-  */
 
   public String getProvidedName(){
 
