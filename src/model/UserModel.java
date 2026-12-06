@@ -1,6 +1,12 @@
-public class UserModel extends AccountModel{
+import java.util.ArrayList;
+
+public class UserModel extends AccountModel {
 
   private String profession;
+
+  public UserModel() {
+    super();
+  }
 
   public UserModel (String profession, String name, String email, String accountID,  String phoneNumber){
 

@@ -5,7 +5,11 @@ public class AccountModel{
   private String accountID;
   private String phoneNumber;
 
-  AccountModel (String name, String email , String accountID, String phoneNumber){
+  public AccountModel() {
+    
+  }
+
+  public AccountModel (String name, String email , String accountID, String phoneNumber){
     this.name = name;
     this.email = email;
     this.accountID = accountID;

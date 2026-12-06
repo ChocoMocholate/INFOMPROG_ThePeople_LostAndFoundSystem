@@ -3,12 +3,15 @@ import java.util.ArrayList;
 
 public class AnnouncementModel {
 
-    private final String header = "---Ticket Announcement---";
-    String body;
-    String date;
+  private final String header = "---Ticket Announcement---";
+  String body;
+  String date;
 
+  public AnnouncementModel() {
+    
+  }
 
-  AnnouncementModel(String contents) {
+  public AnnouncementModel(String contents) {
 
     this.contents;
     this.date = generateDate();
