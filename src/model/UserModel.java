@@ -2,10 +2,22 @@ public class UserModel extends AccountModel{
 
   private String profession;
 
-  public UserModel (String profession, String name, String email, int accountID,  String phoneNumber){
+  public UserModel (String profession, String name, String email, String accountID,  String phoneNumber){
 
     super (name, email, accountID, phoneNumber);
     this.profession = profession;
+
+  }
+
+  public void setProfession(String profession){
+
+    this.profession = profession;
+
+  }
+
+  public String getProfession(){
+
+    return this.profession;
 
   }
 
@@ -15,7 +27,7 @@ public class UserModel extends AccountModel{
 
       TicketDataAccess accessPoint = new TicketDataAccess();
       
-      if(accessPoint.checkUserLimit(super.genAccountID()))
+      if(accessPoint.checkUserLimit(super.getAccountID()))
 
         accessPoint.insertTicket((LostAndFoundEntity)newTicket);
 
@@ -37,19 +49,9 @@ public class UserModel extends AccountModel{
     
   }
 
-  public void setProfession(String profession){
 
-    this.profession = profession;
 
-  }
-
-  public String getProfession(){
-
-    return this.profession;
-
-  }
-
-  public ArrayList<TicketModel> listTicketsByUser(){
+  public ArrayList<TicketModel> listTicketsFromUser(){
     
     ArrayList<TicketModel> userTickets = null;
 
@@ -76,7 +78,7 @@ public class UserModel extends AccountModel{
   }
 
 
-  public ArrayList<TicketModel> getUnresolvedTicketsByUser(ArrayList<TicketModel> userTickets) {
+  public ArrayList<TicketModel> getUnresolvedTicketsFromUser(ArrayList<TicketModel> userTickets) {
 
     ArrayList<TicketModel> unresolvedTickets = null;
     

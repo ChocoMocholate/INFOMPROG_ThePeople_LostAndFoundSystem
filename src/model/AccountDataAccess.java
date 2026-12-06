@@ -5,6 +5,53 @@ import java.sql.Connection;
 
 public class AccountDataAccess extends DatabaseAccess {
 
+  private String generateQueryString(String accountType) {
+
+    try {
+
+      if (accountType.equals("operational_staff"))
+
+        return "operational_staff.staff_id";
+
+      else if (accountType.equals("system_user"))
+
+        return "system_user.user_id";
+
+      else 
+ 
+        throw new Exception("invalid account type");
+ 
+    }
+
+    catch (Exception e){
+
+      super.printError(e);
+
+    }
+
+    return "null";
+  }
+  
+  private String generateInsertString(String name, String email , int accountID, String phoneNumber){
+  
+    String accountIdString = Integer.toString(accountID);
+
+    return "INSERT INTO account values(\'" + name + "\', \'" + email +  "\', \'" + phoneNumber + "\', \'" + accountIdString + "\')";
+
+  }
+
+  private String generateInsertString(String password, int accountID){
+    
+    return "INSERT INTO operational_staff values(\'" + password + "\', \'"   + accountID + "\')";
+
+  }
+
+  private String generateInsertString(int accountID, String profession ){
+    
+    return "INSERT INTO system_user values(\'" + profession + "\', \'"   + accountID + "\')";
+
+  }
+
   //METHOD #1
   public boolean verifyEmail(String email) {
  
@@ -57,33 +104,6 @@ public class AccountDataAccess extends DatabaseAccess {
       return result;
 
     }
-  }
-
-  private String generateQueryString(String accountType) {
-
-    try {
-
-      if (accountType.equals("operational_staff"))
-
-        return "operational_staff.staff_id";
-
-      else if (accountType.equals("system_user"))
-
-        return "system_user.user_id";
-
-      else 
- 
-        throw new Exception("invalid account type");
- 
-    }
-
-    catch (Exception e){
-
-      super.printError(e);
-
-    }
-
-    return "null";
   }
  
   //METHOD #2
@@ -362,25 +382,5 @@ public class AccountDataAccess extends DatabaseAccess {
 
       return accountList;
     }
-  }
-
-  private String generateInsertString(String name, String email , int accountID, String phoneNumber){
-    
-    String accountIdString = Integer.toString(accountID);
-
-    return "INSERT INTO account values(\'" + name + "\', \'" + email +  "\', \'" + phoneNumber + "\', \'" + accountIdString + "\')";
-
-  }
-
-  private String generateInsertString(String password, int accountID){
-    
-    return "INSERT INTO operational_staff values(\'" + password + "\', \'"   + accountID + "\')";
-
-  }
-
-  private String generateInsertString(int accountID, String profession ){
-    
-    return "INSERT INTO system_user values(\'" + profession + "\', \'"   + accountID + "\')";
-
   }
 }

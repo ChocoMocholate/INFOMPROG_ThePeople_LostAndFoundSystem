@@ -1,6 +1,8 @@
+//package model;
+
 import java.time.LocalDate;
 
-public abstract class LostAndFoundEntity {
+public class LostAndFoundEntity {
 
   private ItemType itemType;
   private String itemColor;
@@ -10,9 +12,11 @@ public abstract class LostAndFoundEntity {
   private String itemDescription;
   private String date;
   private LocationModel location;
+  private boolean status;
   
-  //LOCATION SETTER AND GETTER NEEDED!!!!!!!!!!!!!
-  LostAndFoundEntity (ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String date, LocationModel location) {
+  LostAndFoundEntity (boolean status, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String date, LocationModel location) {
+
+    this.status = status;
 
     this.itemType = itemType;
 
@@ -27,9 +31,11 @@ public abstract class LostAndFoundEntity {
     this.itemDescription = itemDescription;
 
     this.date = date;
+
+    this.location = location;
   }
 
-  LostAndFoundEntity (ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription LocationModel location) {
+  LostAndFoundEntity (boolean status, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, LocationModel location) {
 
     this.itemType = itemType;
 
@@ -45,9 +51,12 @@ public abstract class LostAndFoundEntity {
 
     this.date = generateDate();
 
+    this.status = status;
+
+    this.location = location;
   }
 
-  private String generateDate(){
+  public String generateDate(){
     
     LocalDate dateToday= LocalDate.now(); 
 
@@ -57,41 +66,49 @@ public abstract class LostAndFoundEntity {
 
   }
 
-  
-
-  public void setItemType(ItemType itemType){
+  public void setItemType(ItemType itemType) {
 
     this.itemType = itemType;
 
   }
 
-  public void setItemColor(String itemColor){
+  public void setItemColor(String itemColor) {
 
     this.itemColor = itemColor;
     
   }
 
-  public void setItemSize(String itemSize){
+  public void setItemSize(String itemSize) {
 
     this.itemSize = itemSize;
 
   }
 
-  public void setItemHeight(String itemHeight){
+  public void setItemHeight(String itemHeight) {
 
     this.itemHeight= itemHeight;
 
   }
 
-  public void setItemShape(String itemShape){
+  public void setItemShape(String itemShape) {
 
     this.itemShape = itemShape;
     
   }
 
-  public void setLocation (LocationModel location){
+  public void setLocation(LocationModel location) {
 
-    this.location = location
+    this.location = location;
+  }
+
+  public void setStatus(boolean status){
+    
+    this.status = status;
+  }
+
+  public void setItemDescription(String itemDescription){
+
+    this.itemDescription = itemDescription;
   }
 
   public ItemType getItemType(){
@@ -130,10 +147,18 @@ public abstract class LostAndFoundEntity {
 
   }
 
-  public LocationModel setLocation (){
+  public LocationModel getLocation (){
 
     return location;
   }
 
+  public boolean getStatus(){
 
+    return status;
+  }
+
+  public String getItemDescription(){
+
+    return itemDescription;
+  }
 }

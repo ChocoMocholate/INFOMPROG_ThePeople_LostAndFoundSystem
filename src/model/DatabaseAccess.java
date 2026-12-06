@@ -61,7 +61,6 @@ public abstract class DatabaseAccess {
       }
     }
 
-    //protected abstract String generateInsertString();
 
     protected void printError(SQLException e){
 

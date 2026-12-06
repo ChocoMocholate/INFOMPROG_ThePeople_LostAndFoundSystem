@@ -1,29 +1,29 @@
-package model;
+//package model;
 
 public class ItemModel extends LostAndFoundEntity {
 
   private String itemID;
   private String providedName;
-  
+  private String itemName;
 
-  ItemModel(String itemID, String foundDate, String providedName, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription)  {
+  ItemModel(String itemID, String providedName, String itemName, boolean isFound, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String foundDate, LocationModel location)  {
 
-    super(itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, foundDate);
+    super(isFound, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, foundDate, location);
+
+    this.itemID = itemID;
+    this.providedName = providedName;
+    this.itemName = itemName;
+
+  }
+
+  ItemModel(String itemID, String providedName, boolean status, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, LocationModel location)  {
+
+    super(status, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, location);
 
     this.itemID = itemID;
     this.providedName = providedName;
 
   }
-
-  ItemModel(String foundDate, String providedName, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription)  {
-
-    super(itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, foundDate);
-
-    this.providedName = providedName;
-
-  }
-
-
 
   public void  setProvidedName(String providedName){
 
@@ -31,14 +31,21 @@ public class ItemModel extends LostAndFoundEntity {
 
   }
 
+  public void setItemName(String itemName) {
 
-    this.foundLocation = location;
-
+    this.itemName = itemName;
   }
 
+  
   public String getItemID(){
 
     return itemID;
+
+  }
+
+  public String getItemName(){
+
+    return itemName;
 
   }
 
@@ -46,12 +53,6 @@ public class ItemModel extends LostAndFoundEntity {
   public String getProvidedName(){
 
     return providedName;
-
-  }
-
-  public LocationModel getFoundLocation(){
-
-    return foundLocation;
 
   }
 }

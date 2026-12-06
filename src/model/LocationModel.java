@@ -1,9 +1,11 @@
-public abstract class LocationModel{
+//package moodel;
 
-  private int locationID;
+public class LocationModel{
+
+  private String locationID;
   private Building buildingName;
 
-  LocationModel (int locationID, Building buildingName) {
+  LocationModel (String locationID, Building buildingName) {
 
     this.locationID = locationID;
 
@@ -11,27 +13,23 @@ public abstract class LocationModel{
 
   }
 
-  public void setBuildingName(String buildingName) {
+  public void setBuildingName(Building buildingName) {
 
     this.buildingName = buildingName;
     
   }
 
-  public int getLocationID() {
+  public String getLocationID() {
 
     return locationID;
 
   }
 
-  public String buildingName() {
+  public Building buildingName() {
 
     return buildingName;
 
   }
 
-  public enum Building {
-    MRR,
-    EKR
-  }
 
 }

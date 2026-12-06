@@ -2,10 +2,10 @@
 public class AccountModel{
   private String name;
   private String email;
-  private int accountID;
+  private String accountID;
   private String phoneNumber;
 
-  AccountModel (String name, String email , int accountID, String phoneNumber){
+  AccountModel (String name, String email , String accountID, String phoneNumber){
     this.name = name;
     this.email = email;
     this.accountID = accountID;
@@ -44,7 +44,7 @@ public class AccountModel{
     return this.email;
 
   }
-  public int getAccountID(){
+  public String getAccountID(){
 
     return this.accountID; 
 

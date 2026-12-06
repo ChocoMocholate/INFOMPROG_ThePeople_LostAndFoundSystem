@@ -1,24 +1,29 @@
+package model;
+
 import java.util.ArrayList;
 
 public class StaffModel extends AccountModel{
  
-  private ArrayList<TicketModel> managedTickets;
+  private ArrayList<TicketModel> allTickets;
   
   public StaffModel (String name, String email, int accountID,  String phoneNumber){
 
   super (name, email, accountID, phoneNumber);
 
+  allTickets = new ArrayList<>();
   }
 
-  public void setManagedTickets(ArrayList<TicketModel> managedTickets){
-
-    this.managedTickets = managedTickets;
-
-  }
-
-  public ArrayList<TicketModel> setManagedTickets() {
+  public ArrayList<TicketModel> getAllTickets() {
 
     return managedTickets;
+
+  }
+
+  protected void getAllTicketsFromDatabase(){
+
+    TicketDataAccess accessPoint = new TicketDataAccess();
+
+    allTickets = accessPoint.ticketList();
 
   }
 
@@ -28,7 +33,7 @@ public class StaffModel extends AccountModel{
     
     try {
 
-      for (TicketModel ticket : managedTickets){
+      for (TicketModel ticket : allTickets){
 
         if(!ticket.getIsResolved())
 
@@ -94,7 +99,7 @@ public class StaffModel extends AccountModel{
 
         int accountID = super.getAccountID();
 
-        if(!accessPoint.isStaffInvolvedTicket(ticketID, (String)accountID))
+        if(!accessPoint.isStaffInvolvedTicket(ticketID, accountID))
 
           involvedTickets.add(ticket);
 
@@ -112,36 +117,84 @@ public class StaffModel extends AccountModel{
       return involvedTickets;
 
     }
+  }
 
-    public ArrayList<ticketModel> getAllUnresolvedAndInvolvedTickets(){
+  public ArrayList<ticketModel> getAllUnresolvedAndInvolvedTickets(){
 
-      TicketModel invovledTickets = getInvolvedTickets();
+    TicketModel invovledTickets = getInvolvedTickets();
 
-      TicketModel unresolvedSubset = getUnresolvedTickets(involvedTickets);
+    TicketModel unresolvedSubset = getUnresolvedTickets(involvedTickets);
 
-      return unresolvedSubset;
+    return unresolvedSubset;
 
+
+  }
+
+  public void joinTicket (String ticketID){
+
+    try {
+    TicketDataAccess accessPoint = new TicketDataAccess();
+
+    boolean result = accessPoint.insertIntoSubmittedTickets(ticketID, super.getAccountID());
+
+    if (!result)
+
+      throw new Exception("join ticket failed");
 
     }
 
-    public void joinTicket (String ticketID){
+    catch (Exception e){
 
-      try {
+      //System.out.println()
+    }
+
+  }
+
+  public void changeTicketStatus(String ticketID){
+
+    try {
       TicketDataAccess accessPoint = new TicketDataAccess();
 
-      boolean result accessPoint.insertIntoSubmittedTickets(ticketID, super.getAccountID());
+      boolean result =  accessPoint.changeTicketStatus(ticketID);
 
-      if (!result)
+    if (!result)
 
-        throw new Exception("join ticket failed");
-
-      }
-
-      catch (Exception e){
-
-        System.out.println()
-      }
+      throw new Exception("join ticket failed");
 
     }
+
+    catch (Exception e){
+
+      //System.out.println()
+    }
+
   }
+
+  public void changeItemStatus(String itemID){
+
+    try {
+      TicketDataAccess accessPoint = new ItemDataAccess();
+
+      boolean result =  accessPoint.changeItemStatus(ticketID);
+
+    if (!result)
+
+      throw new Exception("join ticket failed");
+
+    }
+
+    catch (Exception e){
+
+      //System.out.println()
+    }
+
+  }
+
+  public ArrayList<ItemModel> getAllItems(){
+    
+    ItemDataAccess accessPoint = new ItemDataAccess();
+
+    return accessPoint.itemList();
+  }
+  
 }

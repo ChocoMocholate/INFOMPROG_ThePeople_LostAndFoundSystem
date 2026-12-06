@@ -9,8 +9,16 @@ import java.sql.Connection;
 public class ItemDataAccess extends DatabaseAccess {
     // FOR INSERTING ITEM
     
+  private boolean intToBool(int bool){
 
-  private static String formatNumItem(int n){
+    if (bool >= 1) 
+        return true;
+    
+    else
+        return false;
+    
+  }
+  private String formatNumItem(int n){
     
     String stringNum = Integer.toString(n);
     
@@ -42,8 +50,8 @@ public class ItemDataAccess extends DatabaseAccess {
   }
 
   @SuppressWarnings("unused")
-    private String generateInsertString(String itemID, String date, ItemType ticketType, String itemColor, String itemSize, String itemHeight, String itemShape){
-        return "INSERT INTO item values(\'" + itemID + "\', \'" + date + "\', \'FALSE\', \'"  + ticketType.name() +  "\', \'" + itemColor + "\', \'" + itemSize + "\', \'" + itemHeight + "\', \'" + itemShape + "\')";
+    private String generateInsertString(String itemID, String date, String itemName, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String providedName,String locationID){
+        return "INSERT INTO item values(\'" + itemID + "\', \'" + date + "\', \'FALSE\', \'"  + itemName +  "\', \'" + itemType.name() +  "\', \'" + itemColor + "\', \'" + itemSize + "\', \'" + itemHeight + "\', \'" + itemShape + "\', \'" + itemDescription + "\', \'" + providedName + "\', \'" + locationID + "\')";
     }
 
     // FOR INSERTING ITEM_LOCATION
@@ -64,7 +72,8 @@ public class ItemDataAccess extends DatabaseAccess {
 
             while (results.next()) {
                 String itemID = results.getString("item_id");
-                String itemDate = results.getString("item_id").substring(4); // DATE TYPE
+                boolean isFound = intToBool(results.getInt("is_found"));
+                String itemDate = results.getString("submission_date"); // DATE TYPE
                 String itemName = results.getString("item_name");
                 ItemType itemType = ItemType.valueOf(results.getString("item_type"));
                 String itemColor = results.getString("item_color");
@@ -72,9 +81,13 @@ public class ItemDataAccess extends DatabaseAccess {
                 String itemHeight = results.getString("item_height");
                 String itemShape = results.getString("item_shape");
                 String itemDescription = results.getString("item_description");
+                String locationID = results.getString("location_id");
+                String providedName = results.getString("provided_name");
+                
+                LocationModel suggestedLocation = locationAccessPoint.getLocationData(locationID);
 
                 // TODO: MODIFY ITEMMODEL TO CONTAIN LOCALDATE FOR ITEMDATE
-                items.add(new ItemModel(itemID, itemDate, itemName, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription));
+                items.add(new ItemModel(itemID, providedName, itemName, isFound, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, itemDate, suggestedLocation));
             }
         }
         catch (SQLException e){
@@ -90,7 +103,7 @@ public class ItemDataAccess extends DatabaseAccess {
 
 
     // INSERT A NEW ITEM
-    public void inputNewItem(ItemModel inputItem){
+    public void inputNewItem(LostAndFoundEntity inputItem){
 
         try {
             super.connectToDatabase();
@@ -98,15 +111,18 @@ public class ItemDataAccess extends DatabaseAccess {
 
             String itemID = generateID();
             String submissionDate = inputItem.getDate();
+            String itemName = inputItem.getItemName();
             ItemType itemType = inputItem.getItemType();
             String itemColor = inputItem.getItemColor();
             String itemSize = inputItem.getItemSize();
             String itemHeight = inputItem.getItemHeight();
             String itemShape = inputItem.getItemShape();
+            String itemDescription = inputItem.getItemDescription();
+            String providedName = (ItemModel)inputItem.getProvidedName();
             
             int locationID = inputItem.getLocation().getLocationID();
-            
-            String query = generateInsertString(itemID, submissionDate, itemType, itemColor, itemSize, itemHeight, itemShape);
+            generateInsertString(itemID, submissionDate, itemName, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, providedName,locationID);
+
             int result = super.statement.executeUpdate(query);
             
             boolean secondResult = insertIntoSubmittedItem(itemID, locationID);
@@ -121,12 +137,15 @@ public class ItemDataAccess extends DatabaseAccess {
             }
             
         }
+
         catch (SQLException e){
             super.printError(e);
         }
+
         catch (Exception e){
             super.printError(e);
         }
+
         finally {
             super.closeOpenClasses();
         }
@@ -176,7 +195,6 @@ public class ItemDataAccess extends DatabaseAccess {
       String result = "";
 
         try {     
-
             super.connectToDatabase();
             super.statement = super.connection.createStatement();
             super.results = super.statement.executeQuery("SELECT MAX(item_id) AS max_item_id FROM item");
@@ -185,7 +203,7 @@ public class ItemDataAccess extends DatabaseAccess {
 
               String itemID = results.getString("max_item_id");
               
-              nItem = Integer.parseInt(itemID.substring(0,4))
+              nItem = Integer.parseInt(itemID.substring(0,4));
               nItem ++;
               
               if (nItem > 9999)
@@ -211,4 +229,49 @@ public class ItemDataAccess extends DatabaseAccess {
 
         return result;
     }
+
+  protected boolean changeItemStatus (String itemID){
+
+    try {
+      
+
+      super.connectToDatabase();
+      super.statement = super.connection.createStatement();
+      super.results = super.statement.executeQuery("SELECT item_id FROM item WHERE item_id =" + itemID);
+
+      while(results.next()){
+
+        if (ticketID.equals(results.getString("item_id"))){
+          
+          int resultTwo = super.statement.executeUdpate("SET ticket UPDATE is_found = TRUE WHERE item_id =" + ticketID);
+
+          if (resultTwo > 0){
+            System.out.println("update success!");
+
+          }
+
+          else 
+            throw new Exception("update unsuccessful");
+
+        }
+      }
+    }
+
+    catch (SQLException e){
+
+      super.printError(e);
+    }
+
+    catch (Exception e){
+
+      super.printError(e);
+    }
+
+    finally {
+
+      super.closeOpenClasses();
+    }
+
+    return false;
+  }
 }

@@ -2,11 +2,11 @@ public class PublicSpace extends LocationModel{
 
     private String nameOfSpace;
 
-    ShareSpace(String nameOfSpace, String locationID, Building buildingName) {
+    PublicSpace(String nameOfSpace, String locationID, Building buildingName) {
       
       super(locationID, buildingName);
 
-      this.nameOfSpace;
+      this.nameOfSpace = nameOfSpace;
     }
 
 }

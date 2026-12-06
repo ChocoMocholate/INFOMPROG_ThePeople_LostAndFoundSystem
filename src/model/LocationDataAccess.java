@@ -1,15 +1,24 @@
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.sql.SQLException;
+import java.sql.SQLTimeoutException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.util.ArrayList;
+import java.time.LocalDate;
+
 public class LocationDataAccess extends DatabaseAccess{
 
-  private generateQueryString(String locationID, String targetTable){
+  private String generateQueryString(String locationID, String targetTable){
 
-    return "SELECT * FROM location INNER JOIN "+ targetTable +" ON " ++"location.location_id = " + targetTable + ".location_id WHERE location_id =" + locationID;
+    return "SELECT * FROM location INNER JOIN "+ targetTable +" ON " + "location.location_id = " + targetTable + ".location_id WHERE location_id =" + locationID;
   }
 
-  public ItemModel getLocationData(String locationID){
+  public LocationModel getLocationData(String locationID){
 
+      LocationModel resultLocation = null;
     try{
       
-      ItemModel resultLocation = null;
 
       String targetTable = checkTypeOfLocation(locationID);
 
@@ -22,19 +31,19 @@ public class LocationDataAccess extends DatabaseAccess{
 
       while(super.results.next()){
         
-        String locationID = results.getString("location_id");
+        locationID = results.getString("location_id");
         Building buildingName = Building.valueOf(results.getString("location_id"));
 
         if(targetTable.equals("public_space")){
 
           String nameOfSpace = results.getString("name");
-          resultLocation = new PublicSpace(nameOfSpace, locationID, buildingName)
+          resultLocation = new PublicSpace(nameOfSpace, locationID, buildingName);
 
         }
 
         else if(targetTable.equals("classroom")){
           
-          int nameOfSpace = results.getInt("room_number");
+          int room_number = results.getInt("room_number");
           resultLocation = new Classroom(room_number, locationID, buildingName);
           
         }
@@ -47,7 +56,8 @@ public class LocationDataAccess extends DatabaseAccess{
       }
     }
 
-    catch(SQLTimedOutException){
+    catch(SQLTimeoutException e){
+      
 
     }
 
@@ -56,7 +66,7 @@ public class LocationDataAccess extends DatabaseAccess{
     }
 
     finally {
-      super.closeAllOpenClasses();
+      super.closeOpenClasses();
 
       return resultLocation;
     }
@@ -65,9 +75,9 @@ public class LocationDataAccess extends DatabaseAccess{
 
   private String checkTypeOfLocation(String locationID){
 
+    String result = "";
     try{
       
-      String result = "";
 
       super.connectToDatabase();
       super.statement = super.connection.createStatement();
@@ -75,7 +85,7 @@ public class LocationDataAccess extends DatabaseAccess{
 
       while(super.results.next()){
 
-        if (locationID.equals(results.getString("location_id")));
+        if (locationID.equals(results.getString("location_id")))
           result = "public_space";
 
         else 
@@ -88,7 +98,8 @@ public class LocationDataAccess extends DatabaseAccess{
     }
 
     finally {
-      super.closeAllOpenClasses();
+
+      super.closeOpenClasses();
 
       return result;
     }
