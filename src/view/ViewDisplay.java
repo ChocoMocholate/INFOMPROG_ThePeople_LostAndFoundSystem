@@ -14,6 +14,10 @@ import view.viewClasses.ItemView;
 import view.viewClasses.AnnouncementListView;
 import view.viewClasses.AnnouncementView;
 
+// model
+import model.LostAndFoundEntity;
+import model.AccountModel;
+
 // JAVA SWING
 import javax.swing.JPanel;
 import javax.swing.JFrame;
@@ -22,6 +26,9 @@ import javax.swing.JFrame;
 import java.awt.Container;
 import java.awt.CardLayout;
 import java.awt.Color;
+
+// OTHERS
+import java.util.ArrayList;
 
 public class ViewDisplay {
     
@@ -41,7 +48,10 @@ public class ViewDisplay {
 
     private AnnouncementListView announcement_list = new AnnouncementListView(this);
     private AnnouncementView announcement = new AnnouncementView(this);
-    
+
+    // IMPORTANT TEMPORARY STORAGE
+    private AccountModel current_user;
+    private ArrayList<LostAndFoundEntity> entity_list = new ArrayList<>();
 
     public void addComponentToPane(Container pane) {
         // Task: Initialize all possible views here
@@ -103,5 +113,12 @@ public class ViewDisplay {
         cl.show(current_view, new_pane);
     }
 
-    
+    // SET METHODS
+    public void setUser(AccountModel user) {
+        this.current_user = user;
+    }
+
+    public void setEntityList(ArrayList<LostAndFoundEntity> entity_list) {
+        this.entity_list = entity_list;
+    }
 }

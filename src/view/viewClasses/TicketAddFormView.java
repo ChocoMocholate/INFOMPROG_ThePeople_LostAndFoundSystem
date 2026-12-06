@@ -2,6 +2,7 @@ package view.viewClasses;
 
 // JAVA VIEW
 import view.ViewDisplay;
+import view.viewClasses.interfaces.ComboBox;
 import view.viewClasses.interfaces.TextFields;
 import view.viewClasses.viewComponents.TextFieldComponent;
 
@@ -9,6 +10,7 @@ import view.viewClasses.viewComponents.TextFieldComponent;
 import javax.swing.JPanel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JComboBox;
 import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
@@ -16,13 +18,16 @@ import javax.swing.SwingConstants;
 // JAVA AWT
 import java.awt.Font;
 import java.awt.Component;
+import java.awt.Dimension;
 
 // JAVA EVENT
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
+import java.util.Collections;
 
 
 
-public class TicketAddFormView extends View implements TextFields {
+public class TicketAddFormView extends View implements TextFields, ComboBox {
     private JLabel header;
     private JLabel instructions;
 
@@ -35,6 +40,20 @@ public class TicketAddFormView extends View implements TextFields {
     private TextFieldComponent item_height;
     private TextFieldComponent item_shape;
     private TextFieldComponent item_description;
+    private TextFieldComponent item_lost_location;
+
+    private TextFieldComponent[] text_fields = {
+        item, item_type, item_color, 
+        item_size, item_height, item_shape, 
+        item_description, item_lost_location
+    };
+
+    private JLabel item_building_header;
+    private String[] box_options = {
+        "EKR ROOM", "EKR LEARNINGCOMMS", "EKR CANTEEN", "EKR HALLWAYS",
+        "MRR_ROOM", "MRR_CANTEEN", "MRR_LIBRARY", "MRR_HALLWAYS"
+    };
+    private JComboBox<String> item_building = new JComboBox<String>(box_options);
 
     private JButton confirm_button;
     private JButton return_button;
@@ -48,6 +67,7 @@ public class TicketAddFormView extends View implements TextFields {
         setUpLabels();
         setUpButtons();
         setUpTextFields();
+        setUpComboBox();
         setUpPage();
 
     }
@@ -60,6 +80,22 @@ public class TicketAddFormView extends View implements TextFields {
 
         if (source == return_button) {
             super.sendTransition("User Ticket List Page");
+        }
+
+        if (source == confirm_button) {
+            ArrayList<String> text_inputs = new ArrayList<>();
+
+            for (int i = 0; i < text_fields.length; i++) {
+                // NOTE: Controller/Model will handle errors
+                text_inputs.add(text_fields[i].getTextInField());
+            }
+
+            int index = this.item_building.getSelectedIndex();
+            text_inputs.add(this.item_building.getItemAt(index));
+            Collections.swap(text_inputs, text_inputs.size() - 1, text_inputs.size() - 2);
+
+            // TicketController.insertNewItem(text_fields);
+            
         }
         
     }
@@ -148,6 +184,32 @@ public class TicketAddFormView extends View implements TextFields {
 
         this.item_description.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
         this.item_description.attachActionListener(this);
+
+        // ITEM LOCATION
+        this.item_lost_location = new TextFieldComponent("Item Room (SPECIFY IF ROOM TYPE):", 20, TextFieldComponent.Type.NORMAL);
+        this.item_lost_location.setHeaderFont("Sans Serif", Font.BOLD, 15);
+        this.item_lost_location.setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
+
+        this.item_lost_location.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_lost_location.attachActionListener(this);
+    }
+
+    public void setUpComboBox() {
+        this.item_building_header = new JLabel("Item Building:");
+        this.item_building_header.setFont(new Font("Sans Serif", Font.BOLD, 15));
+        this.item_building_header.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        this.item_building.setSelectedIndex(0);
+        this.item_building.addActionListener(this);
+        this.item_building.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        this.item_building.setPreferredSize(new Dimension(640, 480));
+
+        Dimension preferredSize = this.item_building.getPreferredSize();
+        preferredSize.height = 50;
+        preferredSize.width = 50;
+        this.item_building.setPreferredSize(preferredSize);
+
     }
 
     protected void setUpPage() {
@@ -177,6 +239,10 @@ public class TicketAddFormView extends View implements TextFields {
         details_section.add(this.item_shape.getField());
         details_section.add(this.item_description.getHeader());
         details_section.add(this.item_description.getField());
+        details_section.add(this.item_building_header);
+        details_section.add(this.item_building);
+        details_section.add(this.item_lost_location.getHeader());
+        details_section.add(this.item_lost_location.getField());
 
         JPanel button_section = new JPanel();
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.X_AXIS));

@@ -35,6 +35,11 @@ public abstract class View implements ActionListener {
         button.addActionListener(this);
     }
 
+    // TO BE POLYMORPHED
+    protected void enterAction() {
+        System.out.println("Successfully transitioned to new View.");
+    }
+
     // ABSTRACT FUNCTIONS
     public abstract void actionPerformed(ActionEvent ae);
     protected abstract void setUpPage();

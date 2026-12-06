@@ -68,6 +68,10 @@ public class TextFieldComponent {
         this.text_field.setText("");
     }
 
+    public String getTextInField() {
+        return this.text_field.getText();
+    }
+
     // GETTER FUNCTIONS
     public JLabel getHeader() {
         return this.header;

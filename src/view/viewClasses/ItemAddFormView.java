@@ -20,6 +20,10 @@ import java.awt.Font;
 import java.awt.Component;
 import java.awt.Dimension;
 
+// OTHERS
+import java.util.ArrayList;
+import java.util.Collections;
+
 // JAVA EVENT
 import java.awt.event.ActionEvent;
 
@@ -37,6 +41,12 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
     private TextFieldComponent item_shape;
     private TextFieldComponent item_description;
     private TextFieldComponent item_specific_location;
+
+    private TextFieldComponent[] text_fields = {
+        item, item_type, item_color, 
+        item_size, item_height, item_shape, 
+        item_description, item_specific_location
+    };
 
     private JLabel item_building_header;
     private String[] box_options = {
@@ -67,6 +77,22 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
 
         if (source == return_button) {
             super.sendTransition("Item List Page");
+        }
+
+        if (source == confirm_button) {
+            ArrayList<String> text_inputs = new ArrayList<>();
+
+            for (int i = 0; i < text_fields.length; i++) {
+                // NOTE: Controller/Model will handle errors
+                text_inputs.add(text_fields[i].getTextInField());
+            }
+
+            int index = this.item_building.getSelectedIndex();
+            text_inputs.add(this.item_building.getItemAt(index));
+            Collections.swap(text_inputs, text_inputs.size() - 1, text_inputs.size() - 2);
+
+            // ItemController.insertNewItem(text_fields);
+
         }
         
     }

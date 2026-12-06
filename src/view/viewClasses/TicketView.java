@@ -31,6 +31,8 @@ public class TicketView extends View implements ComboBox {
     private JLabel ticket_description;
 
     private JButton return_button;
+    private JButton confirm_button;
+
     // STAFF ONLY
     private String[] box_options = {" UNDER INSPECTION ", " UNSUCCESSFUL ", " FOR RETRIEVAL ", " COMPLETE "};
     private JComboBox<String> status_update_box = new JComboBox<String>(box_options);
@@ -54,10 +56,10 @@ public class TicketView extends View implements ComboBox {
 
         if (source == return_button) {
             // TODO: ANOTHER IF THAT CHECKS IF ACCOUNT IS STAFF OR USER
-            super.sendTransition("User Ticket List Page");
+            super.sendTransition("Staff Ticket List Page");
         }
 
-        // TODO: CREATE FUNCTIONALITY FOR THE DROPDOWN BOX
+        // TODO: ADD CONFIRM FUNCTIONALITY
     }
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
@@ -106,6 +108,9 @@ public class TicketView extends View implements ComboBox {
 
     protected void setUpButtons() {
         this.return_button = new JButton("Go Back");
+        this.return_button.addActionListener(this);
+
+        this.confirm_button = new JButton("CONFIRM");
         this.return_button.addActionListener(this);
     }
 
