@@ -16,6 +16,7 @@ import view.viewClasses.AnnouncementListView;
 import view.viewClasses.AnnouncementView;
 
 
+
 public class AnnouncementController {
     private final AnnouncementView announceView;
     private final AnnouncementListView announceListView;

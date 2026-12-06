@@ -2,7 +2,7 @@ public class Classroom extends LocationModel {
 
   private int roomNumber;
 
-  Classroom (int roomNumber, int locationID, String buildingName){
+  Classroom (int roomNumber, String locationID, Building buildingName){
 
     super (locationID, buildingName);
 
