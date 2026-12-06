@@ -29,6 +29,9 @@ CREATE TABLE ticket(
   item_size varchar(60),
   item_height varchar(60),
   item_shape varchar(60),
+  item_description varchar(60),
+  location_id numeric(4,0),
+  foreign key (location_id) references location(location_id),
   primary key (ticket_id)
 );
 
@@ -41,6 +44,10 @@ CREATE TABLE item(
   item_size varchar(60),
   item_height varchar(60),
   item_shape varchar(60),
+  item_description varchar(60),
+  provided_name varchar(60),
+  location_id numeric(4,0),
+  foreign key (location_id) references location(location_id),
   primary key (item_id)
 );
 
