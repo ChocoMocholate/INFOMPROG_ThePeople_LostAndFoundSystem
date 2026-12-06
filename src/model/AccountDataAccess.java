@@ -2,6 +2,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.sql.SQLException;
 import java.sql.Connection;
+import java.util.ArrayList;
 
 public class AccountDataAccess extends DatabaseAccess {
 
@@ -32,21 +33,20 @@ public class AccountDataAccess extends DatabaseAccess {
     return "null";
   }
   
-  private String generateInsertString(String name, String email , int accountID, String phoneNumber){
+  private String generateInsertString(String name, String email , String accountID, String phoneNumber){
   
-    String accountIdString = Integer.toString(accountID);
 
-    return "INSERT INTO account values(\'" + name + "\', \'" + email +  "\', \'" + phoneNumber + "\', \'" + accountIdString + "\')";
+    return "INSERT INTO account values(\'" + name + "\', \'" + email +  "\', \'" + phoneNumber + "\', \'" + accountID + "\')";
 
   }
 
-  private String generateInsertString(String password, int accountID){
+  private String generateInsertStringStaff(String password, String accountID){
     
     return "INSERT INTO operational_staff values(\'" + password + "\', \'"   + accountID + "\')";
 
   }
 
-  private String generateInsertString(int accountID, String profession ){
+  private String generateInsertStringUser(String accountID, String profession ){
     
     return "INSERT INTO system_user values(\'" + profession + "\', \'"   + accountID + "\')";
 
@@ -179,7 +179,7 @@ public class AccountDataAccess extends DatabaseAccess {
     }
   }
 
-  public String typeOfAccount(int accountID) {
+  public String typeOfAccount(String accountID) {
  
     String accountType = "NULL";
  
@@ -192,7 +192,7 @@ public class AccountDataAccess extends DatabaseAccess {
 
       while (super.results.next()){
 
-      if( super.results.getInt("staff_id") == accountID) 
+      if( accountID.equals(super.results.getString("staff_id")))
 
         accountType = "operational_staff";
 
@@ -217,7 +217,7 @@ public class AccountDataAccess extends DatabaseAccess {
     }
   }
 
-  public AccountModel fetchAccountData(int accountID) {
+  public AccountModel fetchAccountData(String accountID) {
     
     AccountModel accountResult = null;
 
@@ -230,18 +230,14 @@ public class AccountDataAccess extends DatabaseAccess {
   
       super.statement = super.connection.createStatement();
   
-      super.results = super.statement.executeQuery("SELECT * FROM account INNER JOIN " + accountType + " ON " + " account.account_id = " + queryString +" WHERE account_id = " + idNumber);
+      super.results = super.statement.executeQuery("SELECT * FROM account INNER JOIN " + accountType + " ON " + " account.account_id = " + queryString +" WHERE account_id = " + accountID);
 
       while (super.results.next()){
 
-        if (super.results.getInt("account_id") == accountID) {
+        if (super.results.getString("account_id") == accountID) {
 
           String name = super.results.getString("name");
-
           String email = super.results.getString("email");
-
-          int accountID = super.results.getInt("account_id");
-
           String phoneNumber = super.results.getString("phone_number");
 
           if(accountType.equals("system_user")){
@@ -255,19 +251,13 @@ public class AccountDataAccess extends DatabaseAccess {
           else{
   
             //insert ticketDataAccess here
-            accountResult = new StaffModel(name, email, accountID, phoneNumber, "Place Holder");
+            accountResult = new StaffModel(name, email, accountID, phoneNumber);
 
           }
         }
       }
 
   //  TESTING PRINT STATEMENTS
-      System.out.println("[DATA]");
-      System.out.println(accountResult.getName());
-      System.out.println(Integer.toString(accountResult.getAccountID()));
-      System.out.println(accountResult.getPhoneNumber());
-      System.out.println(accountResult.getEmail());
-      if(accountType.equals("system_user")) System.out.println(((UserModel)accountResult).getProfession());
     }
     
     catch (SQLException e){
@@ -296,7 +286,7 @@ public class AccountDataAccess extends DatabaseAccess {
 
       String name = inputAccount.getName();
       String email = inputAccount.getEmail();
-      int accountID = inputAccount.getAccountID();
+      String accountID = inputAccount.getAccountID();
       String phoneNumber = inputAccount.getPhoneNumber();
 
       String query = generateInsertString(name, email, accountID, phoneNumber);
@@ -307,13 +297,13 @@ public class AccountDataAccess extends DatabaseAccess {
 
         String profession = ((UserModel)inputAccount).getProfession();
       
-        query = generateInsertString(accountID, profession);
+        query = generateInsertStringUser(accountID, profession);
 
       }
 
       else
 
-        query = generateInsertString(password, accountID);
+        query = generateInsertStringStaff(password, accountID);
       
       int resultTwo = statement.executeUpdate(query);
       
@@ -360,9 +350,9 @@ public class AccountDataAccess extends DatabaseAccess {
   
       super.results = super.statement.executeQuery("SELECT account_id FROM account");
 
-      while (result.next()){
+      while (results.next()){
 
-        AccountModel accountResult = fetchAccountData(results.getInteger("account_id"));
+        AccountModel accountResult = fetchAccountData(results.getString("account_id"));
 
         accountList.add(accountResult);
         

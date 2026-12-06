@@ -1,4 +1,3 @@
-package model;
 
 import java.util.ArrayList;
 
@@ -119,7 +118,7 @@ public class StaffModel extends AccountModel{
     }
   }
 
-  public ArrayList<ticketModel> getAllUnresolvedAndInvolvedTickets(){
+  public ArrayList<TicketModel> getAllUnresolvedAndInvolvedTickets(){
 
     TicketModel invovledTickets = getInvolvedTickets();
 
@@ -173,9 +172,9 @@ public class StaffModel extends AccountModel{
   public void changeItemStatus(String itemID){
 
     try {
-      TicketDataAccess accessPoint = new ItemDataAccess();
+      ItemDataAccess accessPoint = new ItemDataAccess();
 
-      boolean result =  accessPoint.changeItemStatus(ticketID);
+      boolean result =  accessPoint.changeItemStatus(itemID);
 
     if (!result)
 

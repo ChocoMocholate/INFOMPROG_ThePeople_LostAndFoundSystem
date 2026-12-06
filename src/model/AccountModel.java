@@ -23,7 +23,7 @@ public class AccountModel{
     this.email = email;
 
   }
-  public void setAccountID(int accountID){
+  public void setAccountID(String accountID){
 
     this.accountID = accountID;
 

@@ -1,10 +1,11 @@
-package model;
+//package model;
 
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.sql.SQLException;
 import java.sql.Connection;
+import java.time.LocalDate;
 
 public class ItemDataAccess extends DatabaseAccess {
     // FOR INSERTING ITEM
@@ -56,8 +57,8 @@ public class ItemDataAccess extends DatabaseAccess {
 
     // FOR INSERTING ITEM_LOCATION
     @SuppressWarnings("unused")
-    private String generateInsertString(String itemID, int locationID) {
-        return "INSERT INTO item_location VALUES(\'" + itemID + "\', 'NULL', \'" + Integer.toString(locationID) + "\')";
+    private String generateInsertString(String itemID, String locationID) {
+        return "INSERT INTO item_location VALUES(\'" + itemID + "\', 'NULL', \'" + locationID + "\')";
     }
 
 
@@ -66,6 +67,7 @@ public class ItemDataAccess extends DatabaseAccess {
         ArrayList<ItemModel> items = new ArrayList<>();
 
         try {
+            LocationDataAccess locationAccessPoint = new LocationDataAccess();
             super.connectToDatabase();
             super.statement = super.connection.createStatement();
             super.results = statement.executeQuery("SELECT * FROM item" );
@@ -86,7 +88,6 @@ public class ItemDataAccess extends DatabaseAccess {
                 
                 LocationModel suggestedLocation = locationAccessPoint.getLocationData(locationID);
 
-                // TODO: MODIFY ITEMMODEL TO CONTAIN LOCALDATE FOR ITEMDATE
                 items.add(new ItemModel(itemID, providedName, itemName, isFound, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, itemDate, suggestedLocation));
             }
         }
@@ -111,17 +112,18 @@ public class ItemDataAccess extends DatabaseAccess {
 
             String itemID = generateID();
             String submissionDate = inputItem.getDate();
-            String itemName = inputItem.getItemName();
+            String itemName = ((ItemModel)inputItem).getItemName();
             ItemType itemType = inputItem.getItemType();
             String itemColor = inputItem.getItemColor();
             String itemSize = inputItem.getItemSize();
             String itemHeight = inputItem.getItemHeight();
             String itemShape = inputItem.getItemShape();
             String itemDescription = inputItem.getItemDescription();
-            String providedName = (ItemModel)inputItem.getProvidedName();
+            String providedName = ((ItemModel)inputItem).getProvidedName();
             
-            int locationID = inputItem.getLocation().getLocationID();
-            generateInsertString(itemID, submissionDate, itemName, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, providedName,locationID);
+            String locationID = inputItem.getLocation().getLocationID();
+
+            String query = generateInsertString(itemID, submissionDate, itemName, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, providedName,locationID);
 
             int result = super.statement.executeUpdate(query);
             
@@ -153,7 +155,7 @@ public class ItemDataAccess extends DatabaseAccess {
 
 
     // TODO: IMPLEMENT LOCATION INSERTION
-    private boolean insertIntoSubmittedItem(String itemID, int locationID) {
+    private boolean insertIntoSubmittedItem(String itemID, String locationID) {
         boolean returnResult = false;   
 
         try {     
@@ -165,7 +167,7 @@ public class ItemDataAccess extends DatabaseAccess {
             int result = super.statement.executeUpdate(query);
 
             if (result > 0) {
-                return_result = true;
+                returnResult = true;
                 System.out.println("update success!");
             }
 
@@ -241,11 +243,11 @@ public class ItemDataAccess extends DatabaseAccess {
 
       while(results.next()){
 
-        if (ticketID.equals(results.getString("item_id"))){
+        if (itemID.equals(results.getString("item_id"))){
           
-          int resultTwo = super.statement.executeUdpate("SET ticket UPDATE is_found = TRUE WHERE item_id =" + ticketID);
+          boolean resultTwo = super.statement.execute("SET ticket UPDATE is_found = TRUE WHERE item_id =" + itemID);
 
-          if (resultTwo > 0){
+          if (resultTwo){
             System.out.println("update success!");
 
           }

@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class UserModel extends AccountModel{
 
   private String profession;
@@ -21,7 +23,7 @@ public class UserModel extends AccountModel{
 
   }
 
-  public void createTicket(TicketModel newTicket){
+  public boolean createTicket(TicketModel newTicket){
     
     try {
 
@@ -29,20 +31,20 @@ public class UserModel extends AccountModel{
       
       if(accessPoint.checkUserLimit(super.getAccountID()))
 
-        accessPoint.insertTicket((LostAndFoundEntity)newTicket);
+        accessPoint.inputNewTicket((LostAndFoundEntity)newTicket);
 
       else {
 
         throw new Exception("ticket limit reached!");
 
         return false;
-
       }
 
-      catch (Exception e){
-        //implement laturr
-      }
 
+    }
+
+    catch (Exception e){
+      //implement laturr
     }
 
     return true;
