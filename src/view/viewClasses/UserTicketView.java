@@ -20,7 +20,7 @@ import java.awt.Font;
 // JAVA EVENT
 import java.awt.event.ActionEvent;
 
-public class TicketView extends View implements ComboBox {
+public class UserTicketView extends View {
     private JLabel header;
     private JLabel ticket;
     private JLabel ticket_type;
@@ -31,23 +31,17 @@ public class TicketView extends View implements ComboBox {
     private JLabel ticket_description;
 
     private JButton return_button;
-    private JButton confirm_button;
-
-    // STAFF ONLY
-    private String[] box_options = {" UNDER INSPECTION ", " UNSUCCESSFUL ", " FOR RETRIEVAL ", " COMPLETE "};
-    private JComboBox<String> status_update_box = new JComboBox<String>(box_options);
+    private JButton delete_button;
     
-
     private JPanel ticket_page;
 
-    public TicketView(ViewDisplay view_display) {
+    public UserTicketView(ViewDisplay view_display) {
         // INITIALIZATION
         super(view_display, false);
 
         // ABSTRACT
         setUpLabels();
         setUpButtons();
-        setUpComboBox();
         setUpPage();
     }
 
@@ -55,11 +49,12 @@ public class TicketView extends View implements ComboBox {
         Object source = ae.getSource();
 
         if (source == return_button) {
-            // TODO: ANOTHER IF THAT CHECKS IF ACCOUNT IS STAFF OR USER
-            super.sendTransition("Staff Ticket List Page");
+            super.sendTransition("Ticket List Page");
+        }
+        else if (source == delete_button) {
+            // DELETE FUNCTION HERE
         }
 
-        // TODO: ADD CONFIRM FUNCTIONALITY
     }
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
@@ -109,14 +104,6 @@ public class TicketView extends View implements ComboBox {
     protected void setUpButtons() {
         this.return_button = new JButton("Go Back");
         this.return_button.addActionListener(this);
-
-        this.confirm_button = new JButton("CONFIRM");
-        this.return_button.addActionListener(this);
-    }
-
-    public void setUpComboBox() {
-        this.status_update_box.setSelectedIndex(0);
-        this.status_update_box.addActionListener(this);
     }
 
     protected void setUpPage() {
@@ -140,10 +127,6 @@ public class TicketView extends View implements ComboBox {
         this.ticket_page.add(this.ticket_description);
         this.ticket_page.add(Box.createVerticalStrut(20));
 
-        // -------------------------------------------------
-        // TODO: ONLY RUN IF ACCOUNT RUNNING PROGRAM IS STAFF
-        this.ticket_page.add(this.status_update_box);
-        // -------------------------------------------------
         this.ticket_page.add(this.return_button);
     }
 

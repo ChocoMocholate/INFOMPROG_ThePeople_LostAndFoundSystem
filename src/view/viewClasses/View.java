@@ -25,6 +25,10 @@ public abstract class View implements ActionListener {
 
     }
 
+    public ViewDisplay getViewDisplay() {
+        return this.view_display;
+    }
+
     // RECEIVES A SIGNAL TO SEND TO THE CONNECTED VIEW DISPLAY
     public void sendTransition(String new_pane) {
         view_display.detectTransition(new_pane);
