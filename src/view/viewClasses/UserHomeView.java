@@ -42,7 +42,7 @@ public class UserHomeView extends View {
             super.sendTransition("Login Page");
         }
         else if (source == user_ticket_list_button) {
-            super.sendTransition("User Ticket List Page");
+            super.sendTransition("Ticket List Page");
         }
         else if (source == announcement_list_button) {
             super.sendTransition("Announcement List Page");

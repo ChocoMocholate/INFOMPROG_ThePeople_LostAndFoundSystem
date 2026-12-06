@@ -61,7 +61,7 @@ public class ViewDisplay {
         JPanel staff_ticket_card = staff_ticket.getTicketRequestPage();
         JPanel ticket_add_card = ticket_add_form.getTicketAddPage();
         JPanel staff_home_card = staff_home.getHomePage();
-        JPanel ticket_list_card = ticket_list.getTicketInspectionPage();
+        JPanel ticket_list_card = ticket_list.getTicketListPage();
         JPanel item_list_card = item_list.getItemListPage();
         JPanel item_card = item.getItemPage();
         JPanel item_add_card = item_add_form.getItemAddPage();

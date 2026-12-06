@@ -122,7 +122,7 @@ public class TicketListView extends View implements ListDisplay {
     }
 
     // ----------------------------------------- CHILD SPECIFIC FUNCTIONS ---------------------------------------------
-    public JPanel getTicketInspectionPage() {
+    public JPanel getTicketListPage() {
         return this.ticket_list_page;
     }
 }

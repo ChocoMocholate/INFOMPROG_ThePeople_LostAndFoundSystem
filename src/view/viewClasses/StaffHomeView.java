@@ -25,7 +25,7 @@ public class StaffHomeView extends View {
 
     private JPanel home_page;
     private JButton staff_ticket_list_button;
-    private JButton schedule_list_button;
+    // private JButton schedule_list_button;
     private JButton item_list_button;
     private JButton logout_button;
 
@@ -43,7 +43,7 @@ public class StaffHomeView extends View {
             super.sendTransition("Login Page");
         }
         else if (source == staff_ticket_list_button) {
-            super.sendTransition("Staff Ticket List Page");
+            super.sendTransition("Ticket List Page");
         }
         else if (source == item_list_button) {
             super.sendTransition("Item List Page");
@@ -76,11 +76,12 @@ public class StaffHomeView extends View {
         this.staff_ticket_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.staff_ticket_list_button.setHorizontalAlignment(SwingConstants.CENTER);
 
-
+        /* 
         this.schedule_list_button = new JButton("Schedules List");
         this.schedule_list_button.addActionListener(this);
         this.schedule_list_button.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.schedule_list_button.setHorizontalAlignment(SwingConstants.CENTER);
+        */
 
 
         this.item_list_button = new JButton("Item list");
@@ -108,8 +109,8 @@ public class StaffHomeView extends View {
 
         button_section.add(staff_ticket_list_button);
         button_section.add(Box.createVerticalStrut(25));
-        button_section.add(schedule_list_button);
-        button_section.add(Box.createVerticalStrut(25));
+        // button_section.add(schedule_list_button);
+        // button_section.add(Box.createVerticalStrut(25));
         button_section.add(item_list_button);
         button_section.add(Box.createVerticalStrut(25));
         button_section.add(logout_button);

@@ -2,14 +2,12 @@ package view.viewClasses;
 
 // JAVA VIEW
 import view.ViewDisplay;
-import view.viewClasses.interfaces.ComboBox;
 
 // JAVA SWING
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.BorderFactory;
-import javax.swing.JComboBox;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 
