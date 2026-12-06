@@ -9,7 +9,7 @@ public class StaffModel extends AccountModel{
     super();
   }
   
-  public StaffModel (String name, String email, int accountID,  String phoneNumber){
+  public StaffModel (String name, String email, String accountID,  String phoneNumber){
 
   super (name, email, accountID, phoneNumber);
 
@@ -18,7 +18,7 @@ public class StaffModel extends AccountModel{
 
   public ArrayList<TicketModel> getAllTickets() {
 
-    return managedTickets;
+    return allTickets;
 
   }
 
@@ -38,7 +38,7 @@ public class StaffModel extends AccountModel{
 
       for (TicketModel ticket : allTickets){
 
-        if(!ticket.getIsResolved())
+        if(!ticket.getStatus())
 
           unresolvedTickets.add(ticket);
 
@@ -61,13 +61,13 @@ public class StaffModel extends AccountModel{
 
   public ArrayList<TicketModel> getUnresolvedTickets(ArrayList<TicketModel> involvedTickets) {
 
-    ArrayList<TicketModel> unresolvedTickets = null;
+    ArrayList<TicketModel> unresolvedTickets = new ArrayList<>();
     
     try {
 
       for (TicketModel ticket : involvedTickets){
 
-        if(!ticket.getIsResolved())
+        if(!ticket.getStatus())
 
           unresolvedTickets.add(ticket);
 
@@ -96,11 +96,11 @@ public class StaffModel extends AccountModel{
     
     try {
 
-      for (TicketModel ticket : managedTickets){
+      for (TicketModel ticket : allTickets){
 
         String ticketID = ticket.getTicketID();
 
-        int accountID = super.getAccountID();
+        String accountID = super.getAccountID();
 
         if(!accessPoint.isStaffInvolvedTicket(ticketID, accountID))
 
@@ -124,9 +124,9 @@ public class StaffModel extends AccountModel{
 
   public ArrayList<TicketModel> getAllUnresolvedAndInvolvedTickets(){
 
-    TicketModel invovledTickets = getInvolvedTickets();
+    ArrayList<TicketModel> involvedTickets = getInvolvedTickets();
 
-    TicketModel unresolvedSubset = getUnresolvedTickets(involvedTickets);
+    ArrayList<TicketModel> unresolvedSubset = getUnresolvedTickets(involvedTickets);
 
     return unresolvedSubset;
 
@@ -138,7 +138,7 @@ public class StaffModel extends AccountModel{
     try {
     TicketDataAccess accessPoint = new TicketDataAccess();
 
-    boolean result = accessPoint.insertIntoSubmittedTickets(ticketID, super.getAccountID());
+    boolean result = accessPoint.insertIntoSubmittedTicket(ticketID, super.getAccountID());
 
     if (!result)
 

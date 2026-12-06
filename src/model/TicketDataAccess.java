@@ -62,7 +62,7 @@ public class TicketDataAccess extends DatabaseAccess {
     }
   }
 
-  protected boolean insertIntoSubmittedTicket(String ticketID, String staffID){
+  public boolean insertIntoSubmittedTicket(String ticketID, String staffID){
 
     boolean result = false;   
 
@@ -144,9 +144,9 @@ public class TicketDataAccess extends DatabaseAccess {
 
   }
 
-  protected ArrayList<LostAndFoundEntity> ticketList(){
+  protected ArrayList<TicketModel> ticketList(){
 
-    ArrayList<LostAndFoundEntity> tickets = new ArrayList<>();
+    ArrayList<TicketModel> tickets = new ArrayList<>();
     LocationDataAccess locationAccessPoint = new LocationDataAccess();
 
     try{
@@ -191,9 +191,9 @@ public class TicketDataAccess extends DatabaseAccess {
     }
   }
 
-  protected ArrayList<LostAndFoundEntity> userTicketData(String userID){
+  protected ArrayList<TicketModel> userTicketData(String userID){
 
-    ArrayList<LostAndFoundEntity> ticketResult = new ArrayList<>();
+    ArrayList<TicketModel> ticketResult = new ArrayList<>();
     LocationDataAccess locationAccessPoint = new LocationDataAccess();
 
     try{

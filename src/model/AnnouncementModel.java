@@ -3,6 +3,8 @@ import java.util.ArrayList;
 
 public class AnnouncementModel {
 
+
+
   private final String header = "---Ticket Announcement---";
   String body;
   String date;
@@ -11,19 +13,19 @@ public class AnnouncementModel {
     
   }
 
-  public AnnouncementModel(String contents) {
+  public AnnouncementModel(String body) {
 
-    this.contents;
+    this.body = body;
     this.date = generateDate();
 
   }
 
-  public setBody(String body){
+  public void setBody(String body){
     this.body = body;
   }
-  public getBody(){
+  public String getBody(){
 
-    return contents;
+    return body;
   }
 
   private String generateDate(){
@@ -37,7 +39,7 @@ public class AnnouncementModel {
 
   }
 
-  public String printAnnouncement() {
+  public ArrayList<String> printAnnouncement() {
 
       ArrayList<String> announcementContents = new ArrayList<>();
 

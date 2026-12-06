@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 
+public class UserModel extends AccountModel {
 
   private String profession;
 
@@ -40,7 +41,6 @@ import java.util.ArrayList;
 
         throw new Exception("ticket limit reached!");
 
-        return false;
       }
 
 
@@ -58,13 +58,13 @@ import java.util.ArrayList;
 
   public ArrayList<TicketModel> listTicketsFromUser(){
     
-    ArrayList<TicketModel> userTickets = null;
+    ArrayList<TicketModel> userTickets = new ArrayList<>();
 
     try {
 
       TicketDataAccess accessPoint = new TicketDataAccess();
       
-      userID = super.getAccountID();
+      String userID = super.getAccountID();
 
         
       userTickets = accessPoint.userTicketData(userID);
@@ -91,7 +91,7 @@ import java.util.ArrayList;
 
       for (TicketModel ticket : userTickets){
 
-        if(!ticket.getIsResolved())
+        if(!ticket.getStatus())
 
           unresolvedTickets.add(ticket);
 
@@ -109,5 +109,5 @@ import java.util.ArrayList;
       return unresolvedTickets;
 
     }
-
+  }
 }

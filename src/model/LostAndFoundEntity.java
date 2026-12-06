@@ -13,6 +13,10 @@ public class LostAndFoundEntity {
   private String date;
   private LocationModel location;
   private boolean status;
+
+  LostAndFoundEntity() {
+
+  }
   
   LostAndFoundEntity (boolean status, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String date, LocationModel location) {
 

@@ -5,7 +5,7 @@ public class TicketModel extends LostAndFoundEntity{
   private String ticketID;
   
   public TicketModel() {
-
+      super();
   }
 
   public TicketModel (String ticketID, boolean isResolved, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String date, LocationModel location){
