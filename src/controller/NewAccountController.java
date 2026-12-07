@@ -8,7 +8,6 @@ import java.awt.event.ActionListener;
 import java.sql.SQLException;
 
 // IMPROT MODEL AND VIEW
-import model.AccountModel;
 import model.UserModel;
 import model.StaffModel;
 

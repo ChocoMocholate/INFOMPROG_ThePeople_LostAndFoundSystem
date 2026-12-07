@@ -5,6 +5,9 @@ import view.ViewDisplay;
 import view.viewClasses.interfaces.TextFields;
 import view.viewClasses.viewComponents.TextFieldComponent;
 
+// JAVA CONTROLLER
+import controller.NewAccountController;
+
 // JAVA SWING
 import javax.swing.JPanel;
 import javax.swing.JButton;
@@ -21,11 +24,16 @@ import java.awt.Component;
 import java.awt.event.ActionEvent;
 
 public class LoginView extends View implements TextFields {
+    private NewAccountController access_point = new NewAccountController();
+
     private JLabel header;
 
     private JPanel login_page;
-    private JButton login_button;
+    private JButton user_login_button;
     private JButton staff_login_button;
+
+    private JButton user_sign_in_button;
+    private JButton staff_sign_in_button;
 
     private TextFieldComponent email;
     private TextFieldComponent password;
@@ -47,13 +55,32 @@ public class LoginView extends View implements TextFields {
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
     public void actionPerformed(ActionEvent ae) {
         // LOGIN_BUTTON -> HOME_PAGE
-        if (ae.getSource() == login_button) {
+        Object source = ae.getSource();
+
+        if (source == user_login_button) {
+            String input_email = this.email.getTextInField();
+            int input_key = Integer.parseInt(this.password.getTextInField());
+
+            view_display.setUser(access_point.verifyLogin(view_display, input_email, input_key));
+
             super.sendTransition("User Home Page");
             this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING IN
         }
+        else if (source == staff_login_button) {
+            String input_email = this.email.getTextInField();
+            String input_key = this.password.getTextInField();
 
-        if (ae.getSource() == staff_login_button) {
+            view_display.setUser(access_point.verifyLogin(view_display, input_email, input_key));
+
             super.sendTransition("Staff Home Page");
+            this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
+        }
+        else if (source == user_sign_in_button) {
+            super.sendTransition("User Sign In Page");
+            this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
+        }
+        else if (source == staff_sign_in_button) {
+            super.sendTransition("Staff Sign In Page");
             this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
         }
 
@@ -68,11 +95,14 @@ public class LoginView extends View implements TextFields {
     }
 
     protected void setUpButtons() {
-        this.login_button = new JButton("LOGIN");
-        this.login_button.addActionListener(this);
+        this.user_login_button = new JButton("USER LOGIN");
+        this.user_login_button.addActionListener(this);
 
         this.staff_login_button = new JButton("STAFF LOGIN");
         this.staff_login_button.addActionListener(this);
+
+        this.user_sign_in_button = new JButton("USER SIGN IN");
+        this.staff_sign_in_button = new JButton("STAFF SING IN");
     }
 
     public void setUpTextFields() {
@@ -114,6 +144,13 @@ public class LoginView extends View implements TextFields {
         password_section.add(this.password.getHeader());
         password_section.add(this.password.getField());
 
+        JPanel button_section = new JPanel();
+        button_section.setLayout(new BoxLayout(button_section, BoxLayout.X_AXIS));
+
+        button_section.add(user_login_button);
+        button_section.add(staff_login_button);
+        button_section.add(user_sign_in_button);
+        button_section.add(staff_sign_in_button);
 
         /* -------------------------------------------------- */
         /* ------------------- MAIN PANEL ------------------- */
@@ -122,8 +159,7 @@ public class LoginView extends View implements TextFields {
         login_page.add(Box.createVerticalStrut(30));
         login_page.add(email_section);
         login_page.add(password_section);
-        login_page.add(login_button);
-        login_page.add(staff_login_button);
+        login_page.add(button_section);
     }
 
     public void clearFields() {

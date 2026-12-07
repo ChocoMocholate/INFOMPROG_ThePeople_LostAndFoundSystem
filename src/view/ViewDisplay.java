@@ -2,6 +2,8 @@ package view;
 
 // viewClasses
 import view.viewClasses.LoginView;
+import view.viewClasses.UserSignInView;
+import view.viewClasses.StaffSignInView;
 import view.viewClasses.TicketAddFormView;
 import view.viewClasses.StaffTicketView;
 import view.viewClasses.UserTicketView;
@@ -36,6 +38,8 @@ public class ViewDisplay {
 
     // INITIALIZATION OF VIEWS
     private LoginView login = new LoginView(this);
+    private UserSignInView user_sign_in = new UserSignInView(this);
+    private StaffSignInView staff_sign_in = new StaffSignInView(this);
     private UserHomeView user_home = new UserHomeView(this);
     private UserTicketView user_ticket = new UserTicketView(this);
     private StaffTicketView staff_ticket = new StaffTicketView(this);
@@ -56,6 +60,8 @@ public class ViewDisplay {
     public void addComponentToPane(Container pane) {
         // Task: Initialize all possible views here
         JPanel login_card = login.getLoginPage();
+        JPanel user_sign_in_card = user_sign_in.getSignInPage();
+        JPanel staff_sign_in_card = staff_sign_in.getSignInPage();
         JPanel user_home_view_card = user_home.getHomePage();
         JPanel user_ticket_card = user_ticket.getTicketRequestPage();
         JPanel staff_ticket_card = staff_ticket.getTicketRequestPage();
@@ -72,6 +78,8 @@ public class ViewDisplay {
         current_view = new JPanel(new CardLayout());
         // LOGIN
         current_view.add(login_card, "Login Page");
+        current_view.add(user_sign_in_card, "User Sign In Page");
+        current_view.add(staff_sign_in_card, "Staff Sign In Page");
         // HOME PAGES
         current_view.add(user_home_view_card, "User Home Page");
         current_view.add(staff_home_card, "Staff Home Page");

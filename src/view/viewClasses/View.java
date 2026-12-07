@@ -10,7 +10,7 @@ import java.awt.event.ActionEvent;
 import view.ViewDisplay;
 
 public abstract class View implements ActionListener {
-    private ViewDisplay view_display;
+    protected ViewDisplay view_display;
 
     // CONSTRUCTOR
     public View(ViewDisplay view_display, Boolean do_abstract) {
@@ -27,6 +27,10 @@ public abstract class View implements ActionListener {
 
     public ViewDisplay getViewDisplay() {
         return this.view_display;
+    }
+
+    public void setViewDisplay(ViewDisplay view_display) {
+
     }
 
     // RECEIVES A SIGNAL TO SEND TO THE CONNECTED VIEW DISPLAY
