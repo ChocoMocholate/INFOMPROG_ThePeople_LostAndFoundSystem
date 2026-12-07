@@ -1,6 +1,8 @@
+package model
+
 import java.util.ArrayList;
 
-public class UserModel extends AccountModel {
+public class UserModel extends AccountModel implements ErrorLocation{
 
   private String profession;
 
@@ -27,6 +29,17 @@ public class UserModel extends AccountModel {
 
   }
 
+  protected String errorLocation(){
+
+    return "ERROR FROM USER MODEL";
+  }
+
+  private printError(Exception e) {
+
+    System.out.println(errorLocation() + e.getMessage());
+
+  }
+
   public boolean createTicket(TicketModel newTicket){
     
     try {
@@ -47,7 +60,8 @@ public class UserModel extends AccountModel {
     }
 
     catch (Exception e){
-      //implement laturr
+
+      System.out.println
     }
 
     return true;
@@ -73,7 +87,7 @@ public class UserModel extends AccountModel {
 
     catch(Exception e ) {
 
-        //IMPLEMENT FOR INTERFACE LATER
+      
     }
 
     finally{

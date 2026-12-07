@@ -1,4 +1,4 @@
-//package model;
+package model;
 
 import java.sql.ResultSet;
 import java.sql.Statement;
@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.sql.Connection;
 import java.time.LocalDate;
 
-public class ItemDataAccess extends DatabaseAccess {
+protected class ItemDataAccess extends DatabaseAccess {
     // FOR INSERTING ITEM
     
   private boolean intToBool(int bool){
@@ -19,6 +19,7 @@ public class ItemDataAccess extends DatabaseAccess {
         return false;
     
   }
+
   private String formatNumItem(int n){
     
     String stringNum = Integer.toString(n);
@@ -63,7 +64,7 @@ public class ItemDataAccess extends DatabaseAccess {
 
 
     // FOR DISPLAYING THE LIST OF ITEMS
-    public ArrayList<ItemModel> itemList() {
+    protected ArrayList<ItemModel> itemList() {
         ArrayList<ItemModel> items = new ArrayList<>();
 
         try {
@@ -104,7 +105,7 @@ public class ItemDataAccess extends DatabaseAccess {
 
 
     // INSERT A NEW ITEM
-    public void inputNewItem(LostAndFoundEntity inputItem){
+    protected void inputNewItem(LostAndFoundEntity inputItem){
 
         try {
             super.connectToDatabase();

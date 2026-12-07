@@ -1,10 +1,12 @@
+package model;
+
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public abstract class DatabaseAccess {
+public abstract class DatabaseAccess implements ErrorLocation{
 
     private static final String url = "jdbc:mariadb://localhost:3306/cbinfom_mco";
     private static final String user = "antonio";
@@ -25,8 +27,7 @@ public abstract class DatabaseAccess {
 
       catch (ClassNotFoundException e){
 
-        System.out.println("ERROR: JDBC driver not found :(");
-
+        System.out.println(ErrorLocation() + "JDBC Driver Not Found :(");
       } 
 
       catch (SQLException e){
@@ -51,27 +52,26 @@ public abstract class DatabaseAccess {
 
       catch (SQLException e){
 
-      printError(e);
-
+        printError(e);
       }
       catch (Exception e){
 
         printError(e);
-
       }
     }
 
+    protected String errorLocation() {
 
-    protected void printError(SQLException e){
-
-      System.out.println("ERROR: " + e.getMessage());
-
+      return "ERROR FROM DATABASE ACCESS: ";
     }
 
     protected void printError(Exception e){
 
-      System.out.println("UNEXPECTED ERROR: " + e.getMessage());
+      System.out.println(errorLocation() + e.getMessage);
+    }
+    protected void printError(SQLException e){
 
+      System.out.println(errorLocation() + e.getMessage);
     }
 
 }

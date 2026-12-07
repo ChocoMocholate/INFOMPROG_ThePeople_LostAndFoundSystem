@@ -1,7 +1,8 @@
+package model;
 
 import java.util.ArrayList;
 
-public class StaffModel extends AccountModel{
+public class StaffModel extends AccountModel implements ErrorLocation {
  
   private ArrayList<TicketModel> allTickets;
 
@@ -19,6 +20,17 @@ public class StaffModel extends AccountModel{
   public ArrayList<TicketModel> getAllTickets() {
 
     return allTickets;
+
+  }
+
+  protected String errorLocation(){
+
+    return "ERROR FROM USER MODEL";
+  }
+
+  private printError(Exception e) {
+
+    System.out.println(errorLocation() + e.getMessage());
 
   }
 
@@ -47,8 +59,7 @@ public class StaffModel extends AccountModel{
 
     catch (Exception e){
 
-      System.out.println("ERROR" + e.getMessage());
-
+      printError(e);
     }
 
     finally {
@@ -76,8 +87,7 @@ public class StaffModel extends AccountModel{
 
     catch (Exception e){
 
-      System.out.println("ERROR" + e.getMessage());
-
+      printError(e);
     }
 
     finally {
@@ -111,8 +121,7 @@ public class StaffModel extends AccountModel{
 
     catch (Exception e){
 
-      System.out.println("ERROR" + e.getMessage());
-
+      printError(e);
     }
 
     finally {
@@ -147,8 +156,8 @@ public class StaffModel extends AccountModel{
     }
 
     catch (Exception e){
-
-      //System.out.println()
+      
+      prinrError(e);
     }
 
   }
@@ -168,7 +177,7 @@ public class StaffModel extends AccountModel{
 
     catch (Exception e){
 
-      //System.out.println()
+      printError(e);
     }
 
   }
@@ -188,7 +197,7 @@ public class StaffModel extends AccountModel{
 
     catch (Exception e){
 
-      //System.out.println()
+      printError(e);
     }
 
   }
@@ -206,5 +215,7 @@ public class StaffModel extends AccountModel{
 
     accessPoint.inputNewItem(inputItem);
   }
+
+
   
 }

@@ -1,4 +1,4 @@
-//package model;
+package model;
 
 import java.sql.ResultSet;
 import java.sql.Statement;
@@ -62,7 +62,7 @@ public class TicketDataAccess extends DatabaseAccess {
     }
   }
 
-  public boolean insertIntoSubmittedTicket(String ticketID, String staffID){
+  protected boolean insertIntoSubmittedTicket(String ticketID, String staffID){
 
     boolean result = false;   
 
