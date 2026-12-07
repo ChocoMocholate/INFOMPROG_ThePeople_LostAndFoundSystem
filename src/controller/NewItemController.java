@@ -14,7 +14,6 @@ import javax.swing.event.ListSelectionListener;
 
 import model.AccountModel;
 // IMPROT MODEL AND VIEW
-import model.ItemDataAccess;
 import model.ItemModel;
 import model.ItemType;
 import model.LocationModel;
