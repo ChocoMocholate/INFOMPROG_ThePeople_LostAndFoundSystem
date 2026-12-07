@@ -112,7 +112,9 @@ public class AccountDataAccess extends DatabaseAccess {
   public boolean verifyLogin(int idNumber, String email) {
 
     boolean isVerified = false;
- 
+    AccountModel loggedInAccount = null;
+    String accountID = "";
+
     if (!verifyEmail(email)) return false;
 
     try {
@@ -123,9 +125,14 @@ public class AccountDataAccess extends DatabaseAccess {
  
       super.results = super.statement.executeQuery("SELECT account_id FROM account WHERE account_id = " + Integer.toString(idNumber));
 
-      while(super.results.next()) if (super.results.getInt("account_id") == idNumber) isVerified = true;
+      while(super.results.next()){
+        if (super.results.getInt("account_id") == idNumber) 
+          isVerified = true;
 
+        accountID = results.getString("account_id");
+      }
 
+      loggedInAccount = fetchAccountData(accountID);
     }
 
     catch (SQLException e){
@@ -148,7 +155,9 @@ public class AccountDataAccess extends DatabaseAccess {
   public boolean verifyLogin(String accountPassword, String email) {
  
     boolean isVerified = false;
- 
+    AccountModel loggedInAccount = null;
+    String accountID = "";
+
     if (!verifyEmail(email)) return false;
     
     try {
@@ -157,13 +166,17 @@ public class AccountDataAccess extends DatabaseAccess {
 
       super.statement = super.connection.createStatement();
   
-      super.results = super.statement.executeQuery("SELECT staff_password FROM account INNER JOIN operational_staff ON account.account_id = operational_staff.staff_id WHERE staff_password LIKE\"" + accountPassword + "\"" );
+      super.results = super.statement.executeQuery("SELECT staff_password, staff_id FROM account INNER JOIN operational_staff ON account.account_id = operational_staff.staff_id WHERE staff_password LIKE\"" + accountPassword + "\"" );
   
-      while(super.results.next()) 
-
+      while(super.results.next()) {
         if  (accountPassword.equals(super.results.getString("staff_password"))) 
-
           isVerified = true;
+        
+        accountID = results.getString("staff_id");
+
+      }
+
+      loggedInAccount = fetchAccountData(accountID);
     }
 
     catch (SQLException e){

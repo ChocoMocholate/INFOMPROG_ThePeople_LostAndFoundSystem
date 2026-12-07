@@ -27,7 +27,7 @@ public abstract class DatabaseAccess implements ErrorLocation{
 
       catch (ClassNotFoundException e){
 
-        System.out.println(ErrorLocation() + "JDBC Driver Not Found :(");
+        System.out.println(errorLocation() + "JDBC Driver Not Found :(");
       } 
 
       catch (SQLException e){
@@ -60,18 +60,18 @@ public abstract class DatabaseAccess implements ErrorLocation{
       }
     }
 
-    protected String errorLocation() {
+    public String errorLocation() {
 
       return "ERROR FROM DATABASE ACCESS: ";
     }
 
     protected void printError(Exception e){
 
-      System.out.println(errorLocation() + e.getMessage);
+      System.out.println(errorLocation() + e.getMessage());
     }
     protected void printError(SQLException e){
 
-      System.out.println(errorLocation() + e.getMessage);
+      System.out.println(errorLocation() + e.getMessage());
     }
 
 }

@@ -23,14 +23,14 @@ public class StaffModel extends AccountModel implements ErrorLocation {
 
   }
 
-  protected String errorLocation(){
+  public String errorLocation(){
 
     return "ERROR FROM USER MODEL";
   }
 
-  private printError(Exception e) {
+  private String printError(Exception e) {
 
-    System.out.println(errorLocation() + e.getMessage());
+    return errorLocation() + e.getMessage();
 
   }
 
@@ -157,7 +157,7 @@ public class StaffModel extends AccountModel implements ErrorLocation {
 
     catch (Exception e){
       
-      prinrError(e);
+      printError(e);
     }
 
   }

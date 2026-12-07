@@ -1,6 +1,6 @@
 package model;
 
-protected interface ErrorLocation{
+public interface ErrorLocation{
 
-  protected String errorLocation();
+  public String errorLocation();
 }

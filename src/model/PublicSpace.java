@@ -1,3 +1,5 @@
+package model;
+
 public class PublicSpace extends LocationModel{
 
     private String nameOfSpace;
