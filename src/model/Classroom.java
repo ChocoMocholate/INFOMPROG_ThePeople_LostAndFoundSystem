@@ -1,3 +1,5 @@
+package model;
+
 public class Classroom extends LocationModel {
 
   private int roomNumber;

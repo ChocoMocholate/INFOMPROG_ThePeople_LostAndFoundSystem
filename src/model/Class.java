@@ -1,3 +1,5 @@
+package model;
+
 public class Class {
 
   private String weekday;
@@ -12,7 +14,7 @@ public class Class {
 
   }
 
-  public void setWeekday(Stromg weekday) {
+  public void setWeekday(String weekday) {
 
     this.weekday = weekday;
 

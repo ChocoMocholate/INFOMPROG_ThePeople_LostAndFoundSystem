@@ -1,4 +1,4 @@
-//package moodel;
+package model;
 
 public class LocationModel{
 

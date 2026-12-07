@@ -1,3 +1,4 @@
+package model;
 
 public class AccountModel{
   private String name;
