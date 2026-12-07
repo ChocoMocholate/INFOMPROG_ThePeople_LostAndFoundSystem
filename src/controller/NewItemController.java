@@ -13,8 +13,6 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import model.AccountModel;
-// IMPROT MODEL AND VIEW
-import model.ItemDataAccess;
 import model.ItemModel;
 import model.ItemType;
 import model.LocationModel;
@@ -52,7 +50,6 @@ public class NewItemController {
 
         // GET ACCOUNT OF USER
         AccountModel account = view_display.getAccount();
-        ArrayList<TicketModel> visibleTickets = new ArrayList<TicketModel>();
 
 
         if (!(view_display.getAccount() instanceof StaffModel)) {
@@ -82,7 +79,7 @@ public class NewItemController {
         }
 
         // Keep the user-side controller rows in sync until  next list refresh
-        visibleTickets.add(ticket);
+        visibleItems.add(item);
 
 
         view_display.detectTransition("Ticket List Page");

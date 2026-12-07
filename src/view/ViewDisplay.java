@@ -125,4 +125,8 @@ public class ViewDisplay {
     public AccountModel getAccount() {
         return this.current_user;
     }
+
+    public ArrayList<LostAndFoundEntity> getEntityList() {
+        return this.entity_list;
+    }
 }
