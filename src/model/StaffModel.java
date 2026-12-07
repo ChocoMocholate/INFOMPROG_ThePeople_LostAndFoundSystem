@@ -199,5 +199,12 @@ public class StaffModel extends AccountModel{
 
     return accessPoint.itemList();
   }
+
+  public void insertItem(ItemModel inputItem) {
+
+    ItemDataAccess accessPoint = new ItemDataAccess();
+
+    accessPoint.inputNewItem(inputItem);
+  }
   
 }
