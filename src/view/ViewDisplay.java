@@ -1,6 +1,7 @@
 package view;
 
 // viewClasses
+// import view.viewClasses.View;
 import view.viewClasses.LoginView;
 import view.viewClasses.UserSignInView;
 import view.viewClasses.StaffSignInView;
@@ -17,14 +18,15 @@ import view.viewClasses.AnnouncementListView;
 import view.viewClasses.AnnouncementView;
 
 // model
-import model.LostAndFoundEntity;
+import model.TicketModel;
+import model.ItemModel;
 import model.AccountModel;
 
 // controllers
 import controller.AccountController;
 import controller.ItemController;
 import controller.TicketController;
-import controller.LocationController;
+// import controller.LocationController;
 
 // JAVA SWING
 import javax.swing.JPanel;
@@ -56,14 +58,20 @@ public class ViewDisplay {
     private ItemListView item_list = new ItemListView(this);
     private ItemAddFormView item_add_form = new ItemAddFormView(this);
     private ItemView item = new ItemView(this);
-    private AccountController account_access_point = new AccountController();
 
     private AnnouncementListView announcement_list = new AnnouncementListView(this);
     private AnnouncementView announcement = new AnnouncementView(this);
 
+    // CONTROLLERS
+    private AccountController account_access_point = new AccountController();
+    private TicketController ticket_access_point = new TicketController();
+    private ItemController item_access_point = new ItemController();
+    // private LocationController location_access_point = new LocationController();
+
     // IMPORTANT TEMPORARY STORAGE
     private AccountModel current_user;
-    private ArrayList<LostAndFoundEntity> entity_list = new ArrayList<>();
+    private ArrayList<TicketModel> ticket_list_instances = new ArrayList<>();
+    private ArrayList<ItemModel> item_list_instances = new ArrayList<>();
 
     public void addComponentToPane(Container pane) {
         // Task: Initialize all possible views here
@@ -128,13 +136,26 @@ public class ViewDisplay {
         cl.show(current_view, new_pane);
     }
 
+    /*
+    public void detecTransition(String new_pane, View view) {
+        // view.enterAction();
+        
+        CardLayout cl = (CardLayout) (current_view.getLayout());
+        cl.show(current_view, new_pane);
+    }
+    */
+
     // SET METHODS
     public void setUser(AccountModel user) {
         this.current_user = user;
     }
 
-    public void setEntityList(ArrayList<LostAndFoundEntity> entity_list) {
-        this.entity_list = entity_list;
+    public void setTicketList(ArrayList<TicketModel> ticket_list) {
+        this.ticket_list_instances = ticket_list;
+    }
+
+    public void setItemList(ArrayList<ItemModel> item_list) {
+        this.item_list_instances = item_list;
     }
 
     // GET METHODS
@@ -142,11 +163,19 @@ public class ViewDisplay {
         return this.current_user;
     }
 
-    public ArrayList<LostAndFoundEntity> getEntityList() {
-        return this.entity_list;
+    public ArrayList<TicketModel> getTicketList() {
+        return this.ticket_list_instances;
     }
 
     public AccountController getAccountController() {
         return this.account_access_point;
+    }
+
+    public TicketController getTicketController() {
+        return this.ticket_access_point;
+    }
+
+    public ItemController getItemController() {
+        return this.item_access_point;
     }
 }

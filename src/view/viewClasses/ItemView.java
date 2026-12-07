@@ -143,6 +143,11 @@ public class ItemView extends View implements ComboBox {
         this.item_page.add(this.return_button);
     }
 
+    // ----------------------------------------- OVERRIDDEN SPECIFIC FUNCTIONS --------------------------------------------
+    @Override 
+    public void enterAction() {
+        
+    }
 
     // ----------------------------------------- REQUEST SPECIFIC FUNCTIONS --------------------------------------------
     public JPanel getItemPage() {

@@ -1,30 +1,15 @@
 package controller;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
-
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
 
 import model.AccountModel;
 // IMPROT MODEL AND VIEW
 // import model.ItemDataAccess;
 import model.ItemModel;
-import model.ItemType;
-import model.LocationModel;
-import model.TicketModel;
-import model.UserModel;
 import model.StaffModel;
 import view.ViewDisplay;
-import view.viewClasses.ItemAddFormView;
-import view.viewClasses.ItemListView;
-
 public class ItemController {
 
     private static List<ItemModel> visibleItems = new ArrayList<ItemModel>();
@@ -71,7 +56,7 @@ public class ItemController {
             return "Failure:IDExists";
         }
 
-        ((StaffModel)account).createTicket(item);
+        ((StaffModel)account).insertItem(item);
 
         // Show error when Ticket could not be verified
         List<ItemModel> itemsAfterInsert = requireItemList(((StaffModel)account).getAllItems(), "Could not verify the submitted ticket.");

@@ -37,6 +37,8 @@ public class LoginView extends View implements TextFields {
     private TextFieldComponent email;
     private TextFieldComponent password;
 
+    private AccountController account_controller;
+
     // ------------------------------------------- CONSTRUCTOR -----------------------------------------------
     public LoginView(ViewDisplay view_display) {
 
@@ -48,6 +50,8 @@ public class LoginView extends View implements TextFields {
         setUpButtons();
         setUpTextFields();
         setUpPage();
+
+        this.account_controller = view_display.getAccountController();
         
     }
 
@@ -61,7 +65,7 @@ public class LoginView extends View implements TextFields {
             String input_email = this.email.getTextInField();
             int input_key = Integer.parseInt(this.password.getTextInField());
 
-            view_display.setUser(view_display.getAccountController().verifyLogin(view_display, input_email, input_key));
+            view_display.setUser(account_controller.verifyLogin(view_display, input_email, input_key));
 
             super.sendTransition("User Home Page");
             this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING IN
@@ -70,7 +74,7 @@ public class LoginView extends View implements TextFields {
             String input_email = this.email.getTextInField();
             String input_key = this.password.getTextInField();
 
-            view_display.setUser(view_display.getAccountController().verifyLogin(view_display, input_email, input_key));
+            view_display.setUser(account_controller.verifyLogin(view_display, input_email, input_key));
 
             super.sendTransition("Staff Home Page");
             this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN

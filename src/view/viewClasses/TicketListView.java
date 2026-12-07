@@ -6,8 +6,13 @@ import view.viewClasses.interfaces.ListDisplay;
 
 // JAVA MODELS
 import model.AccountModel;
+import model.LostAndFoundEntity;
+import model.TicketModel;
 import model.UserModel;
 import model.StaffModel;
+
+// JAVA CONTROLLERS
+import controller.TicketController;
 
 // JAVA SWING
 import javax.swing.JPanel;
@@ -19,6 +24,10 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.JScrollPane;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.DefaultListModel;
+
+// JAVA OTHERS
+import java.util.List;
 
 // JAVA AWT
 import java.awt.Font;
@@ -32,13 +41,11 @@ public class TicketListView extends View implements ListDisplay {
     private JLabel header;
 
     private JScrollPane list_scroller;
-    private String[] temp_data = {"Ticket 1", "Ticket 2", "Ticket 3", "Ticket 4", "Ticket 5", "Ticket 6",
-        "Ticket 7", "Ticket 8", "Ticket 9", "Ticket 10", "Ticket 11"
-    };
-
     private JPanel ticket_list_page;
-    private JList<String> ticket_list = new JList<String>(temp_data);
+    private JList<String> ticket_list = new JList<String>();
     private JButton return_button;
+
+    private TicketController ticket_controller;
 
     public TicketListView(ViewDisplay view_display) {        
         // INITIALIZATION
@@ -49,6 +56,8 @@ public class TicketListView extends View implements ListDisplay {
         setUpButtons();
         setUpList();
         setUpPage();
+
+        this.ticket_controller = view_display.getTicketController();
     }
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
@@ -56,7 +65,7 @@ public class TicketListView extends View implements ListDisplay {
         Object source = ae.getSource();
 
         if (source == return_button) {
-            AccountModel current_user = super.getViewDisplay().getAccount();
+            AccountModel current_user = view_display.getAccount();
             if (current_user instanceof UserModel) {
                 super.sendTransition("User Home Page");
             }
@@ -111,7 +120,7 @@ public class TicketListView extends View implements ListDisplay {
 
     public void valueChanged(ListSelectionEvent e) {
         if (e.getSource() == return_button) {
-            AccountModel current_user = super.getViewDisplay().getAccount();
+            AccountModel current_user = view_display.getAccount();
             if (current_user instanceof UserModel) {
                 super.sendTransition("User Ticket Page");
             }
@@ -120,6 +129,13 @@ public class TicketListView extends View implements ListDisplay {
             }
         }
     }
+
+    // ----------------------------------------- OVERRIDDEN SPECIFIC FUNCTIONS --------------------------------------------
+    @Override 
+    public void enterAction() {
+        
+    }
+
 
     // ----------------------------------------- CHILD SPECIFIC FUNCTIONS ---------------------------------------------
     public JPanel getTicketListPage() {

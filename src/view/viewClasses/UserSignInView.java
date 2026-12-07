@@ -38,6 +38,8 @@ public class UserSignInView extends View implements TextFields {
     private TextFieldComponent phone_number;
     private TextFieldComponent profession;
 
+    private AccountController account_controller;
+
 
     // ------------------------------------------- CONSTRUCTOR -----------------------------------------------
     public UserSignInView(ViewDisplay view_display) {
@@ -50,6 +52,8 @@ public class UserSignInView extends View implements TextFields {
         setUpButtons();
         setUpTextFields();
         setUpPage();
+
+        this.account_controller = view_display.getAccountController();
         
     }
 
@@ -203,11 +207,11 @@ public class UserSignInView extends View implements TextFields {
                 }
             }
 
-            view_display.getAccountController().insertNewAccountUser(inputs[0], inputs[1], inputs[2], inputs[3], inputs[4]);
+            account_controller.insertNewAccountUser(inputs[0], inputs[1], inputs[2], inputs[3], inputs[4]);
         }
         catch (Exception e) {
             System.out.println(e.getStackTrace());
-            JOptionPane.showMessageDialog(this.user_sign_in_page, message, "Unable to Add Ticket", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this.user_sign_in_page, "There was an error with signing in", "Unable to Sign In", JOptionPane.ERROR_MESSAGE);
             is_successful = false;
         }
         finally {
