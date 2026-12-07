@@ -261,7 +261,14 @@ public class TicketAddFormView extends View implements TextFields, ComboBox {
     }
 
     public void clearFields() {
-        
+        this.item.resetField();
+        this.item_type.resetField();
+        this.item_color.resetField();
+        this.item_height.resetField();
+        this.item_size.resetField();
+        this.item_shape.resetField();
+        this.item_description.resetField();
+        this.item_lost_location.resetField();
     }
 
 

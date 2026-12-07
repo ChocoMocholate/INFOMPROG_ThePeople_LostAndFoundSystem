@@ -4,37 +4,30 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import javax.swing.JOptionPane;
-
 import model.AccountModel;
 import model.StaffModel;
-import model.TicketDataAccess;
 import model.TicketModel;
 import model.UserModel;
 import view.ViewDisplay;
-import view.viewClasses.StaffTicketView;
-import view.viewClasses.TicketAddFormView;
-import view.viewClasses.TicketListView;
-import view.viewClasses.UserTicketView;
 
 public class NewTicketController {
-    private final StaffModel staff_ref = new StaffModel();
-    private final UserModel user_ref = new UserModel();
+
+    private static List<TicketModel> visibleTickets = new ArrayList<TicketModel>();
 
     /*
      * LOAD TICKETS FOR CURRENT ACCOUNT
      * Load the current user's tickets (or all tickets for staff) and retains the list rows for the list selection handler.
      */
-    public List<TicketModel> loadTicketsForCurrentAccount(ViewDisplay view_display) {
+    public List<TicketModel> loadTickets(ViewDisplay view_display) {
 
         // Loads Current Account
         AccountModel account = view_display.getAccount();
-        List<TicketModel> visibleTickets = new ArrayList<>();
+        visibleTickets = new ArrayList<>();
 
         if (account instanceof StaffModel) {
-            visibleTickets = requireTicketList(staff_ref.getAllTickets(), "Could not load tickets for the staff.");
+            visibleTickets = requireTicketList(((StaffModel)account).getAllTickets(), "Could not load tickets for the staff.");
         } else if (account instanceof UserModel) {
-            ArrayList<TicketModel> userTickets = user_ref.listTicketsFromUser();
+            ArrayList<TicketModel> userTickets = ((UserModel)account).listTicketsFromUser();
             visibleTickets = requireTicketList(userTickets, "Could not load the user's tickets.");
         } else {
             throw new IllegalStateException("A signed-in User or Staff Account is required to load tickets.");
@@ -43,11 +36,83 @@ public class NewTicketController {
         return new ArrayList<>(visibleTickets);
     }
 
+    /*
+    SUBMIT TICKET
+     Persists a ticket prepared by Form and then verifies it by reading the ticket list back. TicketDataAccess.inputNewTicket currently returns void
+    */
+    public String submitTicket(TicketModel ticket, ViewDisplay view_display) {
+        Objects.requireNonNull(ticket, "ticket must not be null");
+
+        // GET ACCOUNT OF USER
+        AccountModel account = view_display.getAccount();
+
+
+        if (!(view_display.getAccount() instanceof UserModel)) {
+            throw new IllegalStateException("Only a signed-in user can submit a ticket.");
+        }
+
+        // Show error when no ticket ID
+        String ticketID = ticket.getTicketID();
+        if (ticketID == null || ticketID.trim().isEmpty()) {
+            throw new IllegalArgumentException("A Ticket ID is required.");
+        }
+
+        // Show error when conflicting ticket ID
+        List<TicketModel> ticketsBeforeInsert = requireTicketList(((UserModel)account).listTicketsFromUser(), "Could not check for an existing ticket.");
+        if (containsTicket(ticketsBeforeInsert, ticketID)) {
+            // showAddError("A ticket with this current ID already exists.");
+            return "Failure:IDExists";
+        }
+
+        ((UserModel)account).createTicket(ticket);
+
+        // Show error when Ticket could not be verified
+        List<TicketModel> ticketsAfterInsert = requireTicketList(((UserModel)account).listTicketsFromUser(), "Could not verify the submitted ticket.");
+        if (!containsTicket(ticketsAfterInsert, ticketID)) {
+            // showAddError("The ticket could not be saved. Please try again.");
+            return "Failure:TicketSaveFailure";
+        }
+
+        // Keep the user-side controller rows in sync until  next list refresh
+        loadTickets(view_display);
+
+
+        view_display.detectTransition("Ticket List Page");
+        return "Success";
+    }
+
+    public List<TicketModel> updateStatusOfTicket(ViewDisplay view_display, TicketModel ticket) {
+        StaffModel account = (StaffModel)view_display.getAccount();
+        String ticketID = ticket.getTicketID();
+
+        account.changeItemStatus(ticketID);
+
+        return loadTickets(view_display);
+    }
+
+
+    private boolean containsTicket(List<TicketModel> tickets, String ticketID) {
+        for (TicketModel ticket : tickets) {
+            if (ticket != null && ticketID.equals(ticket.getTicketID())) {
+                return true;
+            }
+        }
+        
+        return false;
+    }
+
+
     private List<TicketModel> requireTicketList(List<TicketModel> tickets, String message) {
         if (tickets == null) {
             throw new IllegalStateException(message + " TicketDataAccess returned null.");
         }
         return new ArrayList<>(tickets);
     }
+
+    /*
+    private void showAddError(String message, JPanel pane) {
+        JOptionPane.showMessageDialog(addFormView.getTicketAddPage(), message, "Unable to Add Ticket", JOptionPane.ERROR_MESSAGE);
+    }
+    */
 
 }
