@@ -24,7 +24,6 @@ import java.awt.Component;
 import java.awt.event.ActionEvent;
 
 public class LoginView extends View implements TextFields {
-    private final AccountController access_point = new AccountController();
 
     private JLabel header;
 
@@ -58,10 +57,11 @@ public class LoginView extends View implements TextFields {
         Object source = ae.getSource();
 
         if (source == user_login_button) {
+            // TODO: PASS RETURN VALUE INTO THE HOME PAGE
             String input_email = this.email.getTextInField();
             int input_key = Integer.parseInt(this.password.getTextInField());
 
-            view_display.setUser(access_point.verifyLogin(view_display, input_email, input_key));
+            view_display.setUser(view_display.getAccountController().verifyLogin(view_display, input_email, input_key));
 
             super.sendTransition("User Home Page");
             this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING IN
@@ -70,7 +70,7 @@ public class LoginView extends View implements TextFields {
             String input_email = this.email.getTextInField();
             String input_key = this.password.getTextInField();
 
-            view_display.setUser(access_point.verifyLogin(view_display, input_email, input_key));
+            view_display.setUser(view_display.getAccountController().verifyLogin(view_display, input_email, input_key));
 
             super.sendTransition("Staff Home Page");
             this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN

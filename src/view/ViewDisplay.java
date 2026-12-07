@@ -20,8 +20,15 @@ import view.viewClasses.AnnouncementView;
 import model.LostAndFoundEntity;
 import model.AccountModel;
 
+// controllers
+import controller.AccountController;
+import controller.ItemController;
+import controller.TicketController;
+import controller.LocationController;
+
 // JAVA SWING
 import javax.swing.JPanel;
+
 import javax.swing.JFrame;
 
 // JAVA AWT
@@ -49,6 +56,7 @@ public class ViewDisplay {
     private ItemListView item_list = new ItemListView(this);
     private ItemAddFormView item_add_form = new ItemAddFormView(this);
     private ItemView item = new ItemView(this);
+    private AccountController account_access_point = new AccountController();
 
     private AnnouncementListView announcement_list = new AnnouncementListView(this);
     private AnnouncementView announcement = new AnnouncementView(this);
@@ -136,5 +144,9 @@ public class ViewDisplay {
 
     public ArrayList<LostAndFoundEntity> getEntityList() {
         return this.entity_list;
+    }
+
+    public AccountController getAccountController() {
+        return this.account_access_point;
     }
 }

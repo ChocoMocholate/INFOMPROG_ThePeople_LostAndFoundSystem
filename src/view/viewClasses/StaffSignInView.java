@@ -32,8 +32,6 @@ public class StaffSignInView extends View implements TextFields {
     private JLabel header;
     private JLabel instructions;
 
-    private final AccountController access_point = new AccountController();
-
     private JPanel user_sign_in_page;
     private JButton sign_in_button;
     private JButton return_button;
@@ -208,7 +206,7 @@ public class StaffSignInView extends View implements TextFields {
                 }
             }
 
-            access_point.insertNewAccountStaff(inputs[0], inputs[1], inputs[2], inputs[3], inputs[4]);
+            view_display.getAccountController().insertNewAccountStaff(inputs[0], inputs[1], inputs[2], inputs[3], inputs[4]);
         }
         catch (Exception e) {
             System.out.println(e.getStackTrace());
