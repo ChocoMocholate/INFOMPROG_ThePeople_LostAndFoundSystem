@@ -63,15 +63,16 @@ public class UserSignInView extends View implements TextFields {
         Object source = ae.getSource();
 
         if (source == sign_in_button) {
+            /* 
             boolean is_successful = signIn();
-            if (is_successful) {
+            if (is_successful) { */
                 super.sendTransition("Staff Home Page");
-            }
+            //}
         }
-        else if (source == return_button) {
+        /*else if (source == return_button) {
             super.sendTransition("Login Page");
             this.clearFields();
-        }
+        }*/
 
     }
 

@@ -66,15 +66,16 @@ public class StaffSignInView extends View implements TextFields {
         Object source = ae.getSource();
 
         if (source == sign_in_button) {
-            boolean is_successful = signIn();
-            if (is_successful) {
+            /*boolean is_successful = signIn();
+            if (is_successful) { */
                 super.sendTransition("User Home Page");
-            }
         }
+    /*  }
         else if (source == return_button) {
             super.sendTransition("Login Page");
             this.clearFields();
         }
+            */
 
     }
 

@@ -62,20 +62,23 @@ public class LoginView extends View implements TextFields {
 
         if (source == user_login_button) {
             // TODO: PASS RETURN VALUE INTO THE HOME PAGE
+            /*
             String input_email = this.email.getTextInField();
             int input_key = Integer.parseInt(this.password.getTextInField());
 
             view_display.setUser(account_controller.verifyLogin(view_display, input_email, input_key));
-
+            */
             super.sendTransition("User Home Page");
             this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING IN
         }
         else if (source == staff_login_button) {
+            /*
             String input_email = this.email.getTextInField();
             String input_key = this.password.getTextInField();
 
             view_display.setUser(account_controller.verifyLogin(view_display, input_email, input_key));
-
+            */
+           
             super.sendTransition("Staff Home Page");
             this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
         }
