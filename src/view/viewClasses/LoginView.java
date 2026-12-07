@@ -106,7 +106,10 @@ public class LoginView extends View implements TextFields {
         this.staff_login_button.addActionListener(this);
 
         this.user_sign_in_button = new JButton("USER SIGN IN");
+        this.user_sign_in_button.addActionListener(this);
+
         this.staff_sign_in_button = new JButton("STAFF SING IN");
+        this.staff_sign_in_button.addActionListener(this);
     }
 
     public void setUpTextFields() {
