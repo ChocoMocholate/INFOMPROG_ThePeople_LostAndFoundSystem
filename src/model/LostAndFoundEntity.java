@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
-public class LostAndFoundEntity {
+public class LostAndFoundEntity implements DateGenerator{
 
   private ItemType itemType;
   private String itemColor;

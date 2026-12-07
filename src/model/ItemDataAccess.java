@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.sql.Connection;
 import java.time.LocalDate;
 
-protected class ItemDataAccess extends DatabaseAccess {
+public class ItemDataAccess extends DatabaseAccess implements DateGenerator {
     // FOR INSERTING ITEM
     
   private boolean intToBool(int bool){
@@ -36,13 +36,16 @@ protected class ItemDataAccess extends DatabaseAccess {
     return stringNum;
   }
 
-  private String generateDate(){
+  public String generateDate(){
+
     
     LocalDate dateToday= LocalDate.now(); 
 
     String stringDate = dateToday.toString();
 
-    return stringDate;
+    String[] splitDate = stringDate.split("-");
+
+    return splitDate[0] + splitDate[1] + splitDate[2];
 
   }
 

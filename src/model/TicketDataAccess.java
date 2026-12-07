@@ -8,7 +8,7 @@ import java.sql.DriverManager;
 import java.util.ArrayList;
 import java.time.LocalDate;
 
-public class TicketDataAccess extends DatabaseAccess {
+public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
  
 
   private boolean intToBool(int bool){
@@ -108,9 +108,9 @@ public class TicketDataAccess extends DatabaseAccess {
     }
   }
 
-  private String generateDate(){
+  public String generateDate(){
 
-    LocalDate dateToday= LocalDate.now(); // Create a date object
+    LocalDate dateToday= LocalDate.now(); 
 
     String stringDate = dateToday.toString();
 
