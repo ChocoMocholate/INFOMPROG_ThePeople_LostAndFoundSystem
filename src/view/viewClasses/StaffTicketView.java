@@ -34,7 +34,7 @@ public class StaffTicketView extends View implements ComboBox {
     private JButton confirm_button;
 
     // STAFF ONLY
-    private String[] box_options = {" UNDER INSPECTION ", " UNSUCCESSFUL ", " FOR RETRIEVAL ", " COMPLETE "};
+    private String[] box_options = {" UNRESOLVED ", " RESOLVED "};
     private JComboBox<String> status_update_box = new JComboBox<String>(box_options);
     
 
