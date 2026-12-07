@@ -14,7 +14,7 @@ import javax.swing.event.ListSelectionListener;
 
 import model.AccountModel;
 // IMPROT MODEL AND VIEW
-import model.ItemDataAccess;
+// import model.ItemDataAccess;
 import model.ItemModel;
 import model.ItemType;
 import model.LocationModel;
@@ -25,7 +25,7 @@ import view.ViewDisplay;
 import view.viewClasses.ItemAddFormView;
 import view.viewClasses.ItemListView;
 
-public class NewItemController {
+public class ItemController {
 
     private static List<ItemModel> visibleItems = new ArrayList<ItemModel>();
 

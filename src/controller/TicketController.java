@@ -10,7 +10,7 @@ import model.TicketModel;
 import model.UserModel;
 import view.ViewDisplay;
 
-public class NewTicketController {
+public class TicketController {
 
     private static List<TicketModel> visibleTickets = new ArrayList<TicketModel>();
 

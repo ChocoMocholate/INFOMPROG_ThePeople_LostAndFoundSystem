@@ -5,11 +5,15 @@ import view.ViewDisplay;
 import view.viewClasses.interfaces.TextFields;
 import view.viewClasses.viewComponents.TextFieldComponent;
 
+// JAVA CONTROLLER
+import controller.AccountController;
+
 // JAVA SWING
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
 
@@ -20,9 +24,15 @@ import java.awt.Component;
 // JAVA EVENT
 import java.awt.event.ActionEvent;
 
+// JAVA OTHERS
+import java.util.ArrayList;
+import java.util.List;
+
 public class StaffSignInView extends View implements TextFields {
     private JLabel header;
     private JLabel instructions;
+
+    private final AccountController access_point = new AccountController();
 
     private JPanel user_sign_in_page;
     private JButton sign_in_button;
@@ -54,8 +64,10 @@ public class StaffSignInView extends View implements TextFields {
         Object source = ae.getSource();
 
         if (source == sign_in_button) {
-            super.sendTransition("User Home Page");
-            this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
+            boolean is_successful = signIn();
+            if (is_successful) {
+                super.sendTransition("User Home Page");
+            }
         }
         else if (source == return_button) {
             super.sendTransition("Login Page");
@@ -176,5 +188,37 @@ public class StaffSignInView extends View implements TextFields {
     // ----------------------------------------- CHILD SPECIFIC FUNCTIONS ---------------------------------------------
     public JPanel getSignInPage() {
         return this.user_sign_in_page;
+    }
+
+    public boolean signIn() {
+        boolean is_successful = true;
+
+        try {
+            String[] inputs = {
+                this.name.getTextInField(),
+                this.email.getTextInField(),
+                this.ID.getTextInField(),
+                this.phone_number.getTextInField(),
+                this.password.getTextInField()
+            };
+
+            for (int i = 0; i < inputs.length; i++) {
+                if (inputs[i] == "") {
+                    throw new Exception("Error: Found empty text field.");
+                }
+            }
+
+            access_point.insertNewAccountStaff(inputs[0], inputs[1], inputs[2], inputs[3], inputs[4]);
+        }
+        catch (Exception e) {
+            System.out.println(e.getStackTrace());
+            JOptionPane.showMessageDialog(this.user_sign_in_page, message, "Unable to Add Ticket", JOptionPane.ERROR_MESSAGE);
+            is_successful = false;
+        }
+        finally {
+            this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
+        }
+
+        return is_successful;
     }
 }

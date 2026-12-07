@@ -15,7 +15,7 @@ import model.AccountDataAccess;
 import model.AccountModel;
 import view.ViewDisplay;
 
-public class NewAccountController {
+public class AccountController {
     private static final AccountDataAccess access_point = new AccountDataAccess();
 
     public UserModel verifyLogin(ViewDisplay view_display, String email, int key) {

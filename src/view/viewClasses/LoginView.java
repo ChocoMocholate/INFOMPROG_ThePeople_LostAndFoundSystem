@@ -6,7 +6,7 @@ import view.viewClasses.interfaces.TextFields;
 import view.viewClasses.viewComponents.TextFieldComponent;
 
 // JAVA CONTROLLER
-import controller.NewAccountController;
+import controller.AccountController;
 
 // JAVA SWING
 import javax.swing.JPanel;
@@ -24,7 +24,7 @@ import java.awt.Component;
 import java.awt.event.ActionEvent;
 
 public class LoginView extends View implements TextFields {
-    private NewAccountController access_point = new NewAccountController();
+    private final AccountController access_point = new AccountController();
 
     private JLabel header;
 
