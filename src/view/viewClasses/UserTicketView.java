@@ -11,6 +11,10 @@ import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 
+// JAVA MODELS
+import model.TicketModel;
+import model.ItemType;
+
 // JAVA AWT
 import java.awt.Component;
 import java.awt.Font;
@@ -29,7 +33,7 @@ public class UserTicketView extends View {
     private JLabel ticket_description;
 
     private JButton return_button;
-    private JButton delete_button;
+    private JButton reset_button;
     
     private JPanel ticket_page;
 
@@ -49,15 +53,14 @@ public class UserTicketView extends View {
         if (source == return_button) {
             super.sendTransition("Ticket List Page");
         }
-        else if (source == delete_button) {
-            // DELETE FUNCTION HERE
+        else if (source == reset_button) {
+            reset();
         }
 
     }
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
     protected void setUpLabels() {
-        // TODO: WHEN SETTING UP LABELS, CALL TICKET CONTROLLER
         this.header = new JLabel("TICKET VIEW PAGE");
         this.header.setFont(new Font("Sans Serif", Font.BOLD, 50));
         this.header.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -99,9 +102,57 @@ public class UserTicketView extends View {
         this.ticket_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
     }
 
+    protected void setUpLabels(String ticket, String ticket_type, 
+        String ticket_color, String ticket_height, String ticket_size, 
+        String ticket_shape, String ticket_description
+    ) {
+        this.header = new JLabel("TICKET VIEW PAGE");
+        this.header.setFont(new Font("Sans Serif", Font.BOLD, 50));
+        this.header.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.header.setBorder(BorderFactory.createEmptyBorder(0, 30, 0, 0));
+
+        this.ticket = new JLabel("Item: " + ticket);
+        this.ticket.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_type = new JLabel("Item Type: " + ticket_type);
+        this.ticket_type.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_type.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_type.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_color = new JLabel("Item Color: " + ticket_color);
+        this.ticket_color.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_color.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_color.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_size = new JLabel("Item Size: " + ticket_size);
+        this.ticket_size.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_size.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_size.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_height = new JLabel("Item Height: " + ticket_height);
+        this.ticket_height.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_height.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_height.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_shape = new JLabel("Ticket Shape: " + ticket_shape);
+        this.ticket_shape.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_shape.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_shape.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_description = new JLabel("Ticket Description: " + ticket_description);
+        this.ticket_description.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_description.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+    }
+
     protected void setUpButtons() {
         this.return_button = new JButton("Go Back");
         this.return_button.addActionListener(this);
+
+        this.reset_button = new JButton("Reset Contents");
+        this.reset_button.addActionListener(this);
     }
 
     protected void setUpPage() {
@@ -126,6 +177,31 @@ public class UserTicketView extends View {
         this.ticket_page.add(Box.createVerticalStrut(20));
 
         this.ticket_page.add(this.return_button);
+        this.ticket_page.add(this.reset_button);
+    }
+
+    // ----------------------------------------- OVERRIDDEN SPECIFIC FUNCTIONS --------------------------------------------
+    @Override 
+    public void reset() {
+        TicketModel current_ticket = view_display.getTicketList().get(view_display.getCurrentIndex());
+
+        // REMOVE CONTENTS OF PAGE
+        this.ticket_page.removeAll();
+
+        String ticket = current_ticket.getTicketID();
+        String ticket_type = convertItemTypeToString(current_ticket.getItemType());
+        String ticket_color = current_ticket.getItemColor();
+        String ticket_size = current_ticket.getItemSize();
+        String ticket_height = current_ticket.getItemHeight();
+        String ticket_shape = current_ticket.getItemShape();
+        String ticket_description = current_ticket.getItemDescription();
+
+        setUpLabels(ticket, ticket_type, ticket_color, ticket_size, ticket_height, ticket_shape, ticket_description);
+        setUpButtons();
+        setUpPage();
+
+        this.ticket_page.repaint();
+        this.ticket_page.revalidate();
     }
 
 
@@ -133,4 +209,19 @@ public class UserTicketView extends View {
     public JPanel getTicketRequestPage() {
         return this.ticket_page;
     }
+
+    // ----------------------------------------- REQUEST SPECIFIC FUNCTIONS --------------------------------------------
+    public String convertItemTypeToString(ItemType item_type) {
+        switch (item_type) {
+            case ItemType.BOTTLES:
+                return "Bottle";
+            case ItemType.MISCELLANEOUS:
+                return "Miscellaneous";
+            case ItemType.ELECTRONICS:
+                return "Electronics";
+            default:
+                return "N/A";
+        }
+    }
+
 }

@@ -5,8 +5,10 @@ import java.util.List;
 import java.util.Objects;
 
 import model.AccountModel;
+import model.ItemType;
 import model.StaffModel;
 import model.TicketModel;
+import model.LocationModel;
 import model.UserModel;
 import view.ViewDisplay;
 
@@ -85,7 +87,7 @@ public class TicketController {
         StaffModel account = (StaffModel)view_display.getAccount();
         String ticketID = ticket.getTicketID();
 
-        account.changeItemStatus(ticketID);
+        account.changeTicketStatus(ticketID);
 
         return loadTickets(view_display);
     }
@@ -107,6 +109,31 @@ public class TicketController {
             throw new IllegalStateException(message + " TicketDataAccess returned null.");
         }
         return new ArrayList<>(tickets);
+    }
+
+    public TicketModel convertToTicket(String item, String item_type,
+        String item_color, String item_size, String item_height,
+        String item_shape, String item_description, String item_location,
+        String item_room
+    ) {
+        ItemType final_item_type = convertStringToItemType(item_type);
+        
+        
+
+        return null;
+    }
+
+    private ItemType convertStringToItemType(String item_type) {
+        switch (item_type) {
+            case "Bottle":
+                return ItemType.BOTTLES;
+            case "Miscellaneous":
+                return ItemType.MISCELLANEOUS;
+            case "Electronics":
+                return ItemType.ELECTRONICS;
+            default:
+                return null;
+        }
     }
 
     /*

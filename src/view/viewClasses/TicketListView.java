@@ -6,7 +6,6 @@ import view.viewClasses.interfaces.ListDisplay;
 
 // JAVA MODELS
 import model.AccountModel;
-import model.LostAndFoundEntity;
 import model.TicketModel;
 import model.UserModel;
 import model.StaffModel;
@@ -44,6 +43,8 @@ public class TicketListView extends View implements ListDisplay {
     private JPanel ticket_list_page;
     private JList<String> ticket_list = new JList<String>();
     private JButton return_button;
+    private JButton reset_button;
+    private JButton select_button;
 
     private TicketController ticket_controller;
 
@@ -65,12 +66,29 @@ public class TicketListView extends View implements ListDisplay {
         Object source = ae.getSource();
 
         if (source == return_button) {
+            // DETERMINE FIRST WHAT TYPE OF USER
             AccountModel current_user = view_display.getAccount();
+
+            // CHANGE APPROPRIATELY
             if (current_user instanceof UserModel) {
                 super.sendTransition("User Home Page");
             }
             else if (current_user instanceof StaffModel) {
                 super.sendTransition("Staff Home Page");
+            }
+        }
+        else if (source == reset_button) {
+            reset();
+        }
+        else if (source == select_button) {
+            if (view_display.getCurrentIndex() != -1) {
+                AccountModel current_user = view_display.getAccount();
+                if (current_user instanceof UserModel) {
+                    super.sendTransition("User Ticket View");
+                }
+                else if (current_user instanceof StaffModel) {
+                    super.sendTransition("Staff Ticket View");
+                }
             }
         }
     }
@@ -85,6 +103,12 @@ public class TicketListView extends View implements ListDisplay {
     protected void setUpButtons() {
         this.return_button = new JButton("Go Back");
         this.return_button.addActionListener(this);
+
+        this.reset_button = new JButton("Reset Contents");
+        this.reset_button.addActionListener(this);
+
+        this.select_button = new JButton("Select Current");
+        this.select_button.addActionListener(this);
     }
 
     public void setUpList() {
@@ -108,6 +132,7 @@ public class TicketListView extends View implements ListDisplay {
         JPanel button_section = new JPanel();
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.X_AXIS));
         button_section.add(return_button);
+        button_section.add(reset_button);
 
 
         /* -------------------------------------------------- */
@@ -119,21 +144,32 @@ public class TicketListView extends View implements ListDisplay {
     }
 
     public void valueChanged(ListSelectionEvent e) {
-        if (e.getSource() == return_button) {
-            AccountModel current_user = view_display.getAccount();
-            if (current_user instanceof UserModel) {
-                super.sendTransition("User Ticket Page");
-            }
-            else if (current_user instanceof StaffModel) {
-                super.sendTransition("Staff Ticket Page");
-            }
+        if (e.getValueIsAdjusting() == false) {
+            view_display.setCurrentIndex(ticket_list.getSelectedIndex());
         }
     }
 
+
+
     // ----------------------------------------- OVERRIDDEN SPECIFIC FUNCTIONS --------------------------------------------
     @Override 
-    public void enterAction() {
-        
+    public void reset() {
+        List<TicketModel> tickets = ticket_controller.loadTickets(view_display);
+        view_display.setTicketList(tickets);
+
+        // REMOVE CONTENTS OF PAGE
+        this.ticket_list_page.removeAll();
+
+        // CHANGE LIST CONTENTS
+        DefaultListModel<TicketModel> listModel = new DefaultListModel<TicketModel>();
+        listModel.addAll(tickets);
+        setUpLabels();
+        setUpButtons();
+        setUpList();
+        setUpPage();
+
+        this.ticket_list_page.repaint();
+        this.ticket_list_page.revalidate();
     }
 
 

@@ -89,8 +89,6 @@ public class AnnouncementListView extends View implements ListDisplay {
     }
 
     public void valueChanged(ListSelectionEvent e) {
-
-        // NOT YET MODIFIED
         super.sendTransition("Announcement Page");
     }
 

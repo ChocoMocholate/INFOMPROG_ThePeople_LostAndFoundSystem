@@ -36,7 +36,7 @@ public abstract class View implements ActionListener {
     }
 
     // TO BE POLYMORPHED
-    public void enterAction() {
+    public void reset() {
         System.out.println("Successfully transitioned to new View.");
     }
 

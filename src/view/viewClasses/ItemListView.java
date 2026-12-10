@@ -11,9 +11,17 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.event.ListSelectionEvent;
+
+// JAVA MODELS
+import model.ItemModel;
+
+// JAVA CONTROLLERS
+import controller.ItemController;
+
 import javax.swing.JScrollPane;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.DefaultListModel;
 
 // JAVA AWT
 import java.awt.Font;
@@ -22,6 +30,7 @@ import java.awt.Dimension;
 
 // JAVA EVENT
 import java.awt.event.ActionEvent;
+import java.util.List;
 
 public class ItemListView extends View implements ListDisplay {
     private JLabel header;
@@ -36,6 +45,8 @@ public class ItemListView extends View implements ListDisplay {
     private JButton return_button;
     private JButton add_item_button;
 
+    private ItemController item_controller;
+
     public ItemListView(ViewDisplay view_display) {
         // INITIALIZATION
         super(view_display, false);
@@ -45,6 +56,8 @@ public class ItemListView extends View implements ListDisplay {
         setUpList();
         setUpButtons();
         setUpPage();
+
+        this.item_controller = view_display.getItemController();
     }
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
@@ -111,6 +124,26 @@ public class ItemListView extends View implements ListDisplay {
         super.sendTransition("Item Page");
     }
     // ----------------------------------------------------------------------------------------------------------------
+
+    // ----------------------------------------- OVERRIDDEN SPECIFIC FUNCTIONS --------------------------------------------
+    @Override 
+    public void reset() {
+        List<ItemModel> tickets = item_controller.loadItems(view_display);
+
+        // REMOVE CONTENTS OF PAGE
+        this.item_list_page.removeAll();
+
+        // CHANGE LIST CONTENTS
+        DefaultListModel<ItemModel> listModel = new DefaultListModel<ItemModel>();
+        listModel.addAll(tickets);
+        setUpLabels();
+        setUpButtons();
+        setUpList();
+        setUpPage();
+
+        this.item_list_page.repaint();
+        this.item_list_page.revalidate();
+    }
 
     // ----------------------------------------- CHILD SPECIFIC FUNCTIONS ---------------------------------------------
     public JPanel getItemListPage() {

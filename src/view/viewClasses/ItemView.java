@@ -7,6 +7,13 @@ import view.viewClasses.interfaces.ComboBox;
 // JAVA SWING
 import javax.swing.JButton;
 import javax.swing.JPanel;
+
+import model.ItemModel;
+import model.ItemType;
+import model.TicketModel;
+
+import controller.ItemController;
+
 import javax.swing.JLabel;
 import javax.swing.BorderFactory;
 import javax.swing.JComboBox;
@@ -32,6 +39,10 @@ public class ItemView extends View implements ComboBox {
 
     private JButton return_button;
     private JButton confirm_button;
+    private JButton reset_button;
+
+    private ItemController item_controller;
+
 
     // STAFF ONLY
     private String[] box_options = {" NOT RETURNED ", " RETURNED "};
@@ -48,17 +59,25 @@ public class ItemView extends View implements ComboBox {
         setUpButtons();
         setUpComboBox();
         setUpPage();
+
+        this.item_controller = view_display.getItemController();
     }
 
     public void actionPerformed(ActionEvent ae) {
         Object source = ae.getSource();
 
         if (source == return_button) {
-            // TODO: ANOTHER IF THAT CHECKS IF ACCOUNT IS STAFF OR USER
             super.sendTransition("Item List Page");
         }
 
         // TODO: ADD CONFIRM FUNCTIONALITY
+        else if (source == confirm_button) {
+            updateStatus();
+        }
+
+        else if (source == reset_button) {
+            reset();
+        }
     }
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
@@ -105,9 +124,60 @@ public class ItemView extends View implements ComboBox {
         this.item_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
     }
 
+    protected void setUpLabels(String ticket, String ticket_type, 
+        String ticket_color, String ticket_height, String ticket_size, 
+        String ticket_shape, String ticket_description
+    ) {
+        this.header = new JLabel("TICKET VIEW PAGE");
+        this.header.setFont(new Font("Sans Serif", Font.BOLD, 50));
+        this.header.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.header.setBorder(BorderFactory.createEmptyBorder(0, 30, 0, 0));
+
+        this.item = new JLabel("Item: " + ticket);
+        this.item.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_type = new JLabel("Item Type: " + ticket_type);
+        this.item_type.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_type.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_type.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_color = new JLabel("Item Color: " + ticket_color);
+        this.item_color.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_color.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_color.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_size = new JLabel("Item Size: " + ticket_size);
+        this.item_size.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_size.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_size.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_height = new JLabel("Item Height: " + ticket_height);
+        this.item_height.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_height.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_height.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_shape = new JLabel("Ticket Shape: " + ticket_shape);
+        this.item_shape.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_shape.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_shape.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_description = new JLabel("Ticket Description: " + ticket_description);
+        this.item_description.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_description.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+    }
+
     protected void setUpButtons() {
         this.return_button = new JButton("Go Back");
         this.return_button.addActionListener(this);
+
+        this.confirm_button = new JButton("CONFIRM");
+        this.confirm_button.addActionListener(this);
+
+        this.reset_button = new JButton("Reset Contents");
+        this.reset_button.addActionListener(this);
     }
 
     public void setUpComboBox() {
@@ -136,22 +206,61 @@ public class ItemView extends View implements ComboBox {
         this.item_page.add(this.item_description);
         this.item_page.add(Box.createVerticalStrut(20));
 
-        // -------------------------------------------------
-        // TODO: ONLY RUN IF ACCOUNT RUNNING PROGRAM IS STAFF
         this.item_page.add(this.status_update_box);
-        // -------------------------------------------------
         this.item_page.add(this.return_button);
     }
 
     // ----------------------------------------- OVERRIDDEN SPECIFIC FUNCTIONS --------------------------------------------
     @Override 
-    public void enterAction() {
-        
+    public void reset() {
+        ItemModel current_item = view_display.getItemList().get(view_display.getCurrentIndex());
+
+        // REMOVE CONTENTS OF PAGE
+        this.item_page.removeAll();
+
+        String item = current_item.getItemID();
+        String item_type = convertItemTypeToString(current_item.getItemType());
+        String item_color = current_item.getItemColor();
+        String item_size = current_item.getItemSize();
+        String item_height = current_item.getItemHeight();
+        String item_shape = current_item.getItemShape();
+        String item_description = current_item.getItemDescription();
+
+        setUpLabels(item, item_type, item_color, item_size, item_height, item_shape, item_description);
+        setUpButtons();
+        setUpPage();
+
+        this.item_page.repaint();
+        this.item_page.revalidate();
     }
 
     // ----------------------------------------- REQUEST SPECIFIC FUNCTIONS --------------------------------------------
     public JPanel getItemPage() {
         return this.item_page;
+    }
+
+
+    // ----------------------------------------- OTHER SPECIFIC FUNCTIONS --------------------------------------------
+    public String convertItemTypeToString(ItemType item_type) {
+        switch (item_type) {
+            case ItemType.BOTTLES:
+                return "Bottle";
+            case ItemType.MISCELLANEOUS:
+                return "Miscellaneous";
+            case ItemType.ELECTRONICS:
+                return "Electronics";
+            default:
+                return "N/A";
+        }
+    }
+
+    private void updateStatus() {
+        // 1: UNRESOLVED, 2: RESOLVED
+        int selected_status = status_update_box.getSelectedIndex();
+        ItemModel current_item = view_display.getItemList().get(view_display.getCurrentIndex());
+
+        // TODO: Implement the specific option
+        item_controller.updateStatusOfItem(view_display, current_item);
     }
 
 }

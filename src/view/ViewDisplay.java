@@ -26,7 +26,7 @@ import model.AccountModel;
 import controller.AccountController;
 import controller.ItemController;
 import controller.TicketController;
-// import controller.LocationController;
+import controller.LocationController;
 
 // JAVA SWING
 import javax.swing.JPanel;
@@ -39,6 +39,7 @@ import java.awt.CardLayout;
 import java.awt.Color;
 
 // OTHERS
+import java.util.List;
 import java.util.ArrayList;
 
 public class ViewDisplay {
@@ -70,8 +71,9 @@ public class ViewDisplay {
 
     // IMPORTANT TEMPORARY STORAGE
     private AccountModel current_user;
-    private ArrayList<TicketModel> ticket_list_instances = new ArrayList<>();
-    private ArrayList<ItemModel> item_list_instances = new ArrayList<>();
+    private List<TicketModel> ticket_list_instances;
+    private List<ItemModel> item_list_instances;
+    private int current_index;
 
     public void addComponentToPane(Container pane) {
         // Task: Initialize all possible views here
@@ -136,25 +138,20 @@ public class ViewDisplay {
         cl.show(current_view, new_pane);
     }
 
-    /*
-    public void detecTransition(String new_pane, View view) {
-        // view.enterAction();
-        
-        CardLayout cl = (CardLayout) (current_view.getLayout());
-        cl.show(current_view, new_pane);
-    }
-    */
-
     // SET METHODS
     public void setUser(AccountModel user) {
         this.current_user = user;
     }
 
-    public void setTicketList(ArrayList<TicketModel> ticket_list) {
+    public void setCurrentIndex(int index) {
+        this.current_index = index;
+    }
+
+    public void setTicketList(List<TicketModel> ticket_list) {
         this.ticket_list_instances = ticket_list;
     }
 
-    public void setItemList(ArrayList<ItemModel> item_list) {
+    public void setItemList(List<ItemModel> item_list) {
         this.item_list_instances = item_list;
     }
 
@@ -163,8 +160,16 @@ public class ViewDisplay {
         return this.current_user;
     }
 
-    public ArrayList<TicketModel> getTicketList() {
+    public List<TicketModel> getTicketList() {
         return this.ticket_list_instances;
+    }
+
+    public List<ItemModel> getItemList() {
+        return this.item_list_instances;
+    }
+
+    public int getCurrentIndex() {
+        return this.current_index;
     }
 
     public AccountController getAccountController() {

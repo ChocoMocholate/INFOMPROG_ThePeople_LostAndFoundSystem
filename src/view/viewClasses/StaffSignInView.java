@@ -25,8 +25,10 @@ import java.awt.Component;
 import java.awt.event.ActionEvent;
 
 // JAVA OTHERS
+/*
 import java.util.ArrayList;
 import java.util.List;
+*/
 
 public class StaffSignInView extends View implements TextFields {
     private JLabel header;
@@ -66,16 +68,17 @@ public class StaffSignInView extends View implements TextFields {
         Object source = ae.getSource();
 
         if (source == sign_in_button) {
-            /*boolean is_successful = signIn();
-            if (is_successful) { */
+            // RUN SIGN IN PROCESS; signIn() returns boolean if successful
+            boolean is_successful = signIn();
+
+            if (is_successful) {
                 super.sendTransition("User Home Page");
-        }
-    /*  }
+            }
+    }
         else if (source == return_button) {
             super.sendTransition("Login Page");
             this.clearFields();
         }
-            */
 
     }
 
@@ -194,8 +197,10 @@ public class StaffSignInView extends View implements TextFields {
     }
 
     public boolean signIn() {
+        // SET DEFAULT SUCCESS TO TRUE
         boolean is_successful = true;
 
+        // GET INPUTS IN EACH FIELD
         try {
             String[] inputs = {
                 this.name.getTextInField(),
@@ -205,6 +210,7 @@ public class StaffSignInView extends View implements TextFields {
                 this.password.getTextInField()
             };
 
+            // FOR EACH INPUT, CHECK IF THERE IS AN EMPTY FIELD
             for (int i = 0; i < inputs.length; i++) {
                 if (inputs[i] == "") {
                     throw new Exception("Error: Found empty text field.");

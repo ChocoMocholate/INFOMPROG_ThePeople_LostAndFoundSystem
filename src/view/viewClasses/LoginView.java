@@ -61,32 +61,35 @@ public class LoginView extends View implements TextFields {
         Object source = ae.getSource();
 
         if (source == user_login_button) {
-            // TODO: PASS RETURN VALUE INTO THE HOME PAGE
-            /*
+            // GET TEXT FROM THE EMAIL FIELD
             String input_email = this.email.getTextInField();
+            // GET KEY FROM THE PASSWORD FIELD
             int input_key = Integer.parseInt(this.password.getTextInField());
 
+            // CALL ACCOUNT CONTROLLER TO VERIFY LOGIN AND PASS INTO USER OF VIEW DISPLAY
             view_display.setUser(account_controller.verifyLogin(view_display, input_email, input_key));
-            */
+
+            // IF SUCCESSFUL, MOVE TO HOME PAGE
             super.sendTransition("User Home Page");
             this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING IN
         }
         else if (source == staff_login_button) {
-            /*
+            // GET TEXT FROM THE EMAIL FIELD
             String input_email = this.email.getTextInField();
+            // GET KEY FROM THE PASSWORD FIELD
             String input_key = this.password.getTextInField();
-
+            
+            // CALL ACCOUNT CONTROLLER TO VERIFY LOGIN AND PASS INTO USER OF VIEW DISPLAY
             view_display.setUser(account_controller.verifyLogin(view_display, input_email, input_key));
-            */
            
             super.sendTransition("Staff Home Page");
             this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
         }
-        else if (source == user_sign_in_button) {
+        else if (source == user_sign_in_button) { // SIGN IN PAGE OF USER
             super.sendTransition("User Sign In Page");
             this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
         }
-        else if (source == staff_sign_in_button) {
+        else if (source == staff_sign_in_button) { // SIGN IN PAGE OF STAFF
             super.sendTransition("Staff Sign In Page");
             this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
         }
