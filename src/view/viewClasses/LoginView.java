@@ -12,6 +12,7 @@ import controller.AccountController;
 import javax.swing.JPanel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -67,11 +68,16 @@ public class LoginView extends View implements TextFields {
             int input_key = Integer.parseInt(this.password.getTextInField());
 
             // CALL ACCOUNT CONTROLLER TO VERIFY LOGIN AND PASS INTO USER OF VIEW DISPLAY
-            view_display.setUser(account_controller.verifyLogin(view_display, input_email, input_key));
+            view_display.setUser(account_controller.verifyLogin(input_email, input_key));
 
             // IF SUCCESSFUL, MOVE TO HOME PAGE
-            super.sendTransition("User Home Page");
-            this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING IN
+            if (view_display.getAccount() != null) {
+                super.sendTransition("User Home Page");
+                this.clearFields(); // CLEAR USERNAME AND EMAIL AFTER LOGGING IN
+            }
+            else {
+                JOptionPane.showMessageDialog(this.login_page, "There was an error with logging in.", "Unable to Log In", JOptionPane.ERROR_MESSAGE);
+            }
         }
         else if (source == staff_login_button) {
             // GET TEXT FROM THE EMAIL FIELD
@@ -82,8 +88,10 @@ public class LoginView extends View implements TextFields {
             // CALL ACCOUNT CONTROLLER TO VERIFY LOGIN AND PASS INTO USER OF VIEW DISPLAY
             view_display.setUser(account_controller.verifyLogin(view_display, input_email, input_key));
            
-            super.sendTransition("Staff Home Page");
-            this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
+            if (view_display.getAccount() != null) {
+                super.sendTransition("Staff Home Page");
+                this.clearFields();// CLEAR USERNAME AND EMAIL AFTER LOGGING IN
+            }
         }
         else if (source == user_sign_in_button) { // SIGN IN PAGE OF USER
             super.sendTransition("User Sign In Page");

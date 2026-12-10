@@ -103,19 +103,20 @@ public class AccountDataAccess extends DatabaseAccess {
  
       super.closeOpenClasses();
 
+    }
+
       return result;
 
-    }
   }
  
   //METHOD #2
-  public boolean verifyLogin(int idNumber, String email) {
+  public UserModel verifyLogin(int idNumber, String email) {
 
     boolean isVerified = false;
-    AccountModel loggedInAccount = null;
+    UserModel loggedInAccount = null;
     String accountID = "";
 
-    if (!verifyEmail(email)) return false;
+    if (!verifyEmail(email)) return null;
 
     try {
 
@@ -126,13 +127,13 @@ public class AccountDataAccess extends DatabaseAccess {
       super.results = super.statement.executeQuery("SELECT account_id FROM account WHERE account_id = " + Integer.toString(idNumber));
 
       while(super.results.next()){
-        if (super.results.getInt("account_id") == idNumber) 
+        if (super.results.getInt("account_id") == idNumber && super.results.getString("email").equals(email))
           isVerified = true;
 
         accountID = results.getString("account_id");
       }
 
-      loggedInAccount = fetchAccountData(accountID);
+      loggedInAccount = (UserModel)fetchAccountData(accountID);
     }
 
     catch (SQLException e){
@@ -144,21 +145,21 @@ public class AccountDataAccess extends DatabaseAccess {
     finally {
 
       super.closeOpenClasses();
-
-      return isVerified;
-
     }
+
+      return loggedInAccount;
+
   }
   
   
   //METHOD #3
-  public boolean verifyLogin(String accountPassword, String email) {
+  public StaffModel verifyLogin(String accountPassword, String email) {
  
     boolean isVerified = false;
-    AccountModel loggedInAccount = null;
+    StaffModel loggedInAccount = null;
     String accountID = "";
 
-    if (!verifyEmail(email)) return false;
+    if (!verifyEmail(email)) return null;
     
     try {
 
@@ -176,7 +177,7 @@ public class AccountDataAccess extends DatabaseAccess {
 
       }
 
-      loggedInAccount = fetchAccountData(accountID);
+      loggedInAccount = (StaffModel)fetchAccountData(accountID);
     }
 
     catch (SQLException e){
@@ -188,10 +189,10 @@ public class AccountDataAccess extends DatabaseAccess {
     finally {
 
       super.closeOpenClasses();
- 
-      return isVerified;
-
     }
+ 
+      return loggedInAccount;
+
   }
 
   public String typeOfAccount(String accountID) {
@@ -227,9 +228,9 @@ public class AccountDataAccess extends DatabaseAccess {
 
       super.closeOpenClasses();
 
-      return accountType;
-
     }
+
+      return accountType;
   }
 
   public AccountModel fetchAccountData(String accountID) {
@@ -285,10 +286,10 @@ public class AccountDataAccess extends DatabaseAccess {
 
       super.closeOpenClasses();
 
+    }
+
       return accountResult;
 
-
-    }
   }
 
   public void inputNewAccount(AccountModel inputAccount, String typeOfAccount, String password){
@@ -385,7 +386,9 @@ public class AccountDataAccess extends DatabaseAccess {
 
       super.closeOpenClasses();
 
-      return accountList;
     }
+
+      return accountList;
+
   }
 }
