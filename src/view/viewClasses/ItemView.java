@@ -225,6 +225,7 @@ public class ItemView extends View implements ComboBox {
         String item_height = current_item.getItemHeight();
         String item_shape = current_item.getItemShape();
         String item_description = current_item.getItemDescription();
+        // TODO: INCLUDE LOCATION AND IS_FOUND
 
         setUpLabels(item, item_type, item_color, item_size, item_height, item_shape, item_description);
         setUpButtons();
@@ -263,10 +264,21 @@ public class ItemView extends View implements ComboBox {
     private void updateStatus() {
         // 1: UNRESOLVED, 2: RESOLVED
         int selected_status = status_update_box.getSelectedIndex();
+        String status = convertIndexToString(selected_status);
         ItemModel current_item = view_display.getItemList().get(view_display.getCurrentIndex());
 
-        // TODO: Implement the specific option
-        item_controller.updateStatusOfItem(view_display, current_item);
+        item_controller.updateStatusOfItem(view_display, current_item, status);
+    }
+
+    private String convertIndexToString(int index) {
+        switch (index) {
+            case 0: // NOT RETURNED
+                return "FALSE";
+            case 1: // RETURNED
+                return "TRUE";
+            default: // ERROR
+                return "N/A";
+        }
     }
 
 }

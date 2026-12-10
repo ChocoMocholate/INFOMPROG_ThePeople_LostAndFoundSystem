@@ -446,4 +446,48 @@ public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
 
     return false;
   }
+
+  protected boolean changeTicketStatus(String ticketID, String status){
+
+    try {
+      
+
+      super.connectToDatabase();
+      super.statement = super.connection.createStatement();
+      super.results = super.statement.executeQuery("SELECT ticket_id FROM ticket WHERE ticket_id =" + ticketID);
+
+      while(results.next()){
+
+        if (ticketID.equals(results.getString("ticket_id"))){
+          
+          boolean resultTwo = super.statement.execute("SET ticket UPDATE is_resolved = " + status + " WHERE ticket_id =" + ticketID);
+
+          if (resultTwo){
+            System.out.println("update success!");
+
+          }
+
+          else 
+            throw new Exception("update unsuccessful");
+
+        }
+      }
+    }
+
+    catch (SQLException e){
+
+      super.printError(e);
+    }
+
+    catch (Exception e){
+
+      super.printError(e);
+    }
+
+    finally {
+      super.closeOpenClasses();
+    }
+
+    return false;
+  }
 }

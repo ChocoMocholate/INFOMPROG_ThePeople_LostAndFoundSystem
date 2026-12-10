@@ -280,4 +280,48 @@ public class ItemDataAccess extends DatabaseAccess implements DateGenerator {
 
     return false;
   }
+
+
+  protected boolean changeItemStatus(String itemID, String is_found){
+
+    try {
+      super.connectToDatabase();
+      super.statement = super.connection.createStatement();
+      super.results = super.statement.executeQuery("SELECT item_id FROM item WHERE item_id =" + itemID);
+
+      while(results.next()){
+
+        if (itemID.equals(results.getString("item_id"))){
+          
+          boolean resultTwo = super.statement.execute("SET ticket UPDATE is_found = " + is_found + " WHERE item_id =" + itemID);
+
+          if (resultTwo){
+            System.out.println("update success!");
+
+          }
+
+          else 
+            throw new Exception("update unsuccessful");
+
+        }
+      }
+    }
+
+    catch (SQLException e){
+
+      super.printError(e);
+    }
+
+    catch (Exception e){
+
+      super.printError(e);
+    }
+
+    finally {
+
+      super.closeOpenClasses();
+    }
+
+    return false;
+  }
 }

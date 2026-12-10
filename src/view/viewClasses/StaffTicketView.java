@@ -264,11 +264,22 @@ public class StaffTicketView extends View implements ComboBox {
     }
 
     private void updateStatus() {
-        // 1: UNRESOLVED, 2: RESOLVED
+        // 0: UNRESOLVED, 1: RESOLVED
         int selected_status = status_update_box.getSelectedIndex();
+        String status = convertIndexToString(selected_status);
         TicketModel current_ticket = view_display.getTicketList().get(view_display.getCurrentIndex());
 
-        // TODO: Implement the specific option
-        ticket_controller.updateStatusOfTicket(view_display, current_ticket);
+        ticket_controller.updateStatusOfTicket(view_display, current_ticket, status);
+    }
+
+    private String convertIndexToString(int index) {
+        switch (index) {
+            case 0: // NOT RETURNED
+                return "FALSE";
+            case 1: // RETURNED
+                return "TRUE";
+            default: // ERROR
+                return "N/A";
+        }
     }
 }

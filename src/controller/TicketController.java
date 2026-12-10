@@ -92,6 +92,15 @@ public class TicketController {
         return loadTickets(view_display);
     }
 
+    public List<TicketModel> updateStatusOfTicket(ViewDisplay view_display, TicketModel ticket, String status) {
+        StaffModel account = (StaffModel)view_display.getAccount();
+        String ticketID = ticket.getTicketID();
+
+        account.changeTicketStatus(ticketID, status);
+
+        return loadTickets(view_display);
+    }
+
 
     private boolean containsTicket(List<TicketModel> tickets, String ticketID) {
         for (TicketModel ticket : tickets) {

@@ -84,6 +84,15 @@ public class ItemController {
         return loadItems(view_display);
     }
 
+    public List<ItemModel> updateStatusOfItem(ViewDisplay view_display, ItemModel item, String status) {
+        StaffModel account = (StaffModel)view_display.getAccount();
+        String itemID = item.getItemID();
+
+        account.changeItemStatus(itemID, status);
+
+        return loadItems(view_display);
+    }
+
     private boolean containsItem(List<ItemModel> items, String itemID) {
         for (ItemModel item : items) {
             if (item != null && itemID.equals(item.getItemID())) {
