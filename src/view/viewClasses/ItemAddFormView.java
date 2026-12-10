@@ -15,6 +15,10 @@ import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
+import model.ItemModel;
+
+import controller.ItemController;
+
 // JAVA AWT
 import java.awt.Font;
 import java.awt.Component;
@@ -22,8 +26,8 @@ import java.awt.Dimension;
 
 // OTHERS
 import java.util.ArrayList;
+// import java.util.Collections;
 import java.util.Collections;
-
 // JAVA EVENT
 import java.awt.event.ActionEvent;
 
@@ -34,7 +38,6 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
     private JPanel item_add_form_page;
 
     private TextFieldComponent item;
-    private TextFieldComponent item_type;
     private TextFieldComponent item_color;
     private TextFieldComponent item_size;
     private TextFieldComponent item_height;
@@ -42,15 +45,30 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
     private TextFieldComponent item_description;
     private TextFieldComponent item_specific_location;
 
+    private TextFieldComponent[] text_fields = {
+        item, item_color, 
+        item_size, item_height, item_shape, 
+        item_description, item_specific_location
+    };
+
     private JLabel item_building_header;
     private String[] box_options = {
         "EKR ROOM", "EKR LEARNINGCOMMS", "EKR CANTEEN", "EKR HALLWAYS",
-        "MRR_ROOM", "MRR_CANTEEN", "MRR_LIBRARY", "MRR_HALLWAYS"
+        "MRR ROOM", "MRR CANTEEN", "MRR LIBRARY", "MRR HALLWAYS"
     };
     private JComboBox<String> item_building = new JComboBox<String>(box_options);
 
+    private JLabel item_type_header;
+    private String[] box_options_type = {
+        "Bottle", "Miscellaneous", "Electronics",
+        "Jewelry", "Wallet", "Clothing"
+    };
+    private JComboBox<String> item_type_list = new JComboBox<String>(box_options_type);
+
     private JButton confirm_button;
     private JButton return_button;
+
+    private ItemController item_controller;
 
     public ItemAddFormView(ViewDisplay view_display) {
         // INITIALIZATION
@@ -62,6 +80,8 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
         setUpTextFields();
         setUpComboBox();
         setUpPage();
+
+        this.item_controller = view_display.getItemController();
 
     }
 
@@ -76,20 +96,28 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
 
         if (source == confirm_button) {
             ArrayList<String> text_inputs = new ArrayList<>();
-            text_inputs.add(this.item.getTextInField());
-            text_inputs.add(this.item_type.getTextInField());
-            text_inputs.add(this.item_color.getTextInField());
-            text_inputs.add(this.item_size.getTextInField());
-            text_inputs.add(this.item_height.getTextInField());
-            text_inputs.add(this.item_shape.getTextInField());
-            text_inputs.add(this.item_description.getTextInField());
+
+            for (int i = 0; i < text_fields.length; i++) {
+                // NOTE: Controller/Model will handle errors
+                text_inputs.add(text_fields[i].getTextInField());
+            }
 
             int index = this.item_building.getSelectedIndex();
             text_inputs.add(this.item_building.getItemAt(index));
+            Collections.swap(text_inputs, text_inputs.size() - 1, text_inputs.size() - 2);
             
-            text_inputs.add(this.item_specific_location.getTextInField());
+            index = this.item_type_list.getSelectedIndex();
+            text_inputs.add(this.item_type_list.getItemAt(index));
+
+            ItemModel ticket = item_controller.convertToItem(
+                text_inputs.get(0), text_inputs.get(8), text_inputs.get(1),
+                text_inputs.get(2), text_inputs.get(3), text_inputs.get(4),
+                text_inputs.get(5), text_inputs.get(6), text_inputs.get(7),
+                view_display.getAccount().getAccountID()
+            );
 
             // ItemController.insertNewItem(text_fields);
+            item_controller.submitItem(ticket, view_display);
 
             super.sendTransition("Item List Page");
             
@@ -128,68 +156,60 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
 
     public void setUpTextFields() {
         // ITEM
-        this.item = new TextFieldComponent("Item:", 15, TextFieldComponent.Type.NORMAL);
-        this.item.setHeaderFont("Sans Serif", Font.BOLD, 15);
-        this.item.setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[0] = new TextFieldComponent("Item:", 15, TextFieldComponent.Type.NORMAL);
+        this.text_fields[0].setHeaderFont("Sans Serif", Font.BOLD, 15);
+        this.text_fields[0].setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
 
-        this.item.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
-        this.item.attachActionListener(this);
-
-        // ITEM TYPE
-        this.item_type = new TextFieldComponent("Item Type:", 15, TextFieldComponent.Type.NORMAL);
-        this.item_type.setHeaderFont("Sans Serif", Font.BOLD, 15);
-        this.item_type.setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
-
-        this.item_type.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
-        this.item_type.attachActionListener(this);
+        this.text_fields[0].setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[0].attachActionListener(this);
 
         // ITEM COLOR
-        this.item_color = new TextFieldComponent("Item Color:", 15, TextFieldComponent.Type.NORMAL);
-        this.item_color.setHeaderFont("Sans Serif", Font.BOLD, 15);
-        this.item_color.setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[1] = new TextFieldComponent("Item Color:", 15, TextFieldComponent.Type.NORMAL);
+        this.text_fields[1].setHeaderFont("Sans Serif", Font.BOLD, 15);
+        this.text_fields[1].setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
 
-        this.item_color.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
-        this.item_color.attachActionListener(this);
+        this.text_fields[1].setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[1].attachActionListener(this);
 
         // ITEM SIZE
-        this.item_size = new TextFieldComponent("Item Size:", 15, TextFieldComponent.Type.NORMAL);
-        this.item_size.setHeaderFont("Sans Serif", Font.BOLD, 15);
-        this.item_size.setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[2] = new TextFieldComponent("Item Size:", 15, TextFieldComponent.Type.NORMAL);
+        this.text_fields[2].setHeaderFont("Sans Serif", Font.BOLD, 15);
+        this.text_fields[2].setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
 
-        this.item_size.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
-        this.item_size.attachActionListener(this);
+        this.text_fields[2].setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[2].attachActionListener(this);
 
         // ITEM HEIGHT
-        this.item_height = new TextFieldComponent("Item Height (Not Required):", 15, TextFieldComponent.Type.NORMAL);
-        this.item_height.setHeaderFont("Sans Serif", Font.BOLD, 15);
-        this.item_height.setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[3] = new TextFieldComponent("Item Height (Not Required):", 15, TextFieldComponent.Type.NORMAL);
+        this.text_fields[3].setHeaderFont("Sans Serif", Font.BOLD, 15);
+        this.text_fields[3].setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
 
-        this.item_height.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
-        this.item_height.attachActionListener(this);
+        this.text_fields[3].setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[3].attachActionListener(this);
 
         // ITEM SHAPE
-        this.item_shape = new TextFieldComponent("Item Shape (Not Required):", 15, TextFieldComponent.Type.NORMAL);
-        this.item_shape.setHeaderFont("Sans Serif", Font.BOLD, 15);
-        this.item_shape.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[4] = new TextFieldComponent("Item Shape (Not Required):", 15, TextFieldComponent.Type.NORMAL);
+        this.text_fields[4].setHeaderFont("Sans Serif", Font.BOLD, 0);
+        this.text_fields[4].setFieldAlignmentX(Component.LEFT_ALIGNMENT);
 
-        this.item_shape.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
-        this.item_shape.attachActionListener(this);
+        this.text_fields[4].setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[4].attachActionListener(this);
 
         // ITEM DESCRIPTION
-        this.item_description = new TextFieldComponent("Item Description (Not Required):", 200, TextFieldComponent.Type.NORMAL);
-        this.item_description.setHeaderFont("Sans Serif", Font.BOLD, 15);
-        this.item_description.setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[5] = new TextFieldComponent("Item Description (Not Required):", 200, TextFieldComponent.Type.NORMAL);
+        this.text_fields[5].setHeaderFont("Sans Serif", Font.BOLD, 15);
+        this.text_fields[5].setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
 
-        this.item_description.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
-        this.item_description.attachActionListener(this);
+        this.text_fields[5].setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[5].attachActionListener(this);
 
         // ITEM LOCATION
-        this.item_specific_location = new TextFieldComponent("Item Room (SPECIFY IF ROOM TYPE):", 20, TextFieldComponent.Type.NORMAL);
-        this.item_specific_location.setHeaderFont("Sans Serif", Font.BOLD, 15);
-        this.item_specific_location.setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[6] = new TextFieldComponent("Item Room (SPECIFY IF ROOM TYPE):", 20, TextFieldComponent.Type.NORMAL);
+        this.text_fields[6].setHeaderFont("Sans Serif", Font.BOLD, 15);
+        this.text_fields[6].setHeaderAlignmentX(Component.LEFT_ALIGNMENT);
 
-        this.item_specific_location.setFieldAlignmentX(Component.LEFT_ALIGNMENT);
-        this.item_specific_location.attachActionListener(this);
+        this.text_fields[6].setFieldAlignmentX(Component.LEFT_ALIGNMENT);
+        this.text_fields[6].attachActionListener(this);
     }
 
     public void setUpComboBox() {
@@ -203,10 +223,26 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
 
         this.item_building.setPreferredSize(new Dimension(640, 480));
 
-        Dimension preferredSize = this.item_building.getPreferredSize();
+        Dimension preferredSize1 = this.item_building.getPreferredSize();
+        preferredSize1.height = 50;
+        preferredSize1.width = 50;
+        this.item_building.setPreferredSize(preferredSize1);
+
+
+        this.item_type_header = new JLabel("Item Type:");
+        this.item_type_header.setFont(new Font("Sans Serif", Font.BOLD, 15));
+        this.item_type_header.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        this.item_type_list.setSelectedIndex(0);
+        this.item_type_list.addActionListener(this);
+        this.item_type_list.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        this.item_type_list.setPreferredSize(new Dimension(640, 480));
+
+        Dimension preferredSize = this.item_type_list.getPreferredSize();
         preferredSize.height = 50;
         preferredSize.width = 50;
-        this.item_building.setPreferredSize(preferredSize);
+        this.item_type_list.setPreferredSize(preferredSize);
 
     }
 
@@ -221,8 +257,7 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
         details_section.add(this.item.getHeader());
         details_section.add(this.item.getField());
         // details_section.add(item_type_section);
-        details_section.add(this.item_type.getHeader());
-        details_section.add(this.item_type.getField());
+
         //details_section.add(item_color_section);
         details_section.add(this.item_color.getHeader());
         details_section.add(this.item_color.getField());
@@ -260,7 +295,6 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
 
     public void clearFields() {
         this.item.resetField();
-        this.item_type.resetField();
         this.item_color.resetField();
         this.item_height.resetField();
         this.item_size.resetField();

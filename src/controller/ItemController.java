@@ -8,7 +8,9 @@ import model.AccountModel;
 // IMPROT MODEL AND VIEW
 // import model.ItemDataAccess;
 import model.ItemModel;
+import model.ItemType;
 import model.StaffModel;
+// import model.TicketModel;
 import view.ViewDisplay;
 public class ItemController {
 
@@ -97,5 +99,38 @@ public class ItemController {
             throw new IllegalStateException(message + " TicketDataAccess returned null.");
         }
         return new ArrayList<>(items);
+    }
+
+    
+    public ItemModel convertToItem(String item, String item_type,
+        String item_color, String item_size, String item_height,
+        String item_shape, String item_description, String item_location,
+        String item_room, String user_id
+    ) {
+        // item, item_color, item_size, item_height, item_shape, item_description, item_building, item_room, item_type
+        ItemType final_item_type = convertStringToItemType(item_type);
+        
+        
+
+        return null;
+    }
+
+    private ItemType convertStringToItemType(String item_type) {
+        switch (item_type) {
+            case "Bottle":
+                return ItemType.BOTTLES;
+            case "Miscellaneous":
+                return ItemType.MISCELLANEOUS;
+            case "Electronics":
+                return ItemType.ELECTRONICS;
+            case "Jewelry":
+                return ItemType.JEWELRY;
+            case "Wallet":
+                return ItemType.WALLET;
+            case "Clothing":
+                return ItemType.CLOTHING;
+            default:
+                return null;
+        }
     }
 }

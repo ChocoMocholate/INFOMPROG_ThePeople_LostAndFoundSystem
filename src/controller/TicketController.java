@@ -111,11 +111,13 @@ public class TicketController {
         return new ArrayList<>(tickets);
     }
 
+    
     public TicketModel convertToTicket(String item, String item_type,
         String item_color, String item_size, String item_height,
         String item_shape, String item_description, String item_location,
-        String item_room
+        String item_room, String user_id
     ) {
+        // item, item_color, item_size, item_height, item_shape, item_description, item_building, item_room, item_type
         ItemType final_item_type = convertStringToItemType(item_type);
         
         
@@ -131,6 +133,12 @@ public class TicketController {
                 return ItemType.MISCELLANEOUS;
             case "Electronics":
                 return ItemType.ELECTRONICS;
+            case "Jewelry":
+                return ItemType.JEWELRY;
+            case "Wallet":
+                return ItemType.WALLET;
+            case "Clothing":
+                return ItemType.CLOTHING;
             default:
                 return null;
         }

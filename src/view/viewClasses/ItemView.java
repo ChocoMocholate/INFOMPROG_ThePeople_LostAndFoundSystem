@@ -10,7 +10,6 @@ import javax.swing.JPanel;
 
 import model.ItemModel;
 import model.ItemType;
-import model.TicketModel;
 
 import controller.ItemController;
 
@@ -183,6 +182,7 @@ public class ItemView extends View implements ComboBox {
     public void setUpComboBox() {
         this.status_update_box.setSelectedIndex(0);
         this.status_update_box.addActionListener(this);
+        this.status_update_box.setAlignmentX(Component.LEFT_ALIGNMENT);
     }
 
     protected void setUpPage() {
@@ -249,6 +249,12 @@ public class ItemView extends View implements ComboBox {
                 return "Miscellaneous";
             case ItemType.ELECTRONICS:
                 return "Electronics";
+            case ItemType.JEWELRY:
+                return "Jewelry";
+            case ItemType.WALLET:
+                return "Wallet";
+            case ItemType.CLOTHING:
+                return "Clothing";
             default:
                 return "N/A";
         }

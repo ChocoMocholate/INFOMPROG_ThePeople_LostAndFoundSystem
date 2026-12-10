@@ -219,6 +219,12 @@ public class UserTicketView extends View {
                 return "Miscellaneous";
             case ItemType.ELECTRONICS:
                 return "Electronics";
+            case ItemType.JEWELRY:
+                return "Jewelry";
+            case ItemType.WALLET:
+                return "Wallet";
+            case ItemType.CLOTHING:
+                return "Clothing";
             default:
                 return "N/A";
         }

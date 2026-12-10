@@ -26,7 +26,7 @@ import model.AccountModel;
 import controller.AccountController;
 import controller.ItemController;
 import controller.TicketController;
-import controller.LocationController;
+// import controller.LocationController;
 
 // JAVA SWING
 import javax.swing.JPanel;
@@ -40,7 +40,7 @@ import java.awt.Color;
 
 // OTHERS
 import java.util.List;
-import java.util.ArrayList;
+// import java.util.ArrayList;
 
 public class ViewDisplay {
     
