@@ -1,6 +1,6 @@
 INSERT INTO location values('EP101', 'EKR');
 INSERT INTO location values('EP102', 'EKR');
-INSERT INTO location values('EP200' 'EKR');
+INSERT INTO location values('EP200', 'EKR');
 INSERT INTO location values('MP301', 'MRR');
 INSERT INTO location values('MP101', 'MRR');
 INSERT INTO location values('MP200', 'MRR');

@@ -61,10 +61,8 @@ CREATE TABLE ticket(
 CREATE TABLE managed_ticket(
   ticket_id numeric(16,0),
   staff_id numeric(8,0),
-  user_id numeric(8,0),
   foreign key(ticket_id) references ticket(ticket_id),
   foreign key (staff_id) references operational_staff(account_id),
-  foreign key (user_id) references system_user(account_id)
 );
 
 CREATE TABLE item(
