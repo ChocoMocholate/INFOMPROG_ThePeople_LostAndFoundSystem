@@ -12,12 +12,14 @@ CREATE TABLE account (
 CREATE TABLE operational_staff (
   staff_password varchar(30) NOT NULL,
   account_id numeric (8,0),
+  foreign key (account_id) references account(account_id),
   primary key (account_id)
 );
 
 CREATE TABLE system_user(
   profession varchar(32) NOT NULL,
   account_id numeric (8,0),
+  foreign key (account_id) references account(account_id),
   primary key (account_id )
 );
 
@@ -32,12 +34,14 @@ CREATE TABLE location(
 CREATE TABLE room(
   location_id varchar(5),
   room_number varchar(3) NOT NULL,
+  foreign key (location_id) references location(location_id),
   primary key (location_id)
 );
 
 CREATE TABLE public_space(
   location_id varchar(5),
   name varchar(15) NOT NULL,
+  foreign key (location_id) references location(location_id),
   primary key (location_id)
 );
 
