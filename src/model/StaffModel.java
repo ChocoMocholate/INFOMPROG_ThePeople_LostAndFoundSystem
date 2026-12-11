@@ -34,11 +34,13 @@ public class StaffModel extends AccountModel implements ErrorLocation {
 
   }
 
-  protected void getAllTicketsFromDatabase(){
+  public ArrayList<TicketModel> getAllTicketsFromDatabase(){
 
     TicketDataAccess accessPoint = new TicketDataAccess();
 
     allTickets = accessPoint.ticketList();
+
+    return allTickets;
 
   }
 

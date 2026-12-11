@@ -6,7 +6,9 @@ public class ItemModel extends LostAndFoundEntity {
   private String providedName;
   private String itemName;
 
-  ItemModel(String itemID, String providedName, String itemName, boolean isFound, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, String foundDate, LocationModel location)  {
+  ItemModel(String itemID, String providedName, String itemName, boolean isFound, 
+    ItemType itemType, String itemColor, String itemSize, String itemHeight, 
+    String itemShape, String itemDescription, String foundDate, LocationModel location)  {
 
     super(isFound, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, foundDate, location);
 
@@ -16,7 +18,8 @@ public class ItemModel extends LostAndFoundEntity {
 
   }
 
-  ItemModel(String itemID, String providedName, boolean status, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, LocationModel location)  {
+  ItemModel(String itemID, String providedName, boolean status, ItemType itemType, String itemColor, 
+    String itemSize, String itemHeight, String itemShape, String itemDescription, LocationModel location)  {
 
     super(status, itemType, itemColor, itemSize, itemHeight, itemShape, itemDescription, location);
 

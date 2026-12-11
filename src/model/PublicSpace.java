@@ -11,4 +11,8 @@ public class PublicSpace extends LocationModel{
       this.nameOfSpace = nameOfSpace;
     }
 
+    public String getSpaceName() {
+      return nameOfSpace;
+    }
+
 }

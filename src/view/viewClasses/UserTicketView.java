@@ -13,7 +13,11 @@ import javax.swing.BoxLayout;
 
 // JAVA MODELS
 import model.TicketModel;
+import model.LocationModel;
+import model.PublicSpace;
+import model.Classroom;
 import model.ItemType;
+import model.Building;
 
 // JAVA AWT
 import java.awt.Component;
@@ -31,6 +35,10 @@ public class UserTicketView extends View {
     private JLabel ticket_height;
     private JLabel ticket_shape;
     private JLabel ticket_description;
+    private JLabel ticket_building;
+    private JLabel ticket_area;
+    private JLabel ticket_user;
+    private JLabel ticket_status;
 
     private JButton return_button;
     private JButton reset_button;
@@ -100,11 +108,32 @@ public class UserTicketView extends View {
         this.ticket_description.setFont(new Font("Sans Serif", Font.BOLD, 30));
         this.ticket_description.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.ticket_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_building = new JLabel("Ticket Building: N/A");
+        this.ticket_building.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_building.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_building.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_area = new JLabel("Ticket Area: N/A");
+        this.ticket_area.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_area.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_area.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_user = new JLabel("Ticket User: N/A");
+        this.ticket_user.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_user.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_user.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_status = new JLabel("Ticket Status: N/A");
+        this.ticket_status.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_status.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_status.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
     }
 
     protected void setUpLabels(String ticket, String ticket_type, 
         String ticket_color, String ticket_height, String ticket_size, 
-        String ticket_shape, String ticket_description
+        String ticket_shape, String ticket_description, String ticket_building,
+        String ticket_area, String ticket_user, String ticket_status
     ) {
         this.header = new JLabel("TICKET VIEW PAGE");
         this.header.setFont(new Font("Sans Serif", Font.BOLD, 50));
@@ -145,6 +174,26 @@ public class UserTicketView extends View {
         this.ticket_description.setFont(new Font("Sans Serif", Font.BOLD, 30));
         this.ticket_description.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.ticket_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_building = new JLabel("Ticket Building: " + ticket_building);
+        this.ticket_building.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_building.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_building.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_area = new JLabel("Ticket Area: " + ticket_area);
+        this.ticket_area.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_area.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_area.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_user = new JLabel("Ticket User: " + ticket_user);
+        this.ticket_user.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_user.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_user.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_status = new JLabel("Ticket Status: " + ticket_status);
+        this.ticket_status.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_status.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_status.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
     }
 
     protected void setUpButtons() {
@@ -195,8 +244,27 @@ public class UserTicketView extends View {
         String ticket_height = current_ticket.getItemHeight();
         String ticket_shape = current_ticket.getItemShape();
         String ticket_description = current_ticket.getItemDescription();
+        String ticket_user = current_ticket.getUserID();
+        String ticket_resolved = Boolean.toString(current_ticket.getStatus());
 
-        setUpLabels(ticket, ticket_type, ticket_color, ticket_size, ticket_height, ticket_shape, ticket_description);
+        LocationModel location = current_ticket.getLocation();
+        String area = "N/A";
+
+        String ticket_building = convertBuildingToString(location.buildingName());
+        if (location instanceof PublicSpace) {
+            PublicSpace specific_area = (PublicSpace)location;
+            area = specific_area.getSpaceName();
+        }
+        else if (location instanceof Classroom) {
+            Classroom specific_area = (Classroom)location;
+            area = Integer.toString(specific_area.getRoomNumber());
+        }
+        
+
+        setUpLabels(ticket, ticket_type, ticket_color, ticket_size, 
+            ticket_height, ticket_shape, ticket_description,
+            ticket_building, area, ticket_user, ticket_resolved
+        );
         setUpButtons();
         setUpPage();
 
@@ -225,6 +293,17 @@ public class UserTicketView extends View {
                 return "Wallet";
             case ItemType.CLOTHING:
                 return "Clothing";
+            default:
+                return "N/A";
+        }
+    }
+
+    private String convertBuildingToString(Building building) {
+        switch(building) {
+            case Building.MRR:
+                return "MRR";
+            case Building.EKR:
+                return "EKR";
             default:
                 return "N/A";
         }

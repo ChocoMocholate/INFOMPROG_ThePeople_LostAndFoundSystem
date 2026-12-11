@@ -27,9 +27,11 @@ public class TicketController {
         visibleTickets = new ArrayList<>();
 
         if (account instanceof StaffModel) {
-            visibleTickets = requireTicketList(((StaffModel)account).getAllTickets(), "Could not load tickets for the staff.");
+            StaffModel staff_account = (StaffModel)account;
+            visibleTickets = requireTicketList(staff_account.getAllTicketsFromDatabase(), "Could not load tickets for the staff.");
         } else if (account instanceof UserModel) {
-            ArrayList<TicketModel> userTickets = ((UserModel)account).listTicketsFromUser();
+            UserModel user_account = (UserModel)account;
+            ArrayList<TicketModel> userTickets = (user_account).listTicketsFromUser();
             visibleTickets = requireTicketList(userTickets, "Could not load the user's tickets.");
         } else {
             throw new IllegalStateException("A signed-in User or Staff Account is required to load tickets.");

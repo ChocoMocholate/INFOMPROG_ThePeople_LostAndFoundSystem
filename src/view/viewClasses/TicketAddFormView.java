@@ -17,9 +17,11 @@ import javax.swing.SwingConstants;
 
 // JAVA CONTROLLER
 import controller.TicketController;
+import controller.LocationController;
 
 // JAVA MODEL
 import model.TicketModel;
+import model.LocationModel;
 
 // JAVA AWT
 import java.awt.Font;
@@ -71,6 +73,7 @@ public class TicketAddFormView extends View implements TextFields, ComboBox {
     private JButton return_button;
 
     private TicketController ticket_controller;
+    private LocationController location_controller;
     
     // ------------------------------------------- VIEW-BASED FUNCTIONS -----------------------------------------------
     public TicketAddFormView(ViewDisplay view_display) {
@@ -85,7 +88,7 @@ public class TicketAddFormView extends View implements TextFields, ComboBox {
         setUpPage();
 
         this.ticket_controller = view_display.getTicketController();
-
+        this.location_controller = view_display.getLocationController();
     }
 
 
@@ -117,6 +120,7 @@ public class TicketAddFormView extends View implements TextFields, ComboBox {
 
             // item, item_color, item_size, item_height, item_shape, item_description, item_building, item_room, item_type
             // TODO: SET UP CONTROLLER CONVERT FUNCTION
+            LocationModel location = location_controller.getLocationFromDetails(null);
             TicketModel ticket = ticket_controller.convertToTicket(
                 text_inputs.get(0), text_inputs.get(8), text_inputs.get(1),
                 text_inputs.get(2), text_inputs.get(3), text_inputs.get(4),

@@ -8,9 +8,12 @@ import view.viewClasses.interfaces.ComboBox;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import model.Building;
+import model.Classroom;
 import model.ItemModel;
 import model.ItemType;
-
+import model.LocationModel;
+import model.PublicSpace;
 import controller.ItemController;
 
 import javax.swing.JLabel;
@@ -35,6 +38,9 @@ public class ItemView extends View implements ComboBox {
     private JLabel item_height;
     private JLabel item_shape;
     private JLabel item_description;
+    private JLabel item_building;
+    private JLabel item_area;
+    private JLabel item_found;
 
     private JButton return_button;
     private JButton confirm_button;
@@ -69,7 +75,6 @@ public class ItemView extends View implements ComboBox {
             super.sendTransition("Item List Page");
         }
 
-        // TODO: ADD CONFIRM FUNCTIONALITY
         else if (source == confirm_button) {
             updateStatus();
         }
@@ -121,11 +126,27 @@ public class ItemView extends View implements ComboBox {
         this.item_description.setFont(new Font("Sans Serif", Font.BOLD, 30));
         this.item_description.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.item_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_building = new JLabel("Item Building: N/A");
+        this.item_building.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_building.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_building.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_area = new JLabel("Item Room: N/A");
+        this.item_area.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_area.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_area.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_found = new JLabel("Item Found: N/A");
+        this.item_found.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_found.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_found.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
     }
 
     protected void setUpLabels(String ticket, String ticket_type, 
         String ticket_color, String ticket_height, String ticket_size, 
-        String ticket_shape, String ticket_description
+        String ticket_shape, String ticket_description,
+        String ticket_building, String ticket_room, String item_status
     ) {
         this.header = new JLabel("TICKET VIEW PAGE");
         this.header.setFont(new Font("Sans Serif", Font.BOLD, 50));
@@ -166,6 +187,21 @@ public class ItemView extends View implements ComboBox {
         this.item_description.setFont(new Font("Sans Serif", Font.BOLD, 30));
         this.item_description.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.item_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_building = new JLabel("Item Building: " + ticket_building);
+        this.item_building.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_building.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_building.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_area = new JLabel("Item Room: " + ticket_room);
+        this.item_area.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_area.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_area.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.item_found = new JLabel("Item Found: " + item_status);
+        this.item_found.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.item_found.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.item_found.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
     }
 
     protected void setUpButtons() {
@@ -208,6 +244,8 @@ public class ItemView extends View implements ComboBox {
 
         this.item_page.add(this.status_update_box);
         this.item_page.add(this.return_button);
+        this.item_page.add(this.reset_button);
+        this.item_page.add(this.confirm_button);
     }
 
     // ----------------------------------------- OVERRIDDEN SPECIFIC FUNCTIONS --------------------------------------------
@@ -225,10 +263,29 @@ public class ItemView extends View implements ComboBox {
         String item_height = current_item.getItemHeight();
         String item_shape = current_item.getItemShape();
         String item_description = current_item.getItemDescription();
-        // TODO: INCLUDE LOCATION AND IS_FOUND
+        String item_found = Boolean.toString(current_item.getStatus());
+        
+        LocationModel location = current_item.getLocation();
+        String area = "N/A";
 
-        setUpLabels(item, item_type, item_color, item_size, item_height, item_shape, item_description);
+        String ticket_building = convertBuildingToString(location.buildingName());
+        if (location instanceof PublicSpace) {
+            PublicSpace specific_area = (PublicSpace)location;
+            area = specific_area.getSpaceName();
+        }
+        else if (location instanceof Classroom) {
+            Classroom specific_area = (Classroom)location;
+            area = Integer.toString(specific_area.getRoomNumber());
+        }
+
+        setUpLabels(
+            item, item_type, item_color, item_size, 
+            item_height, item_shape, item_description,
+            ticket_building, area, item_found
+
+        );
         setUpButtons();
+        setUpComboBox();
         setUpPage();
 
         this.item_page.repaint();
@@ -277,6 +334,17 @@ public class ItemView extends View implements ComboBox {
             case 1: // RETURNED
                 return "TRUE";
             default: // ERROR
+                return "N/A";
+        }
+    }
+
+    private String convertBuildingToString(Building building) {
+        switch(building) {
+            case Building.MRR:
+                return "MRR";
+            case Building.EKR:
+                return "EKR";
+            default:
                 return "N/A";
         }
     }

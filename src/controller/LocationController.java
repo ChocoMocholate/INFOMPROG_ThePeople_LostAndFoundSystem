@@ -13,27 +13,7 @@ import view.viewClasses.TicketAddFormView;
 
 public class LocationController {
 
-    private final ItemAddFormView itemView;
-    private final TicketAddFormView ticketView;
-    private final TicketDataAccess ticketDataAccess;
-    private final LocationDataAccess locationDataAccess;
-    private final ViewDisplay viewDisplay;
-
-
-    public LocationController(LocationModel theModel, ItemAddFormView itemView, TicketAddFormView ticketView, TicketDataAccess ticketDataAccess, LocationDataAccess locationDataAccess, ViewDisplay viewDisplay) {
-        Objects.requireNonNull(theModel, "theModel must not be null");
-        this.itemView = Objects.requireNonNull(itemView, "itemView must not be null");
-        this.ticketView = Objects.requireNonNull(ticketView, "ticketView must not be null");
-        this.ticketDataAccess = Objects.requireNonNull(ticketDataAccess, "ticketDataAccess must not be null");
-        this.locationDataAccess = Objects.requireNonNull(locationDataAccess, "locationDataAccess must not be null");
-        this.viewDisplay = Objects.requireNonNull(viewDisplay, "viewDisplay must not be null");
-
-        /*
-         * No Confirm listener is registered here. The current Views do not expose that API,
-         * and both ItemController and TicketController already own their submit buttons.
-         * These View APIs must be added before this class may participate in submission.
-         */
-    }
+    private LocationDataAccess locationDataAccess;
 
     /**
      * IDENTIFY AND VALIDATE THE LOCATION ID
@@ -59,6 +39,7 @@ public class LocationController {
     }
 
 
+    /*
     public void getTicketValue(TicketAddFormView ticketView, ViewDisplay viewDisplay) {
         Objects.requireNonNull(ticketView, "ticketView must not be null");
         Objects.requireNonNull(viewDisplay, "viewDisplay must not be null");
@@ -67,9 +48,11 @@ public class LocationController {
             "Ticket location submission is unavailable"
         );
     }
+        */
 
 
     
+    /*
     public void getItemValue(ItemAddFormView itemView, ViewDisplay viewDisplay) {
         Objects.requireNonNull(itemView, "itemView must not be null");
         Objects.requireNonNull(viewDisplay, "viewDisplay must not be null");
@@ -77,5 +60,14 @@ public class LocationController {
         throw new IllegalStateException(
             "Item location submission is unavailable"
         );
+    }
+    */
+
+    public LocationModel getLocationFromDetails(String location) {
+        return null;
+    }
+
+    public LocationModel getLocationFromDetails(String location, String room) {
+        return null;
     }
 }

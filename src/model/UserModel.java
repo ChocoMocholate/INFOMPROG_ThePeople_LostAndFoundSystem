@@ -90,10 +90,8 @@ public class UserModel extends AccountModel implements ErrorLocation{
       
     }
 
-    finally{
-
       return userTickets;
-    }
+
   }
 
 
