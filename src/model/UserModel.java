@@ -40,7 +40,7 @@ public class UserModel extends AccountModel implements ErrorLocation{
 
   }
 
-  public boolean createTicket(TicketModel newTicket){
+  public boolean createTicket(LostAndFoundEntity newTicket){
     
     try {
 
@@ -48,7 +48,7 @@ public class UserModel extends AccountModel implements ErrorLocation{
       
       if(accessPoint.checkUserLimit(super.getAccountID()))
 
-        accessPoint.inputNewTicket((LostAndFoundEntity)newTicket);
+        accessPoint.inputNewTicket(newTicket);
 
       else {
 

@@ -275,7 +275,7 @@ public class ItemView extends View implements ComboBox {
         }
         else if (location instanceof Classroom) {
             Classroom specific_area = (Classroom)location;
-            area = Integer.toString(specific_area.getRoomNumber());
+            area = specific_area.getRoomNumber();
         }
 
         setUpLabels(
@@ -313,6 +313,8 @@ public class ItemView extends View implements ComboBox {
                 return "Wallet";
             case ItemType.CLOTHING:
                 return "Clothing";
+            case ItemType.UMBRELLA:
+                return "Umbrella";
             default:
                 return "N/A";
         }

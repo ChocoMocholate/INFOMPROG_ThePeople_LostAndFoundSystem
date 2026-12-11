@@ -2,16 +2,16 @@ package model;
 
 public class Classroom extends LocationModel {
 
-  private int roomNumber;
+  private String roomNumber;
 
-  Classroom (int roomNumber, String locationID, Building buildingName){
+  public Classroom (String roomNumber, String locationID, Building buildingName){
 
     super (locationID, buildingName);
 
     this.roomNumber = roomNumber;
   }
 
-  public int getRoomNumber() {
+  public String getRoomNumber() {
 
     return roomNumber;
 

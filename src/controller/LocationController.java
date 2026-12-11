@@ -1,15 +1,12 @@
 package controller;
 
-import java.util.Objects;
-
 // IMPORT MODEL AND VIEWS
 import model.LocationDataAccess;
 import model.LocationModel;
-import model.TicketDataAccess;
-import view.ViewDisplay;
-import view.viewClasses.ItemAddFormView;
-import view.viewClasses.TicketAddFormView;
 
+import model.Classroom;
+import model.PublicSpace;
+import model.Building;
 
 public class LocationController {
 
@@ -63,11 +60,65 @@ public class LocationController {
     }
     */
 
-    public LocationModel getLocationFromDetails(String location) {
-        return null;
+    public LocationModel getLocationFromDetails(String building, String room) {
+
+        String[] split = building.split(" ");
+        String string_building = split[0];
+        String new_area = split[1];
+
+        Building new_building = convertStringToBuilding(string_building);
+
+        String ID_1 = convertBuildingStringToID(building);
+
+        if (!(new_area.equals("ROOM"))) {
+            String ID_3 = convertAreaToID(new_area);
+            String ID_f = ID_1 + "P" + ID_3;
+            PublicSpace public_space = new PublicSpace(new_area, ID_f, new_building);
+
+            return public_space;
+        }
+        else {
+            String ID_f = ID_1 + "R" + room;
+            Classroom classroom = new Classroom(room, ID_f, new_building);
+            
+            return classroom;
+        }
     }
 
-    public LocationModel getLocationFromDetails(String location, String room) {
-        return null;
+    private String convertAreaToID(String area) {
+        switch (area) {
+            case "LEARNINGCOMMS":
+                return "0";
+            case "CANTEEN":
+                return "1";
+            case "HALLWAYS":
+                return "2";
+            case "LIBRARY":
+                return "3";
+            default:
+                return "N/A";
+        }
+    }
+
+    private String convertBuildingStringToID(String building) {
+        switch (building) {
+            case "EKR":
+                return "E";
+            case "MRR":
+                return "M";
+            default:
+                return "N/A";
+        }
+    }
+
+    private Building convertStringToBuilding(String building) {
+        switch (building) {
+            case "EKR":
+                return Building.EKR;
+            case "MRR":
+                return Building.MRR;
+            default:
+                return null;
+        }
     }
 }

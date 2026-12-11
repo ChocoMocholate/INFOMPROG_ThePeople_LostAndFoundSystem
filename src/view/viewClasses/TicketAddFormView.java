@@ -20,8 +20,9 @@ import controller.TicketController;
 import controller.LocationController;
 
 // JAVA MODEL
-import model.TicketModel;
+import model.ItemType;
 import model.LocationModel;
+import model.LostAndFoundEntity;
 
 // JAVA AWT
 import java.awt.Font;
@@ -65,7 +66,7 @@ public class TicketAddFormView extends View implements TextFields, ComboBox {
     private JLabel item_type_header;
     private String[] box_options_type = {
         "Bottle", "Miscellaneous", "Electronics",
-        "Jewelry", "Wallet", "Clothing"
+        "Jewelry", "Wallet", "Clothing", "Umbrella"
     };
     private JComboBox<String> item_type_list = new JComboBox<String>(box_options_type);
 
@@ -119,18 +120,14 @@ public class TicketAddFormView extends View implements TextFields, ComboBox {
             
 
             // item, item_color, item_size, item_height, item_shape, item_description, item_building, item_room, item_type
-            // TODO: SET UP CONTROLLER CONVERT FUNCTION
-            LocationModel location = location_controller.getLocationFromDetails(null);
-            TicketModel ticket = ticket_controller.convertToTicket(
-                text_inputs.get(0), text_inputs.get(8), text_inputs.get(1),
-                text_inputs.get(2), text_inputs.get(3), text_inputs.get(4),
-                text_inputs.get(5), text_inputs.get(6), text_inputs.get(7),
-                view_display.getAccount().getAccountID()
+            LocationModel location = location_controller.getLocationFromDetails(text_inputs.get(6), text_inputs.get(7));
+            ItemType item_type = convertStringToItemType(text_inputs.get(8));
+            LostAndFoundEntity ticket = new LostAndFoundEntity(
+                false, item_type, text_inputs.get(1), text_inputs.get(2),
+                text_inputs.get(3), text_inputs.get(4), text_inputs.get(5), location
             );
 
-            // TODO: SET UP CONTROLLER CONVERT FUNCTION
             ticket_controller.submitTicket(ticket, view_display);
-
             super.sendTransition("User Ticket List Page");
             
         }
@@ -319,5 +316,26 @@ public class TicketAddFormView extends View implements TextFields, ComboBox {
 
     public JPanel getTicketAddPage() {
         return this.ticket_add_form_page;
+    }
+
+    private ItemType convertStringToItemType(String string) {
+        switch (string) {
+            case "Bottle":
+                return ItemType.BOTTLES;
+            case "Miscellaneous":
+                return ItemType.MISCELLANEOUS;
+            case "Electronics":
+                return ItemType.ELECTRONICS;
+            case "Jewelry":
+                return ItemType.JEWELRY;
+            case "Wallet":
+                return ItemType.WALLET;
+            case "Clothing":
+                return ItemType.CLOTHING;
+            case "Umbrella":
+                return ItemType.UMBRELLA;
+            default:
+                return null;
+        }
     }
 }

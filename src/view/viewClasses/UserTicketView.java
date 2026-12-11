@@ -257,7 +257,7 @@ public class UserTicketView extends View {
         }
         else if (location instanceof Classroom) {
             Classroom specific_area = (Classroom)location;
-            area = Integer.toString(specific_area.getRoomNumber());
+            area = specific_area.getRoomNumber();
         }
         
 
@@ -293,6 +293,8 @@ public class UserTicketView extends View {
                 return "Wallet";
             case ItemType.CLOTHING:
                 return "Clothing";
+            case ItemType.UMBRELLA:
+                return "Umbrella";
             default:
                 return "N/A";
         }

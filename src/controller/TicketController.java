@@ -9,6 +9,7 @@ import model.ItemType;
 import model.StaffModel;
 import model.TicketModel;
 import model.LocationModel;
+import model.LostAndFoundEntity;
 import model.UserModel;
 import view.ViewDisplay;
 
@@ -44,7 +45,7 @@ public class TicketController {
     SUBMIT TICKET
      Persists a ticket prepared by Form and then verifies it by reading the ticket list back. TicketDataAccess.inputNewTicket currently returns void
     */
-    public String submitTicket(TicketModel ticket, ViewDisplay view_display) {
+    public String submitTicket(LostAndFoundEntity ticket, ViewDisplay view_display) {
         Objects.requireNonNull(ticket, "ticket must not be null");
 
         // GET ACCOUNT OF USER
@@ -56,6 +57,7 @@ public class TicketController {
         }
 
         // Show error when no ticket ID
+        /*
         String ticketID = ticket.getTicketID();
         if (ticketID == null || ticketID.trim().isEmpty()) {
             throw new IllegalArgumentException("A Ticket ID is required.");
@@ -67,10 +69,12 @@ public class TicketController {
             // showAddError("A ticket with this current ID already exists.");
             return "Failure:IDExists";
         }
+        */
 
         ((UserModel)account).createTicket(ticket);
 
         // Show error when Ticket could not be verified
+        /*
         List<TicketModel> ticketsAfterInsert = requireTicketList(((UserModel)account).listTicketsFromUser(), "Could not verify the submitted ticket.");
         if (!containsTicket(ticketsAfterInsert, ticketID)) {
             // showAddError("The ticket could not be saved. Please try again.");
@@ -82,6 +86,7 @@ public class TicketController {
 
 
         view_display.detectTransition("Ticket List Page");
+        */
         return "Success";
     }
 
@@ -104,6 +109,7 @@ public class TicketController {
     }
 
 
+    /*
     private boolean containsTicket(List<TicketModel> tickets, String ticketID) {
         for (TicketModel ticket : tickets) {
             if (ticket != null && ticketID.equals(ticket.getTicketID())) {
@@ -113,6 +119,7 @@ public class TicketController {
         
         return false;
     }
+    */
 
 
     private List<TicketModel> requireTicketList(List<TicketModel> tickets, String message) {
@@ -123,37 +130,6 @@ public class TicketController {
     }
 
     
-    public TicketModel convertToTicket(String item, String item_type,
-        String item_color, String item_size, String item_height,
-        String item_shape, String item_description, String item_location,
-        String item_room, String user_id
-    ) {
-        // item, item_color, item_size, item_height, item_shape, item_description, item_building, item_room, item_type
-        ItemType final_item_type = convertStringToItemType(item_type);
-        
-        
-
-        return null;
-    }
-
-    private ItemType convertStringToItemType(String item_type) {
-        switch (item_type) {
-            case "Bottle":
-                return ItemType.BOTTLES;
-            case "Miscellaneous":
-                return ItemType.MISCELLANEOUS;
-            case "Electronics":
-                return ItemType.ELECTRONICS;
-            case "Jewelry":
-                return ItemType.JEWELRY;
-            case "Wallet":
-                return ItemType.WALLET;
-            case "Clothing":
-                return ItemType.CLOTHING;
-            default:
-                return null;
-        }
-    }
 
     /*
     private void showAddError(String message, JPanel pane) {

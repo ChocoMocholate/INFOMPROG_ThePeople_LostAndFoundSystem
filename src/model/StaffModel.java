@@ -240,7 +240,7 @@ public class StaffModel extends AccountModel implements ErrorLocation {
     return accessPoint.itemList();
   }
 
-  public void insertItem(ItemModel inputItem) {
+  public void insertItem(LostAndFoundEntity inputItem) {
 
     ItemDataAccess accessPoint = new ItemDataAccess();
 

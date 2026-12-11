@@ -39,7 +39,7 @@ public class LostAndFoundEntity implements DateGenerator{
     this.location = location;
   }
 
-  LostAndFoundEntity (boolean status, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, LocationModel location) {
+  public LostAndFoundEntity (boolean status, ItemType itemType, String itemColor, String itemSize, String itemHeight, String itemShape, String itemDescription, LocationModel location) {
 
     this.itemType = itemType;
 

@@ -15,9 +15,12 @@ import javax.swing.BoxLayout;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import model.ItemModel;
+// import model.ItemModel;
+import model.LostAndFoundEntity;
+import model.LocationModel;
 
 import controller.ItemController;
+import controller.LocationController;
 
 // JAVA AWT
 import java.awt.Font;
@@ -30,6 +33,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 // JAVA EVENT
 import java.awt.event.ActionEvent;
+import model.ItemType;
 
 public class ItemAddFormView extends View implements TextFields, ComboBox {
     private JLabel header;
@@ -61,7 +65,7 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
     private JLabel item_type_header;
     private String[] box_options_type = {
         "Bottle", "Miscellaneous", "Electronics",
-        "Jewelry", "Wallet", "Clothing"
+        "Jewelry", "Wallet", "Clothing", "Umbrella"
     };
     private JComboBox<String> item_type_list = new JComboBox<String>(box_options_type);
 
@@ -69,6 +73,7 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
     private JButton return_button;
 
     private ItemController item_controller;
+    private LocationController location_controller;
 
     public ItemAddFormView(ViewDisplay view_display) {
         // INITIALIZATION
@@ -82,7 +87,7 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
         setUpPage();
 
         this.item_controller = view_display.getItemController();
-
+        this.location_controller = view_display.getLocationController();
     }
 
     // ------------------------------------------ ABSTRACT-CALLED FUNCTIONS -------------------------------------------
@@ -109,16 +114,23 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
             index = this.item_type_list.getSelectedIndex();
             text_inputs.add(this.item_type_list.getItemAt(index));
 
-            ItemModel ticket = item_controller.convertToItem(
-                text_inputs.get(0), text_inputs.get(8), text_inputs.get(1),
-                text_inputs.get(2), text_inputs.get(3), text_inputs.get(4),
-                text_inputs.get(5), text_inputs.get(6), text_inputs.get(7),
-                view_display.getAccount().getAccountID()
+            LocationModel location = location_controller.getLocationFromDetails(text_inputs.get(6), text_inputs.get(7));
+            ItemType item_type = convertStringToItemType(text_inputs.get(8));
+            LostAndFoundEntity item = new LostAndFoundEntity(
+                false, item_type, text_inputs.get(1), text_inputs.get(2),
+                text_inputs.get(3), text_inputs.get(4), text_inputs.get(5), location
             );
 
-            // ItemController.insertNewItem(text_fields);
-            item_controller.submitItem(ticket, view_display);
+            /*
+            LostAndFoundEntity ticket = item_controller.convertToItem(
+                text_inputs.get(0), text_inputs.get(8), text_inputs.get(1),
+                text_inputs.get(2), text_inputs.get(3), text_inputs.get(4),
+                text_inputs.get(5), location,
+                view_display.getAccount().getAccountID()
+            );
+            */
 
+            item_controller.submitItem(item, view_display);
             super.sendTransition("Item List Page");
             
 
@@ -306,6 +318,27 @@ public class ItemAddFormView extends View implements TextFields, ComboBox {
 
     public JPanel getItemAddPage() {
         return this.item_add_form_page;
+    }
+
+    private ItemType convertStringToItemType(String string) {
+        switch (string) {
+            case "Bottle":
+                return ItemType.BOTTLES;
+            case "Miscellaneous":
+                return ItemType.MISCELLANEOUS;
+            case "Electronics":
+                return ItemType.ELECTRONICS;
+            case "Jewelry":
+                return ItemType.JEWELRY;
+            case "Wallet":
+                return ItemType.WALLET;
+            case "Clothing":
+                return ItemType.CLOTHING;
+            case "UMBRELLA":
+                return ItemType.UMBRELLA;
+            default:
+                return null;
+        }
     }
 
 }

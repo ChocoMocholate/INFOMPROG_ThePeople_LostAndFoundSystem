@@ -4,7 +4,7 @@ public class PublicSpace extends LocationModel{
 
     private String nameOfSpace;
 
-    PublicSpace(String nameOfSpace, String locationID, Building buildingName) {
+    public PublicSpace(String nameOfSpace, String locationID, Building buildingName) {
       
       super(locationID, buildingName);
 
