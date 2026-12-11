@@ -1,6 +1,6 @@
 /* Items before the date of a certain ticket */
 USE lnf_schema;
-SELECT *
+SELECT item.item_name AS "Name", item.submission_date AS "Submission Date"
 FROM item
 where item.submission_date < (
     SELECT ticket.submission_date
