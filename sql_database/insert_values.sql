@@ -48,19 +48,19 @@ INSERT INTO system_user values ('student','12233444');
 INSERT INTO system_user values ('student', '12537543');
 INSERT INTO system_user values ('faculty', '12599361');
 
-INSERT INTO ticket values ('1259936120261204', '2026-12-04',TRUE ,'ELECTRONICS', 'like a bright lime color', '14 inches model laptop', 'n/a', 'n/a', 'has dlsu merch stickers', '12599361', 'EP101');
-INSERT INTO ticket values ('1259936120261123', '2026-11-23',FALSE ,'WALLET', ' dark leather brown', 'should be around 5x3 inches', 'n/a', 'n/a', 'leather wallet with picture of a dog inside', '12599361', 'ER209');
-INSERT INTO ticket values ('1259936120260121', '2026-01-21',FALSE ,'MISCELLANEOUS', ' dark blue', 'n/a', 'n/a', 'shaped like a cube', 'squishy fidget toy', '12599361', 'ER209');
-INSERT INTO ticket values ('1223344420261201', '2026-12-01',FALSE ,'BOTTLES', 'dlsu green', 'n/a', 'around 10 inches', 'circular with a unique round pattern', 'n/a', '12233444','MR412' );
-INSERT INTO ticket values ('1253754320250906', '2025-09-06', TRUE, 'JEWELRY', 'n/a', 'n/a', 'n/a', 'n/a', 'silver ring with a date carved into it', '12537543', 'MP301');
+INSERT INTO ticket values ('1259936101', '2026-12-04',TRUE ,'ELECTRONICS', 'like a bright lime color', '14 inches model laptop', 'n/a', 'n/a', 'has dlsu merch stickers', '12599361', 'EP101');
+INSERT INTO ticket values ('1259936102', '2026-11-23',FALSE ,'WALLET', ' dark leather brown', 'should be around 5x3 inches', 'n/a', 'n/a', 'leather wallet with picture of a dog inside', '12599361', 'ER209');
+INSERT INTO ticket values ('1259936103', '2026-01-21',FALSE ,'MISCELLANEOUS', ' dark blue', 'n/a', 'n/a', 'shaped like a cube', 'squishy fidget toy', '12599361', 'ER209');
+INSERT INTO ticket values ('1223344401', '2026-12-01',FALSE ,'BOTTLES', 'dlsu green', 'n/a', 'around 10 inches', 'circular with a unique round pattern', 'n/a', '12233444','MR412' );
+INSERT INTO ticket values ('1253754301', '2025-09-06', TRUE, 'JEWELRY', 'n/a', 'n/a', 'n/a', 'n/a', 'silver ring with a date carved into it', '12537543', 'MP301');
 
 
-INSERT INTO managed_ticket values ('1259936120260121', '12522333', '12599361');
-INSERT INTO managed_ticket values ('1259936120261123', '12522333', '12599361');
-INSERT INTO managed_ticket values ('1259936120261204', '12522333', '12599361');
-INSERT INTO managed_ticket values ('1259936120260121', '11477773', '12599361');
-INSERT INTO managed_ticket values ('1223344420261201', NULL, '12233444');
-INSERT INTO managed_ticket values ('1253754320250906', '11477773', '12537543');
+INSERT INTO managed_ticket values ('1259936103', '12522333');
+INSERT INTO managed_ticket values ('1259936102', '12522333');
+INSERT INTO managed_ticket values ('1259936101', '12522333');
+INSERT INTO managed_ticket values ('1259936103', '11477773');
+INSERT INTO managed_ticket values ('1223344401', NULL);
+INSERT INTO managed_ticket values ('1253754301', '11477773');
 
 INSERT INTO item values ('000120261128','2026-11-28', TRUE, 'yellow sony vaio laptop', 'ELECTRONICS', 'yellow', '14 inch model', 'n/a', 'n/a', 'yellow laptop with dlsu stickers', 'n/a','EP101');
 INSERT INTO item values ('000220261128','2026-11-28',  FALSE, 'blue squishy fidget toy', 'MISCELLANEOUS', 'blue', ' around 3x3 inches', 'n/a', 'n/a', 'n/a', 'n/a','ER209');

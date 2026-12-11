@@ -46,7 +46,7 @@ CREATE TABLE public_space(
 );
 
 CREATE TABLE ticket(
-  ticket_id numeric(16,0),
+  ticket_id numeric(10,0),
   submission_date DATE NOT NULL,
   is_resolved boolean DEFAULT FALSE,
   ticket_type ENUM ('ELECTRONICS', 'BOTTLES', 'MISCELLANEOUS', 'JEWELRY', 'WALLET', 'CLOTHING', 'UMBRELLA') NOT NULL,
