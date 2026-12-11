@@ -6,13 +6,15 @@ import java.util.Objects;
 
 import model.AccountModel;
 // IMPROT MODEL AND VIEW
-// import model.ItemDataAccess;
 import model.ItemModel;
 import model.StaffModel;
+import model.LostAndFoundEntity;
+// import model.TicketModel;
 import view.ViewDisplay;
 public class ItemController {
 
     private static List<ItemModel> visibleItems = new ArrayList<ItemModel>();
+    // private ItemDataAccess item_data_access = new ItemDataAccess();
 
     // LOAD ItemModel objects from Model-DataAccess, creates display labels, and send labels to ListView
     public List<ItemModel> loadItems(ViewDisplay view_display) {
@@ -32,7 +34,7 @@ public class ItemController {
         return visibleItems;
     }
 
-    public String submitItem(ItemModel item, ViewDisplay view_display) {
+    public String submitItem(LostAndFoundEntity item, ViewDisplay view_display) {
         Objects.requireNonNull(item, "item must not be null");
 
         // GET ACCOUNT OF USER
@@ -43,6 +45,7 @@ public class ItemController {
             throw new IllegalStateException("Only a signed-in staff can submit a ticket.");
         }
 
+        /*
         // Show error when no ticket ID
         String itemID = item.getItemID();
         if (itemID == null || itemID.trim().isEmpty()) {
@@ -55,9 +58,11 @@ public class ItemController {
             // showAddError("A ticket with this current ID already exists.");
             return "Failure:IDExists";
         }
+            */
 
         ((StaffModel)account).insertItem(item);
 
+        /*
         // Show error when Ticket could not be verified
         List<ItemModel> itemsAfterInsert = requireItemList(((StaffModel)account).getAllItems(), "Could not verify the submitted ticket.");
         if (!containsItem(itemsAfterInsert, itemID)) {
@@ -69,8 +74,9 @@ public class ItemController {
         visibleItems.add(item);
 
 
-        view_display.detectTransition("Ticket List Page");
+        view_display.detectTransition("Ticket List Page");*/
         return "Success";
+        
     }
 
     public List<ItemModel> updateStatusOfItem(ViewDisplay view_display, ItemModel item) {
@@ -82,6 +88,16 @@ public class ItemController {
         return loadItems(view_display);
     }
 
+    public List<ItemModel> updateStatusOfItem(ViewDisplay view_display, ItemModel item, String status) {
+        StaffModel account = (StaffModel)view_display.getAccount();
+        String itemID = item.getItemID();
+
+        account.changeItemStatus(itemID, status);
+
+        return loadItems(view_display);
+    }
+
+    /*
     private boolean containsItem(List<ItemModel> items, String itemID) {
         for (ItemModel item : items) {
             if (item != null && itemID.equals(item.getItemID())) {
@@ -98,4 +114,7 @@ public class ItemController {
         }
         return new ArrayList<>(items);
     }
+    */
+
+    
 }

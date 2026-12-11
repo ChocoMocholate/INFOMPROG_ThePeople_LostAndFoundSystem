@@ -34,11 +34,13 @@ public class StaffModel extends AccountModel implements ErrorLocation {
 
   }
 
-  protected void getAllTicketsFromDatabase(){
+  public ArrayList<TicketModel> getAllTicketsFromDatabase(){
 
     TicketDataAccess accessPoint = new TicketDataAccess();
 
     allTickets = accessPoint.ticketList();
+
+    return allTickets;
 
   }
 
@@ -62,11 +64,7 @@ public class StaffModel extends AccountModel implements ErrorLocation {
       printError(e);
     }
 
-    finally {
-
       return unresolvedTickets;
-
-    }
 
   }
 
@@ -90,11 +88,7 @@ public class StaffModel extends AccountModel implements ErrorLocation {
       printError(e);
     }
 
-    finally {
-
       return unresolvedTickets;
-
-    }
 
   }
 
@@ -124,11 +118,8 @@ public class StaffModel extends AccountModel implements ErrorLocation {
       printError(e);
     }
 
-    finally {
-
       return involvedTickets;
 
-    }
   }
 
   public ArrayList<TicketModel> getAllUnresolvedAndInvolvedTickets(){
@@ -182,12 +173,52 @@ public class StaffModel extends AccountModel implements ErrorLocation {
 
   }
 
+  public void changeTicketStatus(String ticketID, String status){
+
+    try {
+      TicketDataAccess accessPoint = new TicketDataAccess();
+
+      boolean result =  accessPoint.changeTicketStatus(ticketID, status);
+
+    if (!result)
+
+      throw new Exception("join ticket failed");
+
+    }
+
+    catch (Exception e){
+
+      printError(e);
+    }
+
+  }
+
   public void changeItemStatus(String itemID){
 
     try {
       ItemDataAccess accessPoint = new ItemDataAccess();
 
       boolean result =  accessPoint.changeItemStatus(itemID);
+
+    if (!result)
+
+      throw new Exception("join ticket failed");
+
+    }
+
+    catch (Exception e){
+
+      printError(e);
+    }
+
+  }
+
+  public void changeItemStatus(String itemID, String status){
+
+    try {
+      ItemDataAccess accessPoint = new ItemDataAccess();
+
+      boolean result =  accessPoint.changeItemStatus(itemID, status);
 
     if (!result)
 
@@ -209,7 +240,7 @@ public class StaffModel extends AccountModel implements ErrorLocation {
     return accessPoint.itemList();
   }
 
-  public void insertItem(ItemModel inputItem) {
+  public void insertItem(LostAndFoundEntity inputItem) {
 
     ItemDataAccess accessPoint = new ItemDataAccess();
 

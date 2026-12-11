@@ -57,9 +57,9 @@ public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
 
     finally {
       super.closeOpenClasses();
-
-      return result;
     }
+
+    return result;
   }
 
   protected boolean insertIntoSubmittedTicket(String ticketID, String staffID){
@@ -103,9 +103,8 @@ public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
 
     finally {
       super.closeOpenClasses();
-
-      return result;
     }
+    return result;
   }
 
   public String generateDate(){
@@ -155,7 +154,7 @@ public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
 
       super.statement = super.connection.createStatement();
 
-      super.results = statement.executeQuery("SELECT * FROM ticket" );
+      super.results = statement.executeQuery("SELECT * FROM ticket");
 
       while (results.next()){
 
@@ -169,10 +168,11 @@ public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
         String itemShape = results.getString("item_shape");
         String itemDescription = results.getString("item_description");
         String locationID = results.getString("location_id");
+        String userID = results.getString("user_id");
         
         LocationModel suggestedLocation = locationAccessPoint.getLocationData(locationID);
 
-        tickets.add(new TicketModel(ticketID, isResolved, ticketType, itemColor, itemSize, itemHeight, itemShape, itemDescription, submissionDate, suggestedLocation));
+        tickets.add(new TicketModel(ticketID, isResolved, ticketType, itemColor, itemSize, itemHeight, itemShape, itemDescription, submissionDate, suggestedLocation, userID));
       }
     }
 
@@ -186,9 +186,9 @@ public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
       
       super.closeOpenClasses();
 
-      return tickets;
-
     }
+
+    return tickets;
   }
 
   protected ArrayList<TicketModel> userTicketData(String userID){
@@ -224,7 +224,7 @@ public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
           
           LocationModel suggestedLocation = locationAccessPoint.getLocationData(locationID);
 
-          ticketResult.add(new TicketModel(ticketID, isResolved, ticketType, itemColor, itemSize, itemHeight, itemShape, itemDescription, submissionDate, suggestedLocation));
+          ticketResult.add(new TicketModel(ticketID, isResolved, ticketType, itemColor, itemSize, itemHeight, itemShape, itemDescription, submissionDate, suggestedLocation, userID));
         }
 
       }
@@ -240,9 +240,9 @@ public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
       
       super.closeOpenClasses();
 
-      return ticketResult;
-
     }
+
+    return ticketResult;
 
   }
 
@@ -417,6 +417,50 @@ public class TicketDataAccess extends DatabaseAccess implements DateGenerator{
         if (ticketID.equals(results.getString("ticket_id"))){
           
           boolean resultTwo = super.statement.execute("SET ticket UPDATE is_resolved = TRUE WHERE ticket_id =" + ticketID);
+
+          if (resultTwo){
+            System.out.println("update success!");
+
+          }
+
+          else 
+            throw new Exception("update unsuccessful");
+
+        }
+      }
+    }
+
+    catch (SQLException e){
+
+      super.printError(e);
+    }
+
+    catch (Exception e){
+
+      super.printError(e);
+    }
+
+    finally {
+      super.closeOpenClasses();
+    }
+
+    return false;
+  }
+
+  protected boolean changeTicketStatus(String ticketID, String status){
+
+    try {
+      
+
+      super.connectToDatabase();
+      super.statement = super.connection.createStatement();
+      super.results = super.statement.executeQuery("SELECT ticket_id FROM ticket WHERE ticket_id =" + ticketID);
+
+      while(results.next()){
+
+        if (ticketID.equals(results.getString("ticket_id"))){
+          
+          boolean resultTwo = super.statement.execute("SET ticket UPDATE is_resolved = " + status + " WHERE ticket_id =" + ticketID);
 
           if (resultTwo){
             System.out.println("update success!");

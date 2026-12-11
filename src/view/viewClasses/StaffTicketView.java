@@ -15,8 +15,11 @@ import javax.swing.BoxLayout;
 
 // JAVA MODELS
 import model.TicketModel;
+import model.Building;
+import model.Classroom;
 import model.ItemType;
-
+import model.LocationModel;
+import model.PublicSpace;
 // JAVA CONTROLLER
 import controller.TicketController;
 
@@ -36,6 +39,10 @@ public class StaffTicketView extends View implements ComboBox {
     private JLabel ticket_height;
     private JLabel ticket_shape;
     private JLabel ticket_description;
+    private JLabel ticket_building;
+    private JLabel ticket_area;
+    private JLabel ticket_user;
+    private JLabel ticket_status;
 
     private JButton return_button;
     private JButton confirm_button;
@@ -69,7 +76,6 @@ public class StaffTicketView extends View implements ComboBox {
             super.sendTransition("Ticket List Page");
         }
 
-        // TODO: ADD CONFIRM FUNCTIONALITY
         else if (source == confirm_button) {
             updateStatus();
         }
@@ -120,11 +126,32 @@ public class StaffTicketView extends View implements ComboBox {
         this.ticket_description.setFont(new Font("Sans Serif", Font.BOLD, 30));
         this.ticket_description.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.ticket_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_building = new JLabel("Ticket Building: N/A");
+        this.ticket_building.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_building.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_building.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_area = new JLabel("Ticket Area: N/A");
+        this.ticket_area.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_area.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_area.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_user = new JLabel("Ticket User: N/A");
+        this.ticket_user.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_user.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_user.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_status = new JLabel("Ticket Status: N/A");
+        this.ticket_status.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_status.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_status.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
     }
 
     protected void setUpLabels(String ticket, String ticket_type, 
         String ticket_color, String ticket_height, String ticket_size, 
-        String ticket_shape, String ticket_description
+        String ticket_shape, String ticket_description, String ticket_building,
+        String ticket_area, String ticket_user, String ticket_status
     ) {
         this.header = new JLabel("TICKET VIEW PAGE");
         this.header.setFont(new Font("Sans Serif", Font.BOLD, 50));
@@ -165,6 +192,26 @@ public class StaffTicketView extends View implements ComboBox {
         this.ticket_description.setFont(new Font("Sans Serif", Font.BOLD, 30));
         this.ticket_description.setAlignmentX(Component.LEFT_ALIGNMENT);
         this.ticket_description.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_building = new JLabel("Ticket Building: " + ticket_building);
+        this.ticket_building.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_building.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_building.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_area = new JLabel("Ticket Area: " + ticket_area);
+        this.ticket_area.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_area.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_area.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_user = new JLabel("Ticket User: " + ticket_user);
+        this.ticket_user.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_user.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_user.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
+
+        this.ticket_status = new JLabel("Ticket Status: " + ticket_status);
+        this.ticket_status.setFont(new Font("Sans Serif", Font.BOLD, 30));
+        this.ticket_status.setAlignmentX(Component.LEFT_ALIGNMENT);
+        this.ticket_status.setBorder(BorderFactory.createEmptyBorder(0, 50, 0, 0));
     }
 
     protected void setUpButtons() {
@@ -181,6 +228,7 @@ public class StaffTicketView extends View implements ComboBox {
     public void setUpComboBox() {
         this.status_update_box.setSelectedIndex(0);
         this.status_update_box.addActionListener(this);
+        this.status_update_box.setAlignmentX(Component.LEFT_ALIGNMENT);
     }
 
     protected void setUpPage() {
@@ -204,11 +252,10 @@ public class StaffTicketView extends View implements ComboBox {
         this.ticket_page.add(this.ticket_description);
         this.ticket_page.add(Box.createVerticalStrut(20));
 
-        // -------------------------------------------------
-        // TODO: ONLY RUN IF ACCOUNT RUNNING PROGRAM IS STAFF
         this.ticket_page.add(this.status_update_box);
-        // -------------------------------------------------
         this.ticket_page.add(this.return_button);
+        this.ticket_page.add(this.reset_button);
+        this.ticket_page.add(this.confirm_button);
     }
 
 
@@ -227,9 +274,29 @@ public class StaffTicketView extends View implements ComboBox {
         String ticket_height = current_ticket.getItemHeight();
         String ticket_shape = current_ticket.getItemShape();
         String ticket_description = current_ticket.getItemDescription();
+        String ticket_user = current_ticket.getUserID();
+        String ticket_resolved = Boolean.toString(current_ticket.getStatus());
 
-        setUpLabels(ticket, ticket_type, ticket_color, ticket_size, ticket_height, ticket_shape, ticket_description);
+        LocationModel location = current_ticket.getLocation();
+        String area = "N/A";
+
+        String ticket_building = convertBuildingToString(location.buildingName());
+        if (location instanceof PublicSpace) {
+            PublicSpace specific_area = (PublicSpace)location;
+            area = specific_area.getSpaceName();
+        }
+        else if (location instanceof Classroom) {
+            Classroom specific_area = (Classroom)location;
+            area = specific_area.getRoomNumber();
+        }
+        
+
+        setUpLabels(ticket, ticket_type, ticket_color, ticket_size, 
+            ticket_height, ticket_shape, ticket_description,
+            ticket_building, area, ticket_user, ticket_resolved
+        );
         setUpButtons();
+        setUpComboBox();
         setUpPage();
 
         this.ticket_page.repaint();
@@ -252,17 +319,47 @@ public class StaffTicketView extends View implements ComboBox {
                 return "Miscellaneous";
             case ItemType.ELECTRONICS:
                 return "Electronics";
+            case ItemType.JEWELRY:
+                return "Jewelry";
+            case ItemType.WALLET:
+                return "Wallet";
+            case ItemType.CLOTHING:
+                return "Clothing";
+            case ItemType.UMBRELLA:
+                return "Umbrella";
             default:
                 return "N/A";
         }
     }
 
     private void updateStatus() {
-        // 1: UNRESOLVED, 2: RESOLVED
+        // 0: UNRESOLVED, 1: RESOLVED
         int selected_status = status_update_box.getSelectedIndex();
+        String status = convertIndexToString(selected_status);
         TicketModel current_ticket = view_display.getTicketList().get(view_display.getCurrentIndex());
 
-        // TODO: Implement the specific option
-        ticket_controller.updateStatusOfTicket(view_display, current_ticket);
+        ticket_controller.updateStatusOfTicket(view_display, current_ticket, status);
+    }
+
+    private String convertIndexToString(int index) {
+        switch (index) {
+            case 0: // NOT RETURNED
+                return "FALSE";
+            case 1: // RETURNED
+                return "TRUE";
+            default: // ERROR
+                return "N/A";
+        }
+    }
+
+    private String convertBuildingToString(Building building) {
+        switch(building) {
+            case Building.MRR:
+                return "MRR";
+            case Building.EKR:
+                return "EKR";
+            default:
+                return "N/A";
+        }
     }
 }

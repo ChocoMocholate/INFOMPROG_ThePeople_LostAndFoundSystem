@@ -5,10 +5,6 @@ public class LocationModel{
   private String locationID;
   private Building buildingName;
 
-  public LocationModel() {
-    
-  }
-
   public LocationModel (String locationID, Building buildingName) {
 
     this.locationID = locationID;

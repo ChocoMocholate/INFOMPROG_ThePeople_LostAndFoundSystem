@@ -33,14 +33,15 @@ public class UserModel extends AccountModel implements ErrorLocation{
 
     return "ERROR FROM USER MODEL";
   }
-
+  /*
   private String printError(Exception e) {
 
     return (errorLocation() + e.getMessage());
 
   }
+    */
 
-  public boolean createTicket(TicketModel newTicket){
+  public boolean createTicket(LostAndFoundEntity newTicket){
     
     try {
 
@@ -48,7 +49,7 @@ public class UserModel extends AccountModel implements ErrorLocation{
       
       if(accessPoint.checkUserLimit(super.getAccountID()))
 
-        accessPoint.inputNewTicket((LostAndFoundEntity)newTicket);
+        accessPoint.inputNewTicket(newTicket);
 
       else {
 
@@ -90,16 +91,14 @@ public class UserModel extends AccountModel implements ErrorLocation{
       
     }
 
-    finally{
-
       return userTickets;
-    }
+
   }
 
 
   public ArrayList<TicketModel> getUnresolvedTicketsFromUser(ArrayList<TicketModel> userTickets) {
 
-    ArrayList<TicketModel> unresolvedTickets = null;
+    ArrayList<TicketModel> unresolvedTickets = new ArrayList<TicketModel>();
     
     try {
 
@@ -117,11 +116,6 @@ public class UserModel extends AccountModel implements ErrorLocation{
       System.out.println(errorLocation() + e.getMessage());
 
     }
-
-    finally {
-
-      return unresolvedTickets;
-
-    }
+     return unresolvedTickets;
   }
 }

@@ -45,19 +45,16 @@ public class LocationDataAccess extends DatabaseAccess{
 
         else if(targetTable.equals("classroom")){
           
-          int room_number = results.getInt("room_number");
+          String room_number = results.getString("room_number");
           resultLocation = new Classroom(room_number, locationID, buildingName);
           
         }
 
-        else 
-
+        else {
           throw new Exception("unidentifiable location");
-        
-
+        }
       }
     }
-
     catch(SQLTimeoutException e){
       
 
@@ -66,12 +63,14 @@ public class LocationDataAccess extends DatabaseAccess{
     catch (SQLException e) {
       super.printError(e);
     }
-
+    catch (Exception e) {
+      
+    }
     finally {
       super.closeOpenClasses();
+    }
 
       return resultLocation;
-    }
 
   }
 
@@ -100,10 +99,9 @@ public class LocationDataAccess extends DatabaseAccess{
     }
 
     finally {
-
       super.closeOpenClasses();
+    }
 
       return result;
-    }
   }
 }

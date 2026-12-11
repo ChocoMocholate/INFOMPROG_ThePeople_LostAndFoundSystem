@@ -40,7 +40,7 @@ import java.awt.Color;
 
 // OTHERS
 import java.util.List;
-import java.util.ArrayList;
+// import java.util.ArrayList;
 
 public class ViewDisplay {
     
@@ -67,7 +67,7 @@ public class ViewDisplay {
     private AccountController account_access_point = new AccountController();
     private TicketController ticket_access_point = new TicketController();
     private ItemController item_access_point = new ItemController();
-    // private LocationController location_access_point = new LocationController();
+    private LocationController location_access_point = new LocationController();
 
     // IMPORTANT TEMPORARY STORAGE
     private AccountModel current_user;
@@ -182,5 +182,9 @@ public class ViewDisplay {
 
     public ItemController getItemController() {
         return this.item_access_point;
+    }
+
+    public LocationController getLocationController() {
+        return this.location_access_point;
     }
 }
