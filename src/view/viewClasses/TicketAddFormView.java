@@ -262,30 +262,30 @@ public class TicketAddFormView extends View implements TextFields, ComboBox {
         details_section.setLayout(new BoxLayout(details_section, BoxLayout.Y_AXIS));
         details_section.setBorder(BorderFactory.createEmptyBorder(0, 55, 30, 100));
 
-        details_section.add(this.item.getHeader());
-        details_section.add(this.item.getField());
+        details_section.add(this.text_fields[0].getHeader());
+        details_section.add(this.text_fields[0].getField());
         details_section.add(this.item_type_header);
         details_section.add(this.item_type_list);
         details_section.add(this.item_building_list);
         // details_section.add(item_type_section);
         //details_section.add(item_color_section);
-        details_section.add(this.item_color.getHeader());
-        details_section.add(this.item_color.getField());
+        details_section.add(this.text_fields[1].getHeader());
+        details_section.add(this.text_fields[1].getField());
         //details_section.add(item_height_section);
-        details_section.add(this.item_height.getHeader());
-        details_section.add(this.item_height.getField());
+        details_section.add(this.text_fields[3].getHeader());
+        details_section.add(this.text_fields[3].getField());
         // details_section.add(item_size_section)
-        details_section.add(this.item_size.getHeader());
-        details_section.add(this.item_size.getField());
+        details_section.add(this.text_fields[2].getHeader());
+        details_section.add(this.text_fields[2].getField());
         // details_section.add(item_shape_section);
-        details_section.add(this.item_shape.getHeader());
-        details_section.add(this.item_shape.getField());
-        details_section.add(this.item_description.getHeader());
-        details_section.add(this.item_description.getField());
+        details_section.add(this.text_fields[3].getHeader());
+        details_section.add(this.text_fields[3].getField());
+        details_section.add(this.text_fields[4].getHeader());
+        details_section.add(this.text_fields[4].getField());
         details_section.add(this.item_building_header);
         details_section.add(this.item_building_list);
-        details_section.add(this.item_lost_location.getHeader());
-        details_section.add(this.item_lost_location.getField());
+        details_section.add(this.text_fields[5].getHeader());
+        details_section.add(this.text_fields[5].getField());
 
         JPanel button_section = new JPanel();
         button_section.setLayout(new BoxLayout(button_section, BoxLayout.X_AXIS));
