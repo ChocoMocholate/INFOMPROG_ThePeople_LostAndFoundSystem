@@ -33,12 +33,13 @@ public class UserModel extends AccountModel implements ErrorLocation{
 
     return "ERROR FROM USER MODEL";
   }
-
+  /*
   private String printError(Exception e) {
 
     return (errorLocation() + e.getMessage());
 
   }
+    */
 
   public boolean createTicket(LostAndFoundEntity newTicket){
     
@@ -97,7 +98,7 @@ public class UserModel extends AccountModel implements ErrorLocation{
 
   public ArrayList<TicketModel> getUnresolvedTicketsFromUser(ArrayList<TicketModel> userTickets) {
 
-    ArrayList<TicketModel> unresolvedTickets = null;
+    ArrayList<TicketModel> unresolvedTickets = new ArrayList<TicketModel>();
     
     try {
 
@@ -115,11 +116,6 @@ public class UserModel extends AccountModel implements ErrorLocation{
       System.out.println(errorLocation() + e.getMessage());
 
     }
-
-    finally {
-
-      return unresolvedTickets;
-
-    }
+     return unresolvedTickets;
   }
 }
