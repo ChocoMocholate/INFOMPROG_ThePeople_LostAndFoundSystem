@@ -9,10 +9,15 @@ where item.submission_date < (
 );
 
 /* Staff managing a certain ticket */
-SELECT distinct account.name Name, account.account_id "Account ID"
+SELECT distinct account.name Name, account.account_id "Account ID", managed_ticket.ticket_id
 FROM account
 INNER JOIN operational_staff ON account.account_id = operational_staff.account_id
-INNER JOIN managed_ticket ON account.account_id = managed_ticket.staff_id;
+INNER JOIN managed_ticket ON account.account_id = managed_ticket.staff_id
+WHERE managed_ticket.ticket_id = (
+    SELECT ticket.ticket_id
+    FROM ticket
+    WHERE ticket.ticket_id = 1253754320250906
+);
 
 
 /* Number of Items found in each Location */
